@@ -1025,6 +1025,17 @@
       "tags": ["chest", "loot", "storage", "inventory", "rpg", "container", "behavior", "gameguru"],
       "featured": false,
       "filename": "chest-loot-system.html"
+    },
+    {
+      "id": "loop3dsound",
+      "title": "Loop 3D Sound",
+      "preview": "Creates a 3D positional sound that loops continuously with volume based on player distance. Features distance-based volume control, smooth transitions, and configurable range for immersive audio experiences.",
+      "date": "2026-05-01",
+      "author": "Blood Moon Interactive",
+      "category": "Effects",
+      "tags": ["sound", "3d", "audio", "loop", "distance", "volume", "positional", "ambient", "behavior", "gameguru"],
+      "featured": true,
+      "filename": "loop3dsound.html"
     }
   ],
   "config": {
