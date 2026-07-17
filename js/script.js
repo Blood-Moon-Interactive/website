@@ -3,24 +3,7 @@ import { renderSearchResults } from './templates/searchResults.js';
 import { renderCategoryView } from './templates/categoryView.js';
 import { fetchBehaviors, findBehaviorById, searchBehaviors, getBehaviorsByCategory } from './utils/api.js';
 import { setupCategoryToggles, showContent, setInnerHTML, addClickHandlers, generateCategorySidebar } from './utils/dom.js';
-import { fetchArticles, getFeaturedArticle, renderArticlePreview } from './utils/articles.js';
 import './utils/affiliateLinks.js';
-
-// Fallback article data in case fetch fails
-const fallbackArticleData = {
-    articles: [
-        {
-            id: "getting-started-guide",
-            title: "Getting Started with GameGuru MAX Behaviors",
-            preview: "GameGuru MAX offers a powerful behavior system that allows you to create complex interactions without writing code. In this guide, we'll explore the fundamentals of behavior implementation, from basic object interactions to advanced AI systems...",
-            date: "2024-12-01",
-            author: "Blood Moon Interactive",
-            category: "Tutorials",
-            tags: ["beginner", "tutorial", "behaviors", "gameguru"],
-            featured: true
-        }
-    ]
-};
 
 let behaviorsData = null;
 let categoriesData = null;
@@ -46,90 +29,6 @@ document.addEventListener('DOMContentLoaded', async function() {
         // Setup UI
         setupCategoryToggles();
         setupEventListeners();
-        
-        // Load and display featured article
-        console.log('Starting article loading process...');
-        let articlesData = null;
-        
-        // Check if we're in development or production
-        const isDevelopment = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-        console.log('Environment:', isDevelopment ? 'Development' : 'Production');
-        console.log('Hostname:', window.location.hostname);
-        
-        try {
-            console.log('Attempting to load articles...');
-            articlesData = await fetchArticles();
-            console.log('Articles data loaded:', articlesData);
-        } catch (error) {
-            console.error('Could not fetch articles, using fallback data:', error);
-            articlesData = fallbackArticleData;
-        }
-        
-        try {
-            const featuredArticle = getFeaturedArticle(articlesData.articles);
-            if (featuredArticle) {
-                console.log('Featured article found:', featuredArticle.title);
-                const articlePreviewHtml = renderArticlePreview(featuredArticle);
-                const articleContainer = document.getElementById('featuredArticleContainer');
-                if (articleContainer) {
-                    articleContainer.innerHTML = articlePreviewHtml;
-                } else {
-                    console.error('Featured article container not found');
-                }
-            } else {
-                console.warn('No featured article found');
-                const articleContainer = document.getElementById('featuredArticleContainer');
-                if (articleContainer) {
-                    articleContainer.innerHTML = `
-                        <div class="article-card card">
-                            <div class="card-body">
-                                <h4 class="card-title">Getting Started with GameGuru MAX Behaviors</h4>
-                                <p class="card-text text-muted">
-                                    <small><i class="bi bi-calendar3 me-2"></i>December 2024</small>
-                                    <small class="ms-3"><i class="bi bi-person me-2"></i>Blood Moon Interactive</small>
-                                </p>
-                                <p class="card-text">
-                                    GameGuru MAX offers a powerful behavior system that allows you to create complex interactions without writing code. In this guide, we'll explore the fundamentals of behavior implementation, from basic object interactions to advanced AI systems...
-                                </p>
-                                <div class="article-tags mb-3">
-                                    <span class="badge bg-secondary me-1">beginner</span>
-                                    <span class="badge bg-secondary me-1">tutorial</span>
-                                    <span class="badge bg-secondary me-1">behaviors</span>
-                                    <span class="badge bg-secondary me-1">gameguru</span>
-                                </div>
-                                <a href="articles/getting-started-guide.html" class="btn btn-primary">Read More</a>
-                            </div>
-                        </div>
-                    `;
-                }
-            }
-        } catch (error) {
-            console.error('Error rendering featured article:', error);
-            const articleContainer = document.getElementById('featuredArticleContainer');
-            if (articleContainer) {
-                articleContainer.innerHTML = `
-                    <div class="article-card card">
-                        <div class="card-body">
-                            <h4 class="card-title">Getting Started with GameGuru MAX Behaviors</h4>
-                            <p class="card-text text-muted">
-                                <small><i class="bi bi-calendar3 me-2"></i>December 2024</small>
-                                <small class="ms-3"><i class="bi bi-person me-2"></i>Blood Moon Interactive</small>
-                            </p>
-                            <p class="card-text">
-                                GameGuru MAX offers a powerful behavior system that allows you to create complex interactions without writing code. In this guide, we'll explore the fundamentals of behavior implementation, from basic object interactions to advanced AI systems...
-                            </p>
-                            <div class="article-tags mb-3">
-                                <span class="badge bg-secondary me-1">beginner</span>
-                                <span class="badge bg-secondary me-1">tutorial</span>
-                                <span class="badge bg-secondary me-1">behaviors</span>
-                                <span class="badge bg-secondary me-1">gameguru</span>
-                            </div>
-                            <a href="articles/getting-started-guide.html" class="btn btn-primary">Read More</a>
-                        </div>
-                    </div>
-                `;
-            }
-        }
         
         // Show landing page by default (content is already in HTML)
         showContent('default');
@@ -450,61 +349,8 @@ function returnToHomePage() {
                 </div>
             </div>
             
-            <div class="row">
-                <div class="col-md-9">
-                    <div class="article-section">
-                        <h3>Latest Article</h3>
-                        <div id="featuredArticleContainer">
-                            <!-- Featured article will be loaded here -->
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <!-- Bottom Right Ad Space - aligned with article and extending to footer -->
-                    <div class="ad-container ad-sidebar text-center">
-                        <ins class="adsbygoogle"
-                             style="display:block"
-                             data-ad-client="ca-pub-7908718257772872"
-                             data-ad-slot="5812492004"
-                             data-ad-format="auto"
-                             data-full-width-responsive="true"></ins>
-                        <script>
-                             (adsbygoogle = window.adsbygoogle || []).push({});
-                        </script>
-                    </div>
-                </div>
-            </div>
         </div>
     `;
-    
-    // Reload the featured article
-    loadFeaturedArticle();
-}
-
-async function loadFeaturedArticle() {
-    try {
-        console.log('Loading featured article...');
-        let articlesData = null;
-        
-        try {
-            articlesData = await fetchArticles();
-        } catch (error) {
-            console.error('Could not fetch articles, using fallback data:', error);
-            articlesData = fallbackArticleData;
-        }
-        
-        const featuredArticle = getFeaturedArticle(articlesData.articles);
-        if (featuredArticle) {
-            console.log('Featured article found:', featuredArticle.title);
-            const articlePreviewHtml = renderArticlePreview(featuredArticle);
-            const articleContainer = document.getElementById('featuredArticleContainer');
-            if (articleContainer) {
-                articleContainer.innerHTML = articlePreviewHtml;
-            }
-        }
-    } catch (error) {
-        console.error('Error loading featured article:', error);
-    }
 }
 
 function updateCopyrightYear() {
