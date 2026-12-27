@@ -1005,7 +1005,7 @@
       "filename": "airlock.html"
     },
     {
-      "id": "area_damage_spell",
+      "id": "area-damage-spell",
       "title": "Area Damage Spell — AOE Magic System",
       "preview": "Create powerful area-of-effect magic spells with mana costs, level requirements, and particle effects for immersive RPG combat.",
       "date": "2026-04-01",
@@ -1036,6 +1036,50 @@
       "tags": ["sound", "3d", "audio", "loop", "distance", "volume", "positional", "ambient", "behavior", "gameguru"],
       "featured": true,
       "filename": "loop3dsound.html"
+    },
+    {
+      "id": "what-is-gameguru-max",
+      "title": "What is GameGuru MAX?",
+      "preview": "Discover GameGuru MAX: The powerful 3D game creation software that makes game development accessible to everyone. Learn about its features, capabilities, and how it can help you create amazing games.",
+      "date": "2025-07-01",
+      "author": "Blood Moon Interactive",
+      "category": "Tutorials",
+      "tags": ["gameguru", "beginner", "overview", "tutorial", "game development"],
+      "featured": false,
+      "filename": "what-is-gameguru-max.html"
+    },
+    {
+      "id": "the-role-of-luck-in-game-mechanics",
+      "title": "The Role of Luck in Game Mechanics",
+      "preview": "Learn how to balance randomness with skill in game design. Discover techniques for incorporating luck while maintaining player agency and satisfaction.",
+      "date": "2025-07-06",
+      "author": "Blood Moon Interactive",
+      "category": "Game Design",
+      "tags": ["game design", "luck", "randomness", "player agency", "balance"],
+      "featured": false,
+      "filename": "the-role-of-luck-in-game-mechanics.html"
+    },
+    {
+      "id": "asset-resources",
+      "title": "Asset Resources for Game Developers",
+      "preview": "Comprehensive guide to free and paid asset resources for GameGuru MAX developers. Find 3D models, textures, audio, and game-specific assets from trusted sources.",
+      "date": "2024-12-01",
+      "author": "Blood Moon Interactive",
+      "category": "Resources",
+      "tags": ["assets", "resources", "3d models", "textures", "audio", "gameguru"],
+      "featured": false,
+      "filename": "asset-resources.html"
+    },
+    {
+      "id": "past-articles",
+      "title": "Past Articles",
+      "preview": "Browse the archive of previous GameGuru MAX behavior tutorials and game design articles.",
+      "date": "2025-07-06",
+      "author": "Blood Moon Interactive",
+      "category": "Resources",
+      "tags": ["articles", "archive", "index"],
+      "featured": false,
+      "filename": "past-articles.html"
     }
   ],
   "config": {
