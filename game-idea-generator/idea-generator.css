@@ -1,0 +1,68 @@
+/* Game Idea Generator v2 additions. Loaded after ../styles.css. */
+
+.idea-actions .form-control[readonly] {
+    background-color: #f8f9fa;
+}
+
+.saved-idea-item {
+    gap: 0.75rem;
+}
+
+.saved-idea-item .fw-semibold {
+    overflow-wrap: anywhere;
+}
+
+#printBrief {
+    display: none;
+}
+
+/* Print / Save as PDF: show only the idea brief. */
+@media print {
+    body {
+        background: #fff !important;
+    }
+
+    body > * {
+        display: none !important;
+    }
+
+    #printBrief {
+        display: block !important;
+        position: static;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        color: #111;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 12pt;
+        line-height: 1.45;
+    }
+
+    #printBrief h1 {
+        font-size: 22pt;
+        margin: 0 0 0.25em;
+    }
+
+    #printBrief h2 {
+        font-size: 13pt;
+        margin: 1.1em 0 0.3em;
+        border-bottom: 1px solid #999;
+        padding-bottom: 0.1em;
+    }
+
+    #printBrief .print-meta {
+        color: #444;
+        margin-bottom: 1em;
+    }
+
+    #printBrief ul {
+        margin-top: 0.2em;
+    }
+
+    #printBrief .print-link,
+    #printBrief .print-source {
+        margin-top: 1.4em;
+        font-size: 10pt;
+        overflow-wrap: anywhere;
+    }
+}
