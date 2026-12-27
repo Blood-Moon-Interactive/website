@@ -1068,6 +1068,7 @@
       "category": "Resources",
       "tags": ["assets", "resources", "3d models", "textures", "audio", "gameguru"],
       "featured": false,
+      "hideFromList": true,
       "filename": "asset-resources.html"
     },
     {
@@ -1079,7 +1080,41 @@
       "category": "Resources",
       "tags": ["articles", "archive", "index"],
       "featured": false,
+      "hideFromList": true,
       "filename": "past-articles.html"
+    },
+    {
+      "id": "feedback-loops",
+      "title": "Feedback Loops in Game Design",
+      "preview": "Master feedback loops to create engaging game systems that guide player behavior and create compelling gameplay experiences. Learn how to design positive and negative feedback systems.",
+      "date": "2025-07-06",
+      "author": "Blood Moon Interactive",
+      "category": "Game Design",
+      "tags": ["feedback loops", "game design", "game systems", "player behavior", "positive feedback", "negative feedback"],
+      "featured": false,
+      "filename": "feedback-loops.html"
+    },
+    {
+      "id": "food",
+      "title": "Food",
+      "preview": "A food consumption system that provides health effects when consumed. Features automatic and manual pickup styles, global variable integration, and multiple sound effects. Perfect for creating food items, consumables, and survival game resources.",
+      "date": "2026-02-10",
+      "author": "Blood Moon Interactive",
+      "category": "RPG Systems",
+      "tags": ["food", "consumable", "pickup", "health", "rpg", "survival", "behavior", "gameguru"],
+      "featured": false,
+      "filename": "food.html"
+    },
+    {
+      "id": "monetization-strategies",
+      "title": "Monetization Strategies in Game Design",
+      "preview": "Learn effective monetization strategies for indie games. Discover how to design revenue models that align with your game design and player expectations while maintaining player satisfaction.",
+      "date": "2025-07-06",
+      "author": "Blood Moon Interactive",
+      "category": "Game Design",
+      "tags": ["monetization", "game design", "revenue", "indie games", "player satisfaction", "business"],
+      "featured": false,
+      "filename": "monetization-strategies.html"
     }
   ],
   "config": {

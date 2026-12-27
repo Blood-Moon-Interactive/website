@@ -114,8 +114,8 @@
                 let articles = data.articles || [];
                 // Find the featured article
                 const featured = getFeaturedArticle(articles);
-                // Remove the featured article by id
-                articles = articles.filter(article => !featured || article.id !== featured.id);
+                // Remove the featured article and entries marked to stay off this list
+                articles = articles.filter(article => !article.hideFromList && (!featured || article.id !== featured.id));
                 // Sort by date descending
                 articles = articles.sort((a, b) => new Date(b.date) - new Date(a.date));
                 if (articles.length === 0) {
