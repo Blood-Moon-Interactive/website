@@ -1,0 +1,8 @@
+{
+  "category": "Zone",
+  "commands": [
+    "GetPlayerInZone(e)",
+    "Checkpoint(e)"
+  ],
+  "raw": "   GetPlayerInZone(e)-------------------------------------------------------------------\n   GetPlayerInZone(e)\n\n   Checkpoint(e)\n   Checkpoint(e)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                                                                 Page  58"
+}

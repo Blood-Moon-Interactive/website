@@ -1,0 +1,11 @@
+{
+  "category": "Game Logic",
+  "commands": [
+    "ActivateIfUsed(e)",
+    "PerformLogicConnections(e)",
+    "SpawnIfUsed(e)",
+    "TransportToIfUsed(e)",
+    "Checkpoint(e)"
+  ],
+  "raw": "   ActivateIfUsed(e)\n   ActivateIfUsed(e)\n   PerformLogicConnections(e)\n   PerformLogicConnections(e)\n\n\n                                                                                 Page  13\n\n\n\n   MaxLua Command List\n\n\n   SpawnIfUsed(e)\n   SpawnIfUsed(e)\n\n   TransportToIfUsed(e)\n   TransportToIfUsed(e)\n   Checkpoint(e)\n   Checkpoint(e)"
+}

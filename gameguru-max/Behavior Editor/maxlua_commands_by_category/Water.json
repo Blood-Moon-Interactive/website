@@ -1,0 +1,15 @@
+{
+  "category": "Water",
+  "commands": [
+    "SetWaterHeight(value)",
+    "ResetUnderwaterState()",
+    "Resets the underwater sub-system when player emerges from water HideWater()",
+    "HideWater()",
+    "TriggerWaterRipple(x,y,z)",
+    "GetEntityUnderwaterMode ( e )",
+    "ShowWater()",
+    "SetEntityUnderwaterMode ( e, mode )",
+    "Set mode to 1 to allow character entity to survive underwater SetUnderwaterOff()"
+  ],
+  "raw": "   SetWaterHeight(value)\n   Sets water setting attributes\n\n   ResetUnderwaterState()\n   Resets the underwater sub-system when player emerges from water\n   HideWater()\n   HideWater()\n\n   TriggerWaterRipple(x,y,z)\n   Triggers a ripple decal animation at the xyz position\n\n   Use this when the player goes underwater for visual changes\n\n   GetEntityUnderwaterMode ( e )\n   Get the underwater mode, a value of 1 means character entity can survive underwater\n\n\n\n                                                                                 Page  55\n\n\n\n   MaxLua Command List\n\n\n   ShowWater()\n   ShowWater()\n\n   SetEntityUnderwaterMode ( e, mode )\n   Set mode to 1 to allow character entity to survive underwater\n   SetUnderwaterOff()\n   Use this when the player goes above water for visual changes"
+}

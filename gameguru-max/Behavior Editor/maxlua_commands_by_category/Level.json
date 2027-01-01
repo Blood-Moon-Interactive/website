@@ -1,0 +1,11 @@
+{
+  "category": "Level",
+  "commands": [
+    "JumpToLevelIfUsedEx(e,resetstates)",
+    "Loads the Level named in IfUsed and resets game state to start FinishLevel()",
+    "SetLevelFadeoutEnabled(0)",
+    "SetLevelFadeoutEnabled(1) - Re-enables level fadeout",
+    "JumpToLevel(levelname)"
+  ],
+  "raw": "   JumpToLevelIfUsedEx(e,resetstates)\n   Loads the Level named in IfUsed and resets game state to start\n   FinishLevel()\n\n\n   SetLevelFadeoutEnabled(0)\n   SetLevelFadeoutEnabled(1) - Re-enables level fadeout\n\n\n   Loads the Level named in IfUsed\n\n   JumpToLevel(levelname)\n   Load the named Level\n\n                                                                                 Page  15\n\n\n\n   MaxLua Command List"
+}

@@ -1,0 +1,17 @@
+{
+  "category": "Weather",
+  "commands": [
+    "GetFogBlue ( )",
+    "SetFogBlue(v)",
+    "Change the amount of blue in fog SetFogDistance(v)",
+    "GetFogGreen ( )",
+    "Gets the setting value currently used in the game SetFogIntensity(v)",
+    "GetFogNearest ( )",
+    "SetFogGreen(v)",
+    "Change the amount of green in fog GetFogRed ( )",
+    "GetFogIntensity ( )",
+    "SetFogRed(v)",
+    "Change the amount of red in fog SetFogNearest(v)"
+  ],
+  "raw": "   -------------------------------------------------------------------------------------\n   Gets the setting value currently used in the game\n\n   GetFogBlue ( )\n   Gets the setting value currently used in the game\n\n   SetFogBlue(v)\n   Change the amount of blue in fog\n   SetFogDistance(v)\n   Set the furthest distance of the fog from the camera\n\n   GetFogGreen ( )\n   Gets the setting value currently used in the game\n   SetFogIntensity(v)\n   Set the intensity of the fog\n\n\n                                                                                 Page  57\n\n\n\n   MaxLua Command List\n\n\n   GetFogNearest ( )\n   Gets the setting value currently used in the game\n\n   SetFogGreen(v)\n   Change the amount of green in fog\n   GetFogRed ( )\n   Gets the setting value currently used in the game\n\n   GetFogIntensity ( )\n   Gets the setting value currently used in the game\n\n   SetFogRed(v)\n   Change the amount of red in fog\n   SetFogNearest(v)\n   Set the nearest distance of the fog from the camera"
+}

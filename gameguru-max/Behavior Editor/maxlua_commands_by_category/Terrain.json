@@ -1,0 +1,12 @@
+{
+  "category": "Terrain",
+  "commands": [
+    "GetSurfaceHeight(x,y,z)",
+    "GetTerrainEditableArea()",
+    "HideTerrain()",
+    "GetTerrainHeight(x,z)",
+    "height = GetTerrainHeight(x,z)",
+    "ShowTerrain()"
+  ],
+  "raw": "   GetSurfaceHeight(x,y,z)\n   Where X, Y and Z are the coordinates above/on a surface, find the height of the surface below\n\n   GetTerrainEditableArea()\n   Returns the editable size of the terrain. Dimesion 0,1,2,3 correspond to minx,minz,maxx,maxz\n\n   HideTerrain()\n   HideTerrain()\n   GetTerrainHeight(x,z)\n   height = GetTerrainHeight(x,z)\n   Where X and Z are the coordinates on the terrain you want the height from\n   ShowTerrain()\n   ShowTerrain()"
+}

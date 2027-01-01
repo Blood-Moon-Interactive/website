@@ -1,0 +1,26 @@
+{
+  "category": "Lua Library - vectlib",
+  "commands": [
+    "V.Create( x, y, z )",
+    "V.Sub( v1, v2 )",
+    "Subtract vectors V.Mul( v, val )",
+    "V.Scale( v1, v2 )",
+    "V.Div( v, val )",
+    "V.SqMag( v )",
+    "V.Norm( v )",
+    "V.Dist( v1, v2 )",
+    "Distance between two vectors V.SqDist( v1, v2 )",
+    "V.Cross( v1, v2)",
+    "Return vector representing cross product of two vectors V.Dot( v1, v2 )",
+    "V.Closer( v1, v2, dist )",
+    "Check if vectors closer than some value V.Rot( v, xA, yA, zA )",
+    "Euler angles in radians V.NRot( v, xA, yA, zA )",
+    "Euler angles in radians V.FromEuler( xA, yA, zA, up )",
+    "V.FromQuat( quat, up )",
+    "V.QuatBetween( v1, v2)",
+    "Return a quaternion representing the rotation between two vectors V.QuadrantIn( v )",
+    "V.GetPYAngles( v )",
+    "Solve the Catmull-Rom parametric equation for a given time(t) and vector quadruple ( p1, p2, p3, p4 )"
+  ],
+  "raw": "   -------------------------------------------------------------------------------------\n   V.Create( x, y, z )\n   Create a vector\n   V.Add( v1, v2 )\n   Add two vectors\n\n   V.Sub( v1, v2 )\n   Subtract vectors\n   V.Mul( v, val )\n   Multiply a vector by a scalar value\n\n   V.Scale( v1, v2 )\n   Multiply a vector by another vector\n\n                                                                                 Page  18\n\n\n\n   MaxLua Command List\n\n\n   V.Div( v, val )\n   Divide a vector by a scalar value\n\n   V.SqMag( v )\n   Returns the squared magnitude of a vector\n   V.Mag( v )\n   Returns the magnitude of a vector\n\n   V.Norm( v )\n   Normalise a vector\n\n   V.Dist( v1, v2 )\n   Distance between two vectors\n   V.SqDist( v1, v2 )\n   Squared distance between two vectors\n\n   V.Cross( v1, v2)\n   Return vector representing cross product of two vectors\n   V.Dot( v1, v2 )\n   Return dot product of two vectors\n\n   V.Closer( v1, v2, dist )\n   Check if vectors closer than some value\n   V.Rot( v, xA, yA, zA )\n   Rotate a vector by a specific Euler angle\n   Euler angles in radians\n   V.NRot( v, xA, yA, zA )\n   Rotate a vector by a specific Euler angle and normalise\n   Euler angles in radians\n   V.FromEuler( xA, yA, zA, up )\n   Return forward facing normalised vector for given orientation specified as Euler angles\n\n   V.FromQuat( quat, up )\n   Return forward facing normalised vector for given orientation specified as quaternion\n\n   V.QuatBetween( v1, v2)\n   Return a quaternion representing the rotation between two vectors\n   V.QuadrantIn( v )\n   Returns the quadrant that the vector is in, N,S,E,W\n\n   V.GetPYAngles( v )\n   Returns 'pitch' Angle and realworld 'yaw' angle represented by a vector plus the quadrant that the Y angle is in\n   V.CR_Point( t, p1, p2, p3, p4 )\n   Solve the Catmull-Rom parametric equation for a given time(t) and vector quadruple ( p1, p2, p3, p4 )"
+}

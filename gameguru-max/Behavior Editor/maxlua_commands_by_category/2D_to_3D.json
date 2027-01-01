@@ -1,0 +1,11 @@
+{
+  "category": "2D to 3D",
+  "commands": [
+    "px,py,pz,dx,dy,dz = Convert2DTo3D(ScreenPercentX,ScreenPercentY)",
+    "px,py,pz = 3D Position. dx,dy,dz = 3D Direction for use with IntersectAll or similar calls.",
+    "ScreenPosX,ScreenPosY = Convert3DTo2D(x,y,z)",
+    "Convert a 3D positon into 2D screen positions. ScreenCoordsToPercent(ScreenPosX,ScreenPosY)",
+    "ScreenPercentX,ScreenPercentX = ScreenCoordsToPercent(ScreenPosX,ScreenPosY)"
+  ],
+  "raw": "   -------------------------------------------------------------------------------------\n   px,py,pz,dx,dy,dz = Convert2DTo3D(ScreenPercentX,ScreenPercentY)\n   px,py,pz = 3D Position. dx,dy,dz = 3D Direction for use with IntersectAll or similar calls.\n\n   ScreenPosX,ScreenPosY = Convert3DTo2D(x,y,z)\n   Convert a 3D positon into 2D screen positions.\n   ScreenCoordsToPercent(ScreenPosX,ScreenPosY)\n   ScreenPercentX,ScreenPercentX = ScreenCoordsToPercent(ScreenPosX,ScreenPosY)\n   Convert 2D screen positions into screen percentage position."
+}

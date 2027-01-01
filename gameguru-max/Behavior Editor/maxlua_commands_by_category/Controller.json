@@ -1,0 +1,8 @@
+{
+  "category": "Controller",
+  "commands": [
+    "x=GetCharacterControllerDucking()",
+    "x=GetDynamicCharacterControllerDidJump()"
+  ],
+  "raw": "   -------------------------------------------------------------------------------------\n   x=GetCharacterControllerDucking()\n   Returns 1 if the player has been forced to duck\n\n   x=GetDynamicCharacterControllerDidJump()\n   Returns 1 if controller jumped"
+}

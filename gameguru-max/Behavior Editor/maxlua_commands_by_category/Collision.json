@@ -1,0 +1,33 @@
+{
+  "category": "Collision",
+  "commands": [
+    "z=GetRayCollisionZ()",
+    "x=IntersectAllIncludeTerrain(x1,y1,z1,x2,y2,z2,IgnoreObj)",
+    "x=IntersectAll(x1,y1,z1,x2,y2,z2,IgnoreObj)",
+    "x=IntersectStatic(x1,y1,z1,x2,y2,z2,IgnoreObj)",
+    "x=IntersectStaticPerformant(x1,y1,z1,x2,y2,z2,IgnoreObj,index,life)",
+    "GetRayCollisionX()",
+    "x=GetRayCollisionX()",
+    "y=GetIntersectCollisionY()",
+    "z=GetIntersectCollisionZ()",
+    "x=GetIntersectCollisionNX()",
+    "z=GetIntersectCollisionNZ()",
+    "y=GetRayCollisionY()",
+    "CollisionOn(e)",
+    "CollisionOff(e)",
+    "GetIntersectCollisionX()",
+    "x=GetIntersectCollisionX()",
+    "y=GetIntersectCollisionNY()",
+    "xmin, ymin, zmin, xmax, ymax, zmax = GetObjectColBox( obj )",
+    "xmin, ymin, zmin, xmax, ymax, zmax = GetEntityColBox( e )",
+    "x, y, z = GetObjectCentre( obj )",
+    "x, y, z = GetObjectColCentre( obj )",
+    "AddObjectCollisionCheck( objectId )",
+    "RemoveObjectCollisionCheck( objectId )",
+    "GetObjectNumCollisions( objectId )",
+    "GetObjectCollisionDetails( objectId, num )",
+    "-- objectId - the object it hit -- force - how hard the two objects collided (this is a very small number usually)",
+    "GetTerrainNumCollisions( objectId )"
+  ],
+  "raw": "   GetRayCollisionZ()-------------------------------------------------------------------\n   z=GetRayCollisionZ()\n   Returns the Z position of the terrain hit position\n   IntersectAllIncludeTerrain(x1,y1,z1,x2,y2,z2,IgnoreObj)\n   x=IntersectAllIncludeTerrain(x1,y1,z1,x2,y2,z2,IgnoreObj)\n   Returns 1 if the ray cast hits ANY entity or lightmapped geometry\n   IntersectAll(x1,y1,z1,x2,y2,z2,IgnoreObj)\n   x=IntersectAll(x1,y1,z1,x2,y2,z2,IgnoreObj)\n   Returns 1 if the ray cast hits ANY entity or lightmapped geometry, and adjusts ray to account for terrain and does not report a terrain hit\n   IntersectStatic(x1,y1,z1,x2,y2,z2,IgnoreObj)\n   x=IntersectStatic(x1,y1,z1,x2,y2,z2,IgnoreObj)\n   Returns 1 if the ray cast hits non-animating entity or lightmapped geometry\n   IntersectStaticPerformant(x1,y1,z1,x2,y2,z2,IgnoreObj,index,life)\n   x=IntersectStaticPerformant(x1,y1,z1,x2,y2,z2,IgnoreObj,index,life)\n   Returns 1 if the ray cast hits non-animating entity or lightmapped geometry but maintains internal database for faster results, index to identify and life is\n   milliseconds to hold on database\n\n\n\n                                                                                 Page   5\n\n\n\n   MaxLua Command List\n\n\n   GetRayCollisionX()\n   x=GetRayCollisionX()\n   Returns the X position of the terrain hit position\n   GetIntersectCollisionY()\n   y=GetIntersectCollisionY()\n   Returns the Y position of the entity hit position\n   GetIntersectCollisionZ()\n   z=GetIntersectCollisionZ()\n   Returns the Z position of the entity hit position\n   GetIntersectCollisionNX()\n   x=GetIntersectCollisionNX()\n   Returns the X normal of the entity hit surface\n   GetIntersectCollisionNZ()\n   z=GetIntersectCollisionNZ()\n   Returns the Z normal of the entity hit surface\n   GetRayCollisionY()\n   y=GetRayCollisionY()\n   Returns the Y position of the terrain hit position\n   CollisionOn(e)\n   CollisionOn(e)\n\n   CollisionOff(e)\n   CollisionOff(e)\n   GetIntersectCollisionX()\n   x=GetIntersectCollisionX()\n   Returns the X position of the entity hit position\n   GetIntersectCollisionNY()\n   y=GetIntersectCollisionNY()\n   Returns the Y normal of the entity hit surface\n   GetObjectColBox( obj )\n   xmin, ymin, zmin, xmax, ymax, zmax = GetObjectColBox( obj )\n   Returns collision cube of object\n   GetEntityColBox( e )\n   xmin, ymin, zmin, xmax, ymax, zmax = GetEntityColBox( e )\n   Returns collision cube of entity\n   GetObjectCentre( obj )\n   x, y, z = GetObjectCentre( obj )\n   Returns actual center of object\n   GetObjectColCentre( obj )\n   x, y, z = GetObjectColCentre( obj )\n   Returns real collision center of object (middle of the visible model mesh)\n   AddObjectCollisionCheck( objectId )\n\n\n   RemoveObjectCollisionCheck( objectId )\n\n   GetObjectNumCollisions( objectId )\n   Returns the number of colisions with other objects that were detected for an object since the last call\n\n   GetObjectCollisionDetails( objectId, num )\n   Returns the specified collision details or the first one if num not specified:\n   -- objectId - the  object it hit\n   -- force    - how hard the two objects collided (this is a very small number usually)\n\n   GetTerrainNumCollisions( objectId )\n   Returns the number of colisions with the terrain were detected for an object since the last call\n   GetTerrainCollisionDetails( objectId, num )\n   Returns the specified collision details or the first one if num not specified:\n   -- latest   - flag indicating if this was the most recent collision\n   -- x, y, z  - world position of the collision\n\n\n\n                                                                                 Page   6\n\n\n\n   MaxLua Command List"
+}

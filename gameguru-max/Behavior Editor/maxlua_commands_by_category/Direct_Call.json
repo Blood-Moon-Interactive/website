@@ -1,0 +1,7 @@
+{
+  "category": "Direct Call",
+  "commands": [
+    "WrapAngle ( Angle, Dest, Smoothing )"
+  ],
+  "raw": "   WrapAngle ( Angle, Dest, Smoothing )\n   Will smoothly change Angle to Dest, returning in V. Smoothing 0 to 1."
+}

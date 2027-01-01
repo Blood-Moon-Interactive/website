@@ -1,0 +1,8 @@
+{
+  "category": "Entity Creation",
+  "commands": [
+    "DeleteNewEntity ( e )",
+    "SpawnNewEntity ( currente )"
+  ],
+  "raw": "   -------------------------------------------------------------------------------------\n   Ensures this entity element index is available by the level\n\n   DeleteNewEntity ( e )\n   Will delete any entity specified by e newly created during the level, but no original ones\n\n   SpawnNewEntity ( currente )\n   Will create a new entity by copying the entity specified by currente"
+}

@@ -33,22 +33,31 @@ document.addEventListener('DOMContentLoaded', async function() {
         // Show landing page by default (content is already in HTML)
         showContent('default');
         
-        // Prevent any automatic category loading by ensuring we stay on landing page
+        // Mark as initialized so hash navigation can load a category
+        isInitialized = true;
+        
         // Only load specific content if there's a hash in the URL
         const hash = window.location.hash.substring(1);
         if (hash) {
-            // Handle hash navigation if needed
-            const behavior = findBehaviorById(behaviorsData, hash);
-            if (behavior) {
-                loadBehaviorContent(hash);
+            if (hash.startsWith('category-')) {
+                // Old category links, for example #category-huds or #category-rpg
+                const wanted = hash.replace(/^category-/, '').replace(/-/g, ' ').toLowerCase();
+                const match = Object.keys(categoriesData).find(function (name) {
+                    return name.toLowerCase() === wanted;
+                });
+                if (match) {
+                    loadCategoryBehaviors(match);
+                }
+            } else if (hash !== 'behaviors' && hash !== 'categoryAccordion') {
+                const behavior = findBehaviorById(behaviorsData, hash);
+                if (behavior) {
+                    loadBehaviorContent(hash);
+                }
             }
         } else {
             // Explicitly ensure we're showing the landing page
             showContent('default');
         }
-        
-        // Mark as initialized to prevent any automatic redirects
-        isInitialized = true;
     } catch (error) {
         console.error('Initialization error:', error);
         setInnerHTML('defaultContent', `
@@ -313,44 +322,8 @@ function isValidEmail(email) {
 }
 
 function returnToHomePage() {
-    // Show default content area
-    showContent('default');
-    
-    // Reset the default content to the original landing page HTML
-    const defaultContent = document.getElementById('defaultContent');
-    defaultContent.innerHTML = `
-        <div class="landing-page">
-            <div class="welcome-section mb-4">
-                <h1>Welcome to Blood Moon Interactive</h1>
-                <p class="lead">Your comprehensive resource for GameGuru MAX behaviors and tutorials.</p>
-            </div>
-
-            <div class="row mb-4">
-                <div class="col-md-9">
-                    <div class="intro-text">
-                        <h3>Getting Started</h3>
-                        <p>Welcome to Blood Moon Interactive's comprehensive GameGuru MAX behavior library. Whether you're a beginner looking to understand the basics or an experienced developer seeking advanced techniques, you'll find detailed documentation, step-by-step tutorials, and practical examples for every behavior in our collection.</p>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="quick-links card">
-                        <div class="card-header">
-                            <h4>Quick Links</h4>
-                        </div>
-                        <div class="card-body">
-                            <ul class="list-unstyled">
-                                <li><a href="#" class="quick-link">Popular Behaviors</a></li>
-                                <li><a href="#" class="quick-link">Recent Tutorials</a></li>
-                                <li><a href="#" class="quick-link">Community Submissions</a></li>
-                                <li><a href="#" class="quick-link" data-bs-toggle="modal" data-bs-target="#contactModal">Contact Us</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-        </div>
-    `;
+    // Go to the studio landing page at the site root
+    window.location.href = '/index.html';
 }
 
 function updateCopyrightYear() {

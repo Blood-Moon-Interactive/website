@@ -1,0 +1,10 @@
+{
+  "category": "AI Sound",
+  "commands": [
+    "GetNearestSoundDistance(x,y,z,category)",
+    "distance, whoe = GetNearestSoundDistance(x,y,z,category)",
+    "returns the closest distance greater than zero if a sound heard made by category of game architype MakeAISound(x,y,z,radius,category,e)",
+    "Make a sound with a specified category of game architype (0-neutral, 1-enemy, 2-player)"
+  ],
+  "raw": "   GetNearestSoundDistance(x,y,z,category)\n   distance, whoe = GetNearestSoundDistance(x,y,z,category)\n   returns the closest distance greater than zero if a sound heard made by category of game architype\n   MakeAISound(x,y,z,radius,category,e)\n   Make a sound with a specified category of game architype (0-neutral, 1-enemy, 2-player)\n\n\n                                                                                 Page   2\n\n\n\n   MaxLua Command List"
+}

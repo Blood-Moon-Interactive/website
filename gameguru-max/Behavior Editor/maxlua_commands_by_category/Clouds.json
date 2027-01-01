@@ -1,0 +1,25 @@
+{
+  "category": "Clouds",
+  "commands": [
+    "val = GetCloudDensity(), Get Cloud Density.",
+    "SetCloudDensity(val)",
+    "SetCloudDensity(val), Set Cloud Density.",
+    "GetCloudCoverage()",
+    "val = GetCloudCoverage(), Get Cloud Coverage.",
+    "SetCloudCoverage(val)",
+    "SetCloudCoverage(val), Set Cloud Coverage.",
+    "GetCloudHeight()",
+    "val = GetCloudHeight(), Get Cloud Height.",
+    "SetCloudHeight(val)",
+    "SetCloudHeight(val), Set Cloud Height.",
+    "SetCloudSpeed(val)",
+    "SetCloudSpeed(val), Set Cloud Speed.",
+    "GetCloudSpeed()",
+    "val = GetCloudSpeed(), Get Cloud Speed.",
+    "SetCloudThickness(val)",
+    "SetCloudThickness(val), Set Cloud Thickness.",
+    "GetCloudThickness()",
+    "val = GetCloudThickness(), Get Cloud Thickness."
+  ],
+  "raw": "   GetCloudDensity()--------------------------------------------------------------------\n   val = GetCloudDensity(), Get Cloud Density.\n\n   SetCloudDensity(val)\n   SetCloudDensity(val), Set Cloud Density.\n\n   GetCloudCoverage()\n   val = GetCloudCoverage(), Get Cloud Coverage.\n   SetCloudCoverage(val)\n   SetCloudCoverage(val), Set Cloud Coverage.\n\n   GetCloudHeight()\n   val = GetCloudHeight(), Get Cloud Height.\n   SetCloudHeight(val)\n   SetCloudHeight(val), Set Cloud Height.\n\n   SetCloudSpeed(val)\n   SetCloudSpeed(val), Set Cloud Speed.\n   GetCloudSpeed()\n   val = GetCloudSpeed(), Get Cloud Speed.\n\n   SetCloudThickness(val)\n   SetCloudThickness(val), Set Cloud Thickness.\n\n   GetCloudThickness()\n   val = GetCloudThickness(), Get Cloud Thickness."
+}

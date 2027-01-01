@@ -1,0 +1,8 @@
+{
+  "category": "Screen",
+  "commands": [
+    "GetDeviceHeight()",
+    "GetDesktopHeight()"
+  ],
+  "raw": "   GetDeviceHeight()\n   Returns the current display height in pixels\n   GetDeviceWidth()\n   Returns the display width in pixels\n\n   GetDesktopHeight()\n   Returns the current desktop height\n\n   Returns the current desktop width"
+}

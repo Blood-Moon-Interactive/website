@@ -1,0 +1,14 @@
+{
+  "category": "System",
+  "commands": [
+    "SetGameMusicVolume(v)",
+    "SwitchScript(e,str)",
+    "SetLoadingResource(i,v)",
+    "SetGameQuality(v)",
+    "SetPlayerFOV(v)",
+    "SetGameSoundVolume(v)",
+    "SetOcclusion(#)",
+    "# = 0 (off) to 100 (max). 10 and under for minimal popping"
+  ],
+  "raw": "                                                                                 Page  51\n\n\n\n   MaxLua Command List\n\n\n   SetGameMusicVolume(v)\n   SetGameMusicVolume(v)\n\n   SwitchScript(e,str)\n   SwitchScript(e,str)\n   SetLoadingResource(i,v)\n   SetLoadingResource(i,v)\n\n   SetGameQuality(v)\n   SetGameQuality(v)\n\n   SetPlayerFOV(v)\n   SetPlayerFOV(v)\n   SetGameSoundVolume(v)\n   SetGameSoundVolume(v)\n\n   SetOcclusion(#)\n   # = 0 (off) to 100 (max). 10 and under for minimal popping"
+}

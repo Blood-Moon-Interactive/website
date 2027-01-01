@@ -1,0 +1,23 @@
+{
+  "category": "Relationship",
+  "commands": [
+    "SetEntityTurnSpeed(e)",
+    "GetNearestEntityDestroyed(mode)",
+    "e = GetNearestEntityDestroyed(mode) -- returns the closest entity that was destroyed. Mode reserved.",
+    "GetEntityHasWeapon(e)",
+    "GetEntityTurnSpeed(e)",
+    "Get the turn speed of the object GetEntityViewAngle(e)",
+    "GetEntityMoveSpeed(e)",
+    "GetEntityCanFire(e)",
+    "GetEntityMarkerMode(e)",
+    "Get the marker mode value SetEntityMoveSpeed(e)",
+    "GetEntityViewRange(e)",
+    "Get the cone range of the object GetEntityRelationshipType(e,i)",
+    "SetEntityAllegiance(e)",
+    "Set the allegiance value for this object (\"0=Enemy\", \"1=Ally\", \"2=Neutral\")",
+    "GetEntityPatrolMode(e)",
+    "GetEntityAllegiance(e)",
+    "Get the allegiance value for this object (\"-1=None\", \"0=Enemy\", \"1=Ally\", \"2=Neutral\")"
+  ],
+  "raw": "   -------------------------------------------------------------------------------------\n   Get the data specified in the UI for the connection for an entID\n\n   SetEntityTurnSpeed(e)\n   Set the turn speed of the object\n\n   GetNearestEntityDestroyed(mode)\n   e = GetNearestEntityDestroyed(mode) -- returns the closest entity that was destroyed. Mode reserved.\n   GetEntityHasWeapon(e)\n   Returns the WeaponID of any weapon assigned to this object\n\n   GetEntityTurnSpeed(e)\n   Get the turn speed of the object\n   GetEntityViewAngle(e)\n   Get the cone angle of the object\n\n   GetEntityMoveSpeed(e)\n   Get the move speed of the object\n\n   Get one of ten other connected entID\n\n   GetEntityCanFire(e)\n   Can the character fire a weapon right now\n\n   GetEntityMarkerMode(e)\n   Get the marker mode value\n   SetEntityMoveSpeed(e)\n   Set the move speed of the object\n\n   GetEntityViewRange(e)\n   Get the cone range of the object\n   GetEntityRelationshipType(e,i)\n   Get the type of connection for an entID\n\n   SetEntityAllegiance(e)\n   Set the allegiance value for this object (\"0=Enemy\", \"1=Ally\", \"2=Neutral\")\n   GetEntityPatrolMode(e)\n   Get the patrol mode for this object\n\n   GetEntityAllegiance(e)\n   Get the allegiance value for this object (\"-1=None\", \"0=Enemy\", \"1=Ally\", \"2=Neutral\")"
+}

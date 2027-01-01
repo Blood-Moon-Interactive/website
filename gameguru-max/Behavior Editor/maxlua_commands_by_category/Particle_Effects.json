@@ -1,0 +1,18 @@
+{
+  "category": "Particle Effects",
+  "commands": [
+    "EffectStart(e)",
+    "EffectStop(e)",
+    "Stops the animation of a particle effect of the specified Entity EffectSetLocalRotation(e,x,y,z)",
+    "EffectSetBurstMode(e,mode)",
+    "Set mode to 1 for a single burst when fired. EffectSetFloorReflection(e,active,height)",
+    "EffectSetSpeed(e,speed)",
+    "EffectSetOpacity(e,opacity)",
+    "Sets the overall opacity of the specified Entity particle effect, default is 100 EffectSetParticleSize(e,size)",
+    "EffectSetBounciness(e,bounciness)",
+    "EffectFireBurst(e)",
+    "Trigger a particle effect set to automode of zero to burst a particle effect one time EffectSetLifespan(e,lifespan)",
+    "EffectSetLocalPosition(e,x,y,z)"
+  ],
+  "raw": "   EffectStart(e)\n   Starts the animation of a particle effect of the specified Entity\n\n   EffectStop(e)\n   Stops the animation of a particle effect of the specified Entity\n   EffectSetLocalRotation(e,x,y,z)\n   Sets the local rotation of the emitter of this particle effect\n\n   EffectSetBurstMode(e,mode)\n   Set mode to 0 to have the particle effect repeat.\n   Set mode to 1 for a single burst when fired.\n   EffectSetFloorReflection(e,active,height)\n   Set the collision reflection floor for this particle effect\n\n   Sets the overall color of the specified Entity particle effect, component range is 0 to 255\n\n   EffectSetSpeed(e,speed)\n   Sets the overall speed of the specified Entity particle effect, default is 100\n\n   EffectSetOpacity(e,opacity)\n   Sets the overall opacity of the specified Entity particle effect, default is 100\n   EffectSetParticleSize(e,size)\n   Sets the overall size of the particle associated with particle effect, default is 100\n\n                                                                                 Page  23\n\n\n\n   MaxLua Command List\n\n\n   EffectSetBounciness(e,bounciness)\n   Set the bounciness of the particle, the default is 100 and ranges from 0 to 500\n\n   EffectFireBurst(e)\n   Trigger a particle effect set to automode of zero to burst a particle effect one time\n   EffectSetLifespan(e,lifespan)\n   Sets the overall lifespan of a single particle in the particle effect, default is 100\n\n   EffectSetLocalPosition(e,x,y,z)\n   Sets the local position of the emitter of this particle effect"
+}

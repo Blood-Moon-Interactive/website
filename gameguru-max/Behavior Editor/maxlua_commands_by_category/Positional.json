@@ -1,0 +1,28 @@
+{
+  "category": "Positional",
+  "commands": [
+    "ResetPosition(e,x,y,z)",
+    "NewXValue(current,angle,distance)",
+    "NewZValue(current,angle,distance)",
+    "RotateX(e,v)",
+    "RotateLimbX(e,v)",
+    "SetFreezePosition(x,y,z)",
+    "MoveUp(e,v)",
+    "MoveForward(e,v)",
+    "MoveBackward(e,v)",
+    "SetHoverFactor(e,v)",
+    "SetRotation(e,x,y,z)",
+    "ResetRotation(e,x,y,z)",
+    "ModulateSpeed(e,v)",
+    "RotateY(e,v)",
+    "RotateZ(e,v)",
+    "SetLimbIndex(e,v)",
+    "RotateLimbY(e,v)",
+    "RotateLimbZ(e,v)",
+    "TransportToFreezePositionOnly()",
+    "SetFreezeAngle(ax,ay,az)",
+    "TransportToFreezePosition()",
+    "SetPosition(e,x,y,z)"
+  ],
+  "raw": "   ResetPosition(e,x,y,z)\n   ResetPosition(e,x,y,z)\n\n   NewXValue(current,angle,distance)\n   Projects a new x position from the specified angle and distance\n\n   NewZValue(current,angle,distance)\n   Projects a new z position from the specified angle and distance\n\n   RotateX(e,v)\n   RotateX(e,v)\n   RotateLimbX(e,v)\n   RotateLimbX(e,v)\n\n\n\n                                                                                 Page  43\n\n\n\n   MaxLua Command List\n\n\n   SetFreezePosition(x,y,z)\n   SetFreezePosition(x,y,z)\n\n   MoveUp(e,v)\n   MoveUp(e,v)\n   MoveForward(e,v)\n   MoveForward(e,v)\n\n   MoveBackward(e,v)\n   MoveBackward(e,v)\n\n   SetHoverFactor(e,v)\n   SetHoverFactor(e,v)\n   SetRotation(e,x,y,z)\n   SetRotation(e,x,y,z)\n\n   ResetRotation(e,x,y,z)\n   ResetRotation(e,x,y,z)\n   ModulateSpeed(e,v)\n   ModulateSpeed(e,v)\n\n   RotateY(e,v)\n   RotateY(e,v)\n   RotateZ(e,v)\n   RotateZ(e,v)\n\n   SetLimbIndex(e,v)\n   SetLimbIndex(e,v)\n\n   RotateLimbY(e,v)\n   RotateLimbY(e,v)\n   RotateLimbZ(e,v)\n   RotateLimbZ(e,v)\n\n   TransportToFreezePositionOnly()\n\n   SetFreezeAngle(ax,ay,az)\n   SetFreezeAngle(ax,ay,az)\n\n   TransportToFreezePosition()\n\n   SetPosition(e,x,y,z)\n   SetPosition(e,x,y,z)"
+}

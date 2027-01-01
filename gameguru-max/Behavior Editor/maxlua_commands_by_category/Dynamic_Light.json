@@ -1,0 +1,22 @@
+{
+  "category": "Dynamic Light",
+  "commands": [
+    "GetLightEuler ( lightNum )",
+    "x, y, z = GetLightEuler ( lightNum ) -- get the euler angles from the light direction",
+    "SetLightEuler( lightNum, x, y, z )",
+    "set euler angles for the light direction HideLight(e)",
+    "HideLight(e)",
+    "ShowLight(e)",
+    "GetEntityLightNumber( e )",
+    "GetLightRGB( lightNum )",
+    "GetLightPosition( lightNum )",
+    "GetLightAngle( LightNum )",
+    "range = GetLightRange ( lightNum )",
+    "SetLightAngle( lightNum, xv, yv, zv )",
+    "Set a vector (-1 to 1) to each angle which is then converted to 0-360",
+    "SetLightRGB ( lightNum, r, g, b )",
+    "Sets the new color of the specified dynamic light SetLightRange ( lightNum, range )",
+    "Sets the new range (1 to 10000) of the specified light"
+  ],
+  "raw": "   GetLightEuler ( lightNum )\n   x, y, z = GetLightEuler ( lightNum ) -- get the euler angles from the light direction\n   SetLightEuler( lightNum, x, y, z )\n   SetLightEuler( lightNum, x, y, z )\n   set euler angles for the light direction\n   HideLight(e)\n   HideLight(e)\n\n   ShowLight(e)\n\n\n   GetEntityLightNumber( e )\n   Returns the internal light number held by the entity\n\n   GetLightRGB( lightNum )\n   Returns the RGB color of the dynamic light specified\n\n   GetLightPosition( lightNum )\n   Returns the XYZ position of the dynamic light specified\n\n   GetLightAngle( LightNum )\n   Returns the angle vector of the dynamic light specified\n\n   range = GetLightRange ( lightNum )\n   Returns the range value of the dynamic light specified\n\n   Sets the new position of the specified dynamic light\n\n   SetLightAngle( lightNum, xv, yv, zv )\n   Set a vector (-1 to 1) to each angle which is then converted to 0-360\n\n   SetLightRGB ( lightNum, r, g, b )\n   Sets the new color of the specified dynamic light\n   SetLightRange ( lightNum, range )\n   Sets the new range (1 to 10000) of the specified light"
+}

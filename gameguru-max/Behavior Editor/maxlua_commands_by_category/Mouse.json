@@ -1,0 +1,19 @@
+{
+  "category": "Mouse",
+  "commands": [
+    "CurveValue(dest,current,smooth)",
+    "x=CurveValue(dest,current,smooth)",
+    "a=CurveAngle(dest,current,smooth)",
+    "As CurveValue but handles angles from 0-360 degrees DeactivateMouse()",
+    "DeactivateMouse()",
+    "Convert2DTo3D(ScreenPercentX,ScreenPercentY)",
+    "px,py,pz = 3D Position. dx,dy,dz = 3D Direction for use with IntersectAll or similar calls.",
+    "MouseMoveX()",
+    "x=MouseMoveX()",
+    "ActivateMouse()",
+    "MouseMoveY()",
+    "y=MouseMoveY()",
+    "Repositions the hardware mouse pointer in real-time (screen size coords)"
+  ],
+  "raw": "   CurveValue(dest,current,smooth)\n   x=CurveValue(dest,current,smooth)\n   Returns the smoothed value based on the smooth factor\n   CurveAngle(dest,current,smooth)\n   a=CurveAngle(dest,current,smooth)\n   As CurveValue but handles angles from 0-360 degrees\n   DeactivateMouse()\n   DeactivateMouse()\n\n   Convert2DTo3D(ScreenPercentX,ScreenPercentY)\n   px,py,pz = 3D Position. dx,dy,dz = 3D Direction for use with IntersectAll or similar calls.\n   ScreenPosX,Scr\n\n\n\n                                                                                 Page  19\n\n\n\n   MaxLua Command List\n\n\n   MouseMoveX()\n   x=MouseMoveX()\n   Returns the mouse delta since the last time it was called\n   ActivateMouse()\n   ActivateMouse()\n\n   MouseMoveY()\n   y=MouseMoveY()\n   Returns the mouse delta since the last time it was called\n   PositionMouse(x,y)\n   Repositions the hardware mouse pointer in real-time (screen size coords)"
+}

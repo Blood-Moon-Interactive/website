@@ -1,0 +1,9 @@
+{
+  "category": "Flashlight",
+  "commands": [
+    "# = 1 switches the flash light on, 0 off",
+    "SetFlashLightKeyEnabled(#)",
+    "# = 1 for on, 0 for off. Disables the flash light key from being used"
+  ],
+  "raw": "   SetFlashLight(#)---------------------------------------------------------------------\n   # = 1 switches the flash light on, 0 off\n\n   SetFlashLightKeyEnabled(#)\n   # = 1 for on, 0 for off. Disables the flash light key from being used"
+}

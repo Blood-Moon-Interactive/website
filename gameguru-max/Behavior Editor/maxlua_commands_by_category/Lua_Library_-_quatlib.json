@@ -1,0 +1,17 @@
+{
+  "category": "Lua Library - quatlib",
+  "commands": [
+    "Q.FromEuler (pitch, yaw, roll)",
+    "-- roll (bank) : rotation around Z axiz (radians!!)",
+    "-- pitch (attitude) : rotation around X axis (radians!!)",
+    "-- yaw (heading) : rotation around Y axis (radians!!)",
+    "Q.ToEuler (q)",
+    "Q.Conjugate (q)",
+    "Q.Normalise (q)",
+    "Q.Add (q1, q2)",
+    "Q.Mul (q1, q2)",
+    "Q.SLerp( qa, qb, t )",
+    "Q.NLerp( qa, qb, t)"
+  ],
+  "raw": "   Q.FromEuler (pitch, yaw, roll)\n   -- roll  (bank)     : rotation around Z axiz  (radians!!)\n   -- pitch (attitude) : rotation around X axis  (radians!!)\n   -- yaw   (heading)  : rotation around Y axis  (radians!!)\n   Q.ToEuler (q)\n\n\n   Q.Conjugate (q)\n\n   Q.Normalise (q)\n\n\n   Q.Add (q1, q2)\n\n   Q.Mul (q1, q2)\n\n\n   Q.SLerp( qa, qb, t )\n\n\n   Q.NLerp( qa, qb, t)"
+}

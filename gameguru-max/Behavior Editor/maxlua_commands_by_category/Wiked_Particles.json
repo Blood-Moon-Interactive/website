@@ -1,0 +1,12 @@
+{
+  "category": "Wiked Particles",
+  "commands": [
+    "WParticleEffectPosition(EffectID,x,y,z)",
+    "EffectID = WParticleEffectLoad(\"FileName\") -- Load a particle effect and return EffectID",
+    "WParticleEffectAction(EffectID,Action)",
+    "Perform actions on the particle effect (1 = Burst all. 2 = Pause. 3 = Resume. 4 = Restart)",
+    "WParticleEffectVisible(EffectID,0)",
+    "Hide or show the particle effect (0 = Hide , 1 = Show)"
+  ],
+  "raw": "   WParticleEffectPosition(EffectID,x,y,z)\n   Position the particle effect.\n\n   EffectID = WParticleEffectLoad(\"FileName\") -- Load a particle effect and return EffectID\n\n   WParticleEffectAction(EffectID,Action)\n   Perform actions on the particle effect (1 = Burst all. 2 = Pause. 3 = Resume. 4 = Restart)\n\n   WParticleEffectVisible(EffectID,0)\n   Hide or show the particle effect (0 = Hide , 1 = Show)"
+}

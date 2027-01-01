@@ -1,0 +1,5 @@
+{
+  "category": "Returns 1 if a character objects 'mode' was successfully changed (mode 1=character, 0=non-character)",
+  "commands": [],
+  "raw": ""
+}

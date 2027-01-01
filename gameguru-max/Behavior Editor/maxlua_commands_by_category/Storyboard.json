@@ -1,0 +1,16 @@
+{
+  "category": "Storyboard",
+  "commands": [
+    "GetCollectionQuestQuantity()",
+    "ScreenToggle ( HUD Screen Name )",
+    "SetScreenElementColor ( elementID, r, g, b, a )",
+    "GetCollectionQuestAttribute(questindex,\"attrib\")",
+    "value = GetCollectionQuestAttribute(questindex,\"attrib\")",
+    "value = GetCollectionQuestAttributeLabel(attribindex)",
+    "MoveInventoryItem ( from, to, collectionID, slot )",
+    "AddInventoryItem ( to, collectionID, newe, slot )",
+    "GetCollectionQuestAttributeQuantity()",
+    "totalattribs = GetCollectionQuestAttributeQuantity()"
+  ],
+  "raw": "   GetCollectionAttributeQuantity-------------------------------------------------------\n\n\n   SetScreenWidgetValue\n\n\n   SetScreenElementVisibility\n\n   GetScreenElementName\n\n\n   GetCurrentScreen\n\n   GetInventoryTotal\n\n\n   GetScreenElementID\n\n   GetScreenElementsType\n\n\n   CheckScreenToggles\n\n\n   GetCollectionQuestQuantity()\n   Returns total number of quests in the game\n\n   GetInventoryName\n\n   ScreenToggle ( HUD Screen Name )\n   Switch to the specified HUD screen\n\n   GetInventoryItem\n\n   GetStoryboardActive\n\n\n   SetScreenElementColor ( elementID, r, g, b, a )\n\n   DisplayCurrentScreen\n\n\n   GetInventoryExist\n\n\n   GetScreenElements\n\n   GetScreenWidgetValue\n\n\n   MakeInventoryContainer\n\n\n\n                                                                                 Page  50\n\n\n\n   MaxLua Command List\n\n\n   GetScreenElementArea\n\n\n   SetScreenElementPosition\n\n   GetScreenElementTypeID\n\n\n   SetScreenElementText\n\n\n   GetCollectionItemQuantity\n\n   GetInventoryItemID\n\n\n   GetScreenElementDetails\n\n   GetInventoryItemSlot\n\n\n   GetCollectionQuestAttribute(questindex,\"attrib\")\n   value = GetCollectionQuestAttribute(questindex,\"attrib\")\n   Returns the value stored in the attrib label of the specified quest\n   GetCollectionQuestAttributeLabel(attribindex)\n   value = GetCollectionQuestAttributeLabel(attribindex)\n   Returns the label string stored at this position in the attribute list\n   DeleteAllInventoryContainers()\n\n   DisplayScreen\n\n\n   MoveInventoryItem ( from, to, collectionID, slot )\n   MoveInventoryItem ( from, to, collectionID, slot )\n   Moves an inventory item from the inventory collection to another collection and slot\n   GetCollectionItemAttribute\n\n\n   GetCollectionAttributeLabel\n\n   SetInventoryItemSlot\n\n\n   AddInventoryItem ( to, collectionID, newe, slot )\n\n   InitScreen\n\n\n   GetInventoryQuantity\n\n   GetCollectionQuestAttributeQuantity()\n   totalattribs = GetCollectionQuestAttributeQuantity()\n   Returns the total number of quest attribute labels used\n   SetScreenHUDGlobalScale\n\n\n   SetScreenWidgetSelection"
+}

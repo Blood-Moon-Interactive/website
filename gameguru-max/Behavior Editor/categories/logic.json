@@ -1,0 +1,266 @@
+{
+  "category": "Logic",
+  "icon": "fas fa-cogs",
+  "color": "#6c757d",
+  "blocks": [
+    {
+      "command": "IfCondition",
+      "name": "If Condition",
+      "icon": "fas fa-question-circle",
+      "description": "Execute code only if a condition is true",
+      "inputs": [
+        {
+          "name": "Condition Type",
+          "type": "select",
+          "options": [
+            {"value": "health", "label": "Health > 0"},
+            {"value": "distance", "label": "Distance to Player"},
+            {"value": "animation", "label": "Animation Finished"},
+            {"value": "sound", "label": "Sound Playing"},
+            {"value": "collision", "label": "Collision Detected"},
+            {"value": "custom", "label": "Custom Condition"}
+          ],
+          "default": "health",
+          "description": "Type of condition to check"
+        },
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Entity to check condition for"
+        },
+        {
+          "name": "Threshold",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Threshold value for condition"
+        }
+      ],
+      "luaCode": "if {condition} then\n    -- Code inside if block\nend"
+    },
+    {
+      "command": "Wait",
+      "name": "Wait",
+      "icon": "fas fa-clock",
+      "description": "Wait for a specified amount of time",
+      "inputs": [
+        {
+          "name": "Duration (ms)",
+          "type": "number",
+          "placeholder": "1000",
+          "default": "1000",
+          "description": "Time to wait in milliseconds"
+        }
+      ],
+      "luaCode": "-- Wait for {duration} milliseconds\n-- Note: This would need to be implemented with a timer"
+    },
+    {
+      "command": "Loop",
+      "name": "Loop",
+      "icon": "fas fa-redo",
+      "description": "Repeat a block of code",
+      "inputs": [
+        {
+          "name": "Loop Type",
+          "type": "select",
+          "options": [
+            {"value": "forever", "label": "Forever"},
+            {"value": "count", "label": "Count"},
+            {"value": "while", "label": "While Condition"}
+          ],
+          "default": "forever",
+          "description": "Type of loop"
+        },
+        {
+          "name": "Count",
+          "type": "number",
+          "placeholder": "10",
+          "default": "10",
+          "description": "Number of times to loop (if count type)"
+        }
+      ],
+      "luaCode": "for i = 1, {count} do\n    -- Code inside loop\nend"
+    },
+    {
+      "command": "SetVariable",
+      "name": "Set Variable",
+      "icon": "fas fa-tag",
+      "description": "Set a variable to a value",
+      "inputs": [
+        {
+          "name": "Variable Name",
+          "type": "text",
+          "placeholder": "myVariable",
+          "default": "myVariable",
+          "description": "Name of the variable"
+        },
+        {
+          "name": "Value",
+          "type": "text",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Value to assign to variable"
+        }
+      ],
+      "luaCode": "local {variableName} = {value}"
+    },
+    {
+      "command": "GetVariable",
+      "name": "Get Variable",
+      "icon": "fas fa-tag",
+      "description": "Get the value of a variable",
+      "inputs": [
+        {
+          "name": "Variable Name",
+          "type": "text",
+          "placeholder": "myVariable",
+          "default": "myVariable",
+          "description": "Name of the variable"
+        }
+      ],
+      "luaCode": "local value = {variableName}",
+      "hasOutput": true
+    },
+    {
+      "command": "MathOperation",
+      "name": "Math Operation",
+      "icon": "fas fa-calculator",
+      "description": "Perform a mathematical operation",
+      "inputs": [
+        {
+          "name": "Operation",
+          "type": "select",
+          "options": [
+            {"value": "add", "label": "Add (+)"},
+            {"value": "subtract", "label": "Subtract (-)"},
+            {"value": "multiply", "label": "Multiply (*)"},
+            {"value": "divide", "label": "Divide (/)"},
+            {"value": "modulo", "label": "Modulo (%)"},
+            {"value": "power", "label": "Power (^)"}
+          ],
+          "default": "add",
+          "description": "Mathematical operation to perform"
+        },
+        {
+          "name": "Value A",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "First value"
+        },
+        {
+          "name": "Value B",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Second value"
+        }
+      ],
+      "luaCode": "local result = {valueA} {operation} {valueB}",
+      "hasOutput": true
+    },
+    {
+      "command": "CompareValues",
+      "name": "Compare Values",
+      "icon": "fas fa-balance-scale",
+      "description": "Compare two values",
+      "inputs": [
+        {
+          "name": "Comparison",
+          "type": "select",
+          "options": [
+            {"value": "==", "label": "Equal (=)"},
+            {"value": "~=", "label": "Not Equal (≠)"},
+            {"value": ">", "label": "Greater Than (>)"},
+            {"value": "<", "label": "Less Than (<)"},
+            {"value": ">=", "label": "Greater or Equal (≥)"},
+            {"value": "<=", "label": "Less or Equal (≤)"}
+          ],
+          "default": "==",
+          "description": "Comparison operator"
+        },
+        {
+          "name": "Value A",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "First value to compare"
+        },
+        {
+          "name": "Value B",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Second value to compare"
+        }
+      ],
+      "luaCode": "local result = {valueA} {comparison} {valueB}",
+      "hasOutput": true
+    },
+    {
+      "command": "RandomNumber",
+      "name": "Random Number",
+      "icon": "fas fa-dice",
+      "description": "Generate a random number",
+      "inputs": [
+        {
+          "name": "Minimum",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Minimum value"
+        },
+        {
+          "name": "Maximum",
+          "type": "number",
+          "placeholder": "100",
+          "default": "100",
+          "description": "Maximum value"
+        }
+      ],
+      "luaCode": "local randomValue = math.random({min}, {max})",
+      "hasOutput": true
+    },
+    {
+      "command": "FunctionCall",
+      "name": "Call Function",
+      "icon": "fas fa-function",
+      "description": "Call a custom function",
+      "inputs": [
+        {
+          "name": "Function Name",
+          "type": "text",
+          "placeholder": "myFunction",
+          "default": "myFunction",
+          "description": "Name of the function to call"
+        },
+        {
+          "name": "Parameters",
+          "type": "text",
+          "placeholder": "param1, param2",
+          "default": "",
+          "description": "Function parameters (comma separated)"
+        }
+      ],
+      "luaCode": "{functionName}({parameters})"
+    },
+    {
+      "command": "ReturnValue",
+      "name": "Return Value",
+      "icon": "fas fa-undo",
+      "description": "Return a value from a function",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "text",
+          "placeholder": "result",
+          "default": "result",
+          "description": "Value to return"
+        }
+      ],
+      "luaCode": "return {value}"
+    }
+  ]
+}

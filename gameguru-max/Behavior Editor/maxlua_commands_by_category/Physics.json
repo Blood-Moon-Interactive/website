@@ -1,0 +1,11 @@
+{
+  "category": "Physics",
+  "commands": [
+    "Scale(e,v)",
+    "Scales entity (e) to size (v)",
+    "GravityOff(e)",
+    "GravityOn(e)",
+    "Set the ragdoll force(e,limb,x,y,z,v)"
+  ],
+  "raw": "   Scale(e,v)\n   Scales entity (e)  to size (v)\n   GravityOff(e)\n   Turns gravity off on 'e'\n\n   GravityOn(e)\n   Turnse gravity on for 'e'\n\n   Set the ragdoll force(e,limb,x,y,z,v)"
+}

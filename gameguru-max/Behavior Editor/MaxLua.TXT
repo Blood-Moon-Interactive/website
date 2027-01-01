@@ -1,0 +1,4060 @@
+
+
+   MaxLua Command List
+
+
+
+   2D to 3D
+
+   -------------------------------------------------------------------------------------
+   px,py,pz,dx,dy,dz = Convert2DTo3D(ScreenPercentX,ScreenPercentY)
+   px,py,pz = 3D Position. dx,dy,dz = 3D Direction for use with IntersectAll or similar calls.
+
+   ScreenPosX,ScreenPosY = Convert3DTo2D(x,y,z)
+   Convert a 3D positon into 2D screen positions.
+   ScreenCoordsToPercent(ScreenPosX,ScreenPosY)
+   ScreenPercentX,ScreenPercentX = ScreenCoordsToPercent(ScreenPosX,ScreenPosY)
+   Convert 2D screen positions into screen percentage position.
+
+
+   AI Entity
+   -------------------------------------------------------------------------------------
+   AIEntityGoToPosition(obj,x,z)
+   Where obj is the object number of the entity.Use this for legacy AI bot movement
+   AIEntityGoToPosition(obj,x,z,containerindex)
+   Where obj is the object number of the entity. New decoupled AI bot manual control
+
+   AISetEntityControl(obj,controlmode)
+   Where obj is the object number of the entity. See DarkAI docs for parameter descriptions
+   AIEntityStop(obj)
+   Where obj is the object number of the entity. See DarkAI docs for parameter descriptions
+
+   AIGetEntityCanSee(obj,x,z,groundflag)
+   Where obj is the object number of the entity. See DarkAI docs for parameter descriptions
+
+   Where obj is the object number of the entity. See DarkAI docs for parameter descriptions
+
+   AIGetEntityHeardSound(obj)
+   Where obj is the object number of the entity. See DarkAI docs for parameter descriptions
+
+   AICouldSee(obj,x,y,z)
+   Where obj is the object number of the entity. XYZ of the point in space tested line of sight by the AI
+   AIGetEntityIsMoving(obj)
+   Where obj is the object number of the entity. See DarkAI docs for parameter descriptions
+
+   AISetEntityPosition(obj,x,y,z)
+   Where obj is the object number of the entity and XYZ are the new coordinates
+   AISetEntityTurnSpeed(obj,speed)
+   Where obj is the object number and speed is the turning speed for navigating entities
+
+   AIGetEntitySpeed(obj)
+   Where obj is the object number of the entity and returns the movement speed of the entity
+
+   Returns the number of created paths
+
+   AIGetPathCountPoints(pathnumber)
+   Where pathnumber is the internal number of the path
+
+   AIPathGetPointX(pathnumber,pointindex)
+   Where obj is the object number of the entity. See DarkAI docs for parameter descriptions
+   AIPathGetPointY(pathnumber,pointindex)
+   Where obj is the object number of the entity. See DarkAI docs for parameter descriptions
+
+   AIPathGetPointZ(pathnumber,pointindex)
+   Where obj is the object number of the entity. See DarkAI docs for parameter descriptions
+   AIGetTotalCover()
+   Returns the number of created cover zones
+
+
+                                                                                 Page   1
+
+
+
+   MaxLua Command List
+
+
+   AICoverGetPointX(coverindex)
+   Where coverindex is the index of the cover marker and returns the X position
+
+   AICoverGetPointY(coverindex)
+   Where coverindex is the index of the cover marker and returns the Y position
+   AICoverGetPointZ(coverindex)
+   Where coverindex is the index of the cover marker and returns the Z position
+
+   AICoverGetAngle(coverindex)
+   Where coverindex is the index of the cover marker and returns the Y angle position
+
+   AICoverGetIfUsed(coverindex)
+   Where coverindex is the index of the cover marker and returns string from IFUSED field
+   GetSpeech(e)
+   istalking = GetSpeech(e)
+   Returns 1 while mouth data is playing through character associated with E
+   RDFindPath(x1,y1,z1,x2,y2,z2)
+   Asks navigation system to work out a path between two coordinates in the level
+
+   RDGetPathPointCount()
+   Returns the number of points along the path calculated with RDFindPath
+
+   RDGetPathPointX(pointindex)
+   Returns the X coordinate of the specified point
+
+   RDGetPathPointY(pointindex)
+   Returns the Y coordinate of the specified point
+
+   RDGetPathPointZ(pointindex)
+   Returns the Z coordinate of the specified point
+
+   StartMoveAndRotateToXYZ(e,movespeed,turnspeed,tiltmode,stopatdist)
+   Starts the specified entity along a path previously calculated with RDFindPath, and optionally allows to stop before very end by 'stopatdist'
+   MoveAndRotateToXYZ(e,movespeed,turnspeed,stopatdist)
+   pointindex, remainingdistance = MoveAndRotateToXYZ(e,movespeed,turnspeed,stopatdist)
+   Continually moves entity along path at move and turn speed specified, and optionally allows to stop before very end by 'stopatdist'
+   SetEntityPathRotationMode(e,mode)
+   Set to 0 to disable object rotation when it follows a path (defaults to 1 to rotate the object to follow path direction)
+
+   AdjustPositionToGetLineOfSight(ignoreobj,x,y,z,targetx,targety,targetz,adjustmentradius)
+   success, x, z = AdjustPositionToGetLineOfSight(ignoreobj,x,y,z,targetx,targety,targetz,adjustmentradius)
+   RDIsWithinMesh(x,y,z)
+   result = RDIsWithinMesh(x,y,z)
+   Returns 1 if the XYZ coordinate is on the nav mesh
+   RDGetYFromMeshPosition(x,y,z)
+   y = RDGetYFromMeshPosition(x,y,z)
+   Returns the correcy Y coordinate of the nearest polygon surface on the nav mesh at specified position
+   RDBlockNavMesh(x,y,z,radius,blockmode)
+   Blocks an area on the nav mesh at specified position and radius, use blockmode of 1 to block
+
+   SetCharacterMode (e,mode)
+   success = SetCharacterMode (e,mode)
+   Returns 1 if a character objects 'mode' was successfully changed (mode 1=character, 0=non-character)
+
+   AI Sound
+   -------------------------------------------------------------------------------------
+   GetNearestSoundDistance(x,y,z,category)
+   distance, whoe = GetNearestSoundDistance(x,y,z,category)
+   returns the closest distance greater than zero if a sound heard made by category of game architype
+   MakeAISound(x,y,z,radius,category,e)
+   Make a sound with a specified category of game architype (0-neutral, 1-enemy, 2-player)
+
+
+                                                                                 Page   2
+
+
+
+   MaxLua Command List
+
+
+
+   Ammunition
+
+   -------------------------------------------------------------------------------------
+   Sets the ammo clip quantity for the held weapon of the entity
+
+   GetAmmoClip ( e )
+   ammoclip = GetAmmoClip ( e )
+   Returns the current ammo in clip for the held weapon of the entity
+
+   Animation
+   -------------------------------------------------------------------------------------
+   GetObjectAnimationFinished ( e )
+   flag = GetObjectAnimationFinished ( e )
+   Returns a 1 if the specified entity has finished playing the specified animation
+   GetObjectAnimationFinished ( e, shaveendframes )
+   flag = GetObjectAnimationFinished ( e, shaveendframes )
+   Returns a 1 if the specified entity has finished playing the specified animation but shaves specified number of frames off the end of the animation
+   CopyCharAnimState()
+   command used by the default player control mechanism
+
+   GetEntityElementBankIndex()
+   command used by the default player control mechanism
+   GetEntityAnimationStartFinish(e,name)
+   start, finish = GetEntityAnimationStartFinish(e,name)
+   return the start and finish frame of the specified animation in the object
+   GetEntityAnimationFound ( e, animsetindex )
+   flag = GetEntityAnimationFound ( e, animsetindex )
+   Returns a 1 if this value was set in FPE anim system (not CSI)
+   RunCharLoop()
+   Runs the legacy animation system to control character index GetGamePlayerStateCharAnimIndex()
+
+   SetAnimation(e)
+   SetAnimation(e)
+
+   SetAnimationName(e,str)
+
+   SetAnimationFrames(e,v)
+   SetAnimationFrames(e,v)
+
+   PlayAnimation(e)
+   PlayAnimation(e)
+   PlayAnimationFrom(e,v)
+   PlayAnimationFrom(e,v)
+
+   LoopAnimation(e)
+   LoopAnimation(e)
+   LoopAnimationFrom(e,v)
+   LoopAnimationFrom(e,v)
+
+   StopAnimation(e)
+   StopAnimation(e)
+
+   MoveWithAnimation(e,v)
+
+   SetAnimationSpeed(e,v)
+   SetAnimationSpeed(e,v)
+
+   SetAnimationFrame(e,v)
+   SetAnimationFrame(e,v)
+   GetAnimationFrame(e)
+   GetAnimationFrame(e)
+
+                                                                                 Page   3
+
+
+
+   MaxLua Command List
+
+
+   GetAnimationSpeed ( e )
+   speed = GetAnimationSpeed ( e )
+   Where e is the entity number and speed is the ANIMSPEED of the entity
+   SetAnimationSpeedModulation ( e, speed )
+   Where e is the entity number and speed is animation speed modulator
+
+   GetAnimationSpeedModulation ( e )
+   speed = GetAnimationSpeedModulation ( e )
+   Where e is the entity number and speed is the animation speed modulator
+   GetEntityAnimationNameExist(e,name)
+   count = GetEntityAnimationNameExist(e,name)
+   Return 1 if the animation name exists in the object
+   GetEntityAnimationNameExistAndPlaying(e,name)
+   result = GetEntityAnimationNameExistAndPlaying(e,name)
+   Return 1 if the animation name exists and is playing in the object
+   SetAnimFromAnimSet(e,iAnimSlot)
+
+   GetEntityAnimationTriggerFrame(e,triggerindex)
+   frame = GetEntityAnimationTriggerFrame(e,triggerindex)
+   Return the frame value of the trigger stored in the object anim by index (1-3)
+   GetEntityAnimationStart ( e, animsetindex )
+   frame = GetEntityAnimationStart ( e, animsetindex )
+   Returns frame (Y) stored in FPE under animX = Y,Z where X is animsetindex
+   GetEntityAnimationFinish ( e, animsetindex )
+   frame = GetEntityAnimationFinish ( e, animsetindex )
+   Returns frame (Z) stored in FPE under animX = Y,Z where X is animsetindex
+
+
+   Camera
+   -------------------------------------------------------------------------------------
+   PointCamera(cam,x,y,z)
+   Angles the specified camera towards the xyz position
+   SetCameraPanelDistance(v)
+   SetCameraPanelDistance(v)
+
+   SetCameraPanelFOV(v)
+   SetCameraPanelFOV(v)
+   SetCameraPanelZoomPercentage(v)
+   SetCameraPanelZoomPercentage(v)
+
+   SetCameraPanelWeaponFOV(v)
+   SetCameraPanelWeaponFOV(v)
+   PositionCamera(cam,x,y,z)
+   Positions the specified camera at the xyz position
+
+   MoveCamera(cam,step)
+   Moves the specified camera at its current angle by the step amount
+
+   SetCameraOverride ( i )
+   Where i is 0-off, 1-position only, 2-angle only, 3-position and angle
+   SetCameraPosition ( c, x, y, z )
+   Where c should be zero and XYZ are 3D coordinates
+
+   SetCameraAngle ( c, x, y, z )
+   Where c should be zero and XYZ are euler angles
+   GetCameraPositionX ( c )
+   V = GetCameraPositionX ( c )
+   Where V is the X coordinate of the specified camera
+   GetCameraPositionY ( c )
+   V = GetCameraPositionY ( c )
+   Where V is the Y coordinate of the specified camera
+
+
+                                                                                 Page   4
+
+
+
+   MaxLua Command List
+
+
+   GetCameraPositionZ ( c )
+   V = GetCameraPositionZ ( c )
+   Where V is the Z coordinate of the specified camera
+   GetCameraAngleX ( c )
+   V = GetCameraAngleX ( c )
+   Where V is the X angle of the specified camera
+   GetCameraAngleY ( c )
+   V = GetCameraAngleY ( c )
+   Where V is the Y angle of the specified camera
+   GetCameraAngleZ ( c )
+   V = GetCameraAngleZ ( c )
+   Where V is the Z angle of the specified camera
+
+   Clouds
+
+   GetCloudDensity()--------------------------------------------------------------------
+   val = GetCloudDensity(), Get Cloud Density.
+
+   SetCloudDensity(val)
+   SetCloudDensity(val), Set Cloud Density.
+
+   GetCloudCoverage()
+   val = GetCloudCoverage(), Get Cloud Coverage.
+   SetCloudCoverage(val)
+   SetCloudCoverage(val), Set Cloud Coverage.
+
+   GetCloudHeight()
+   val = GetCloudHeight(), Get Cloud Height.
+   SetCloudHeight(val)
+   SetCloudHeight(val), Set Cloud Height.
+
+   SetCloudSpeed(val)
+   SetCloudSpeed(val), Set Cloud Speed.
+   GetCloudSpeed()
+   val = GetCloudSpeed(), Get Cloud Speed.
+
+   SetCloudThickness(val)
+   SetCloudThickness(val), Set Cloud Thickness.
+
+   GetCloudThickness()
+   val = GetCloudThickness(), Get Cloud Thickness.
+
+   Collision
+
+   GetRayCollisionZ()-------------------------------------------------------------------
+   z=GetRayCollisionZ()
+   Returns the Z position of the terrain hit position
+   IntersectAllIncludeTerrain(x1,y1,z1,x2,y2,z2,IgnoreObj)
+   x=IntersectAllIncludeTerrain(x1,y1,z1,x2,y2,z2,IgnoreObj)
+   Returns 1 if the ray cast hits ANY entity or lightmapped geometry
+   IntersectAll(x1,y1,z1,x2,y2,z2,IgnoreObj)
+   x=IntersectAll(x1,y1,z1,x2,y2,z2,IgnoreObj)
+   Returns 1 if the ray cast hits ANY entity or lightmapped geometry, and adjusts ray to account for terrain and does not report a terrain hit
+   IntersectStatic(x1,y1,z1,x2,y2,z2,IgnoreObj)
+   x=IntersectStatic(x1,y1,z1,x2,y2,z2,IgnoreObj)
+   Returns 1 if the ray cast hits non-animating entity or lightmapped geometry
+   IntersectStaticPerformant(x1,y1,z1,x2,y2,z2,IgnoreObj,index,life)
+   x=IntersectStaticPerformant(x1,y1,z1,x2,y2,z2,IgnoreObj,index,life)
+   Returns 1 if the ray cast hits non-animating entity or lightmapped geometry but maintains internal database for faster results, index to identify and life is
+   milliseconds to hold on database
+
+
+
+                                                                                 Page   5
+
+
+
+   MaxLua Command List
+
+
+   GetRayCollisionX()
+   x=GetRayCollisionX()
+   Returns the X position of the terrain hit position
+   GetIntersectCollisionY()
+   y=GetIntersectCollisionY()
+   Returns the Y position of the entity hit position
+   GetIntersectCollisionZ()
+   z=GetIntersectCollisionZ()
+   Returns the Z position of the entity hit position
+   GetIntersectCollisionNX()
+   x=GetIntersectCollisionNX()
+   Returns the X normal of the entity hit surface
+   GetIntersectCollisionNZ()
+   z=GetIntersectCollisionNZ()
+   Returns the Z normal of the entity hit surface
+   GetRayCollisionY()
+   y=GetRayCollisionY()
+   Returns the Y position of the terrain hit position
+   CollisionOn(e)
+   CollisionOn(e)
+
+   CollisionOff(e)
+   CollisionOff(e)
+   GetIntersectCollisionX()
+   x=GetIntersectCollisionX()
+   Returns the X position of the entity hit position
+   GetIntersectCollisionNY()
+   y=GetIntersectCollisionNY()
+   Returns the Y normal of the entity hit surface
+   GetObjectColBox( obj )
+   xmin, ymin, zmin, xmax, ymax, zmax = GetObjectColBox( obj )
+   Returns collision cube of object
+   GetEntityColBox( e )
+   xmin, ymin, zmin, xmax, ymax, zmax = GetEntityColBox( e )
+   Returns collision cube of entity
+   GetObjectCentre( obj )
+   x, y, z = GetObjectCentre( obj )
+   Returns actual center of object
+   GetObjectColCentre( obj )
+   x, y, z = GetObjectColCentre( obj )
+   Returns real collision center of object (middle of the visible model mesh)
+   AddObjectCollisionCheck( objectId )
+
+
+   RemoveObjectCollisionCheck( objectId )
+
+   GetObjectNumCollisions( objectId )
+   Returns the number of colisions with other objects that were detected for an object since the last call
+
+   GetObjectCollisionDetails( objectId, num )
+   Returns the specified collision details or the first one if num not specified:
+   -- objectId - the  object it hit
+   -- force    - how hard the two objects collided (this is a very small number usually)
+
+   GetTerrainNumCollisions( objectId )
+   Returns the number of colisions with the terrain were detected for an object since the last call
+   GetTerrainCollisionDetails( objectId, num )
+   Returns the specified collision details or the first one if num not specified:
+   -- latest   - flag indicating if this was the most recent collision
+   -- x, y, z  - world position of the collision
+
+
+
+                                                                                 Page   6
+
+
+
+   MaxLua Command List
+
+
+
+   Controller
+
+   -------------------------------------------------------------------------------------
+   x=GetCharacterControllerDucking()
+   Returns 1 if the player has been forced to duck
+
+   x=GetDynamicCharacterControllerDidJump()
+   Returns 1 if controller jumped
+
+
+   Direct Call
+   -------------------------------------------------------------------------------------
+   WrapAngle ( Angle, Dest, Smoothing )
+   Will smoothly change Angle to Dest, returning in V. Smoothing 0 to 1.
+
+
+   Dynamic Light
+   -------------------------------------------------------------------------------------
+   GetLightEuler ( lightNum )
+   x, y, z = GetLightEuler ( lightNum ) -- get the euler angles from the light direction
+   SetLightEuler( lightNum, x, y, z )
+   SetLightEuler( lightNum, x, y, z )
+   set euler angles for the light direction
+   HideLight(e)
+   HideLight(e)
+
+   ShowLight(e)
+
+
+   GetEntityLightNumber( e )
+   Returns the internal light number held by the entity
+
+   GetLightRGB( lightNum )
+   Returns the RGB color of the dynamic light specified
+
+   GetLightPosition( lightNum )
+   Returns the XYZ position of the dynamic light specified
+
+   GetLightAngle( LightNum )
+   Returns the angle vector of the dynamic light specified
+
+   range = GetLightRange ( lightNum )
+   Returns the range value of the dynamic light specified
+
+   Sets the new position of the specified dynamic light
+
+   SetLightAngle( lightNum, xv, yv, zv )
+   Set a vector (-1 to 1) to each angle which is then converted to 0-360
+
+   SetLightRGB ( lightNum, r, g, b )
+   Sets the new color of the specified dynamic light
+   SetLightRange ( lightNum, range )
+   Sets the new range (1 to 10000) of the specified light
+
+
+   Entity
+   -------------------------------------------------------------------------------------
+   GetEntityWeight ( e )
+   weight = GetEntityWeight( e ) -- returns the Physics weight value of the entity
+
+
+
+                                                                                 Page   7
+
+
+
+   MaxLua Command List
+
+
+   GetEntityAlwaysActive(e)
+   flag = GetEntityAlwaysActive( e ) -- returns 1 if the entity is set to always active
+
+   SetEntityHealthSilent(e,v)
+   SetEntityHealthSilent(e,v)
+   SetEntityRagdollForce(e,limb,x,y,z,v)
+   SetEntityRagdollForce(e,limb,x,y,z,v)
+
+   SetEntityHealth(e,v)
+   SetEntityHealth(e,v)
+
+   Destroy(e)
+   Destroy(e)
+   GetEntityPlayerVisibility(e)
+   GetEntityPlayerVisibility(e)
+
+   GetEntityInZone(e)
+   GetEntityInZone(e)
+   Hide(e)
+
+
+   Show(e)
+
+   Spawn(e)
+   Spawn(e)
+
+   SetActivated(e,v)
+   SetActivated(e,v)
+
+   SetActivatedWithMP(e,v)
+   SetActivatedWithMP(e,v)
+   ResetLimbHit(e)
+   ResetLimbHit(e)
+
+   RefreshEntity(e)
+   RefreshEntity(e)
+   Collected(e)
+   Collected(e)
+
+   Scale(e,v)
+   Scale(e,v)
+   LookAtPlayer(e)
+   LookAtPlayer(e)
+
+   LookAtPlayer(e,v)
+   LookAtPlayer(e,v)
+
+   LookAtTarget(e,v,othere)
+   LookAtTarget(e,v,othere)
+   AimAtPlayer(e,v)
+   AimAtPlayer(e,v)
+
+   AimAtTarget(e,v,othere)
+   AimAtTarget(e,v,othere)
+   LookForward(e,v)
+   LookForward(e,v)
+
+   LookAtAngle(e,v)
+   LookAtAngle(e,v)
+   RotateToPlayer(e)
+   RotateToPlayer(e)
+
+
+                                                                                 Page   8
+
+
+
+   MaxLua Command List
+
+
+   RotateToCamera(e)
+   RotateToCamera(e)
+
+   RotateToPlayerSlowly(e,v)
+   RotateToPlayerSlowly(e,v)
+   RotateToPlayerWithOffset(e,angleoffset)
+   RotateToPlayerWithOffset(e,angleoffset)
+
+   GetFirstEntitySpawn()
+   Useful for scripts (such as the radar) that need to deal with entities that can come into existence at any time (returns 0 if no new entity)
+
+   GetNextEntitySpawn()
+   Returns the next new spawn in the list, 0 if the end of the list is reached
+   FreezeEntity ( e, mode )
+   Where e is the entity index and mode is reserved. Will freeze entity physics position
+
+   UnFreezeEntity ( e )
+   Where e is the entity index to be unfrozen from a previous call to FreezeEntity
+   SetRotationYSlowly(e,destangle,smoothvalue)
+   Where e is the entity and a smooth value of 100 is immediate, where 50 takes twice as long to rotate to destangle
+
+   SetEntityActive ( e, active flag )
+   Sets the entity data directly, e is entity index
+   SetEntityActivated ( e, activated flag )
+   Sets the entity data directly, e is entity index
+
+   SetEntityHasKey ( e, haskey flag )
+   Sets the entity data directly, e is entity index
+
+   SetEntityObjective ( e, anobjective )
+   Will mark entity as an objective if 'anobjective' set to 1
+   SetEntityCollectable ( e, cancollect )
+   Can collect this if 'cancollect' is set to 1
+
+   SetEntityCollected ( e, collectedflag )
+   Sets that the entity has been collected if 'collectedflag' = 1
+   GetNearestEntityDestroyed(mode)
+   e = GetNearestEntityDestroyed(mode)
+   Returns the closest entity that was destroyed. Mode reserved.
+   GetEntityObjective ( e )
+   isobjective = GetEntityObjective ( e )
+   Gets whether the entity is an objective
+   GetEntityCollectable ( e )
+   cancollect = GetEntityCollectable ( e )
+   Gets whether the entity can be collected
+   GetEntityCollected ( e )
+   collectedflag = GetEntityCollected ( e )
+   Gets whether the entity has been collected
+   SetEntityUsed ( e, usedflag
+   Sets that the entity has been used
+
+   GetEntityUsed ( e )
+   usedflag = GetEntityUsed ( e )
+   Gets whether the entity has been used
+   SetEntityQuantity ( e, qty )
+   Sets the entity quantity value
+   GetEntityQuantity ( e )
+   Qty = GetEntityQuantity ( e )
+   Get the entity quantity value
+   GetEntityVisibility ( e )
+   vis = GetEntityVisibility ( e )
+   where e is the entity number and return vis (0-hidden,1-shown)
+
+                                                                                 Page   9
+
+
+
+   MaxLua Command List
+
+
+   GetEntityActive ( e )
+   flag = GetEntityActive ( e )
+   returns 1 if the entity is active and not in process of dying
+   GetEntityPositionX ( e )
+   x = GetEntityPositionX ( e )
+   where e is the entity number and returns the X position
+   GetEntityPositionY ( e )
+   y = GetEntityPositionY ( e )
+   where e is the entity number and returns the Y position
+   GetEntityPositionZ ( e )
+   z = GetEntityPositionZ ( e )
+   where e is the entity number and returns the Z position
+   GetEntityAngleX ( e )
+   x = GetEntityAngleX ( e )
+   Where e is the entity number and returns the X angle
+   GetEntityAngleZ ( e )
+   z = GetEntityAngleZ ( e )
+   Where e is the entity number and returns the Z angle
+   GetEntityAngleY ( e )
+   y = GetEntityAngleY ( e )
+   Where e is the entity number and returns the Y angle
+   GetMovementSpeed ( e )
+   speed = GetMovementSpeed ( e )
+   Where e is the entity number and speed is the SPEED of the entity
+   GetMovementDelta ( e )
+   delta = GetMovementDelta ( e )
+   Where e is the entity number and delta is the movement distance since the last cycle
+   GetEntityCollBox ( e )
+   Gets the Entity Collision Box
+
+   GetEntityScales ( e )
+   Gets the Entity Scale
+   GetEntityName ( e )
+   string = GetEntityName ( e )
+   Will return the name of the entity specified by e
+   GetMovementDeltaManually ( e )
+   Gets the Entities Delta
+
+   GetEntityFootfallKeyframe(e,index,leftorright)
+   count = GetEntityFootfallKeyframe(e,index,leftorright)
+   Returns the animation frame stored in the entity at the index, left or right
+   GetEntityFootfallMax(e)
+   count = GetEntityFootfallMax(e)
+   Returns the footfall max value stored in the specified entity
+   GetEntityWithinCone(index)
+   e = GetEntityWithinCone(index)
+   Returns the entity index stored in the above created list using the specified index (zero indexed)
+   SetEntityString ( e, slot, string, loadSound )
+   Where e is the entity number and slot (0-4) to write the string into
+   Set loadSound to 1 to also relplace the sound sample in the specified slot with the one pointed to by 'string'
+   GetEntityString ( e, slot )
+   Where e is the entity number and slot (0-4) is the sound slot index
+   GetEntityFilePath ( e )
+   string = GetEntityFilePath ( e )
+   returns the entity file path to be used for helping inventory image systems
+   GetEntitiesWithinCone(x,y,z,ax,ay,az,cone angle,cone
+   count = GetEntitiesWithinCone(x,y,z,ax,ay,az,cone angle,cone distance)
+   Creates a list of all entities within the specified cone
+   GetEntitySpawnAtStart ( e )
+   state = GetEntitySpawnAtStart ( e )
+   Returns the state of the spawn (0-dont spawn at start, 1-spawn at start, 2-spawned during game)
+
+
+                                                                                 Page  10
+
+
+
+   MaxLua Command List
+
+
+
+   Entity Creation
+
+   -------------------------------------------------------------------------------------
+   Ensures this entity element index is available by the level
+
+   DeleteNewEntity ( e )
+   Will delete any entity specified by e newly created during the level, but no original ones
+
+   SpawnNewEntity ( currente )
+   Will create a new entity by copying the entity specified by currente
+
+
+   Entity Material
+   -------------------------------------------------------------------------------------
+   SetEntityBaseAlpha(e,value)
+   This command changes the entity object material property
+   GetEntityBaseAlpha(e)
+   value = GetEntityBaseAlpha(e)
+   This command gets the entity object material property
+   GetEntityBaseColor(e)
+   r, g, b = GetEntityBaseColor(e)
+   This command gets the entity object material property
+   SetEntityAlphaClipping(e,value)
+   This command changes the entity object material  Alpha Clipping property
+
+   GetEntityAlphaClipping(e)
+   value = GetEntityAlphaClipping(e)
+   This command gets the entity object material Alpha Clipping property
+   SetEntityBaseColor(e,r,g,b)
+   This command changes the entity object material property
+
+   value = GetEntityNormalStrength(e)
+   This command gets the entity object material property
+
+   This command changes the entity object material property
+
+   SetEntityRoughnessStrength(e,value)
+   This command changes the entity object material property
+
+   GetEntityRoughnessStrength(e)
+   This command gets the entity object material property
+
+   GetEntityMetalnessStrength(e)
+   This command gets the entity object material property
+
+   SetEntityMetalnessStrength(e,value)
+   This command changes the entity object material property
+   SetEntityEmissiveColor(e,r,g,b)
+   This command changes the entity object material property
+
+   GetEntityEmissiveColor(e)
+   This command gets the entity object material property
+
+   SetEntityReflectance(e,value)
+   This command changes the entity object material property
+   SetEntityEmissiveStrength(e,value)
+   This command changes the entity object material property
+
+   GetEntityEmissiveStrength(e)
+   value = GetEntityEmissiveStrength(e)
+   This command gets the entity object material property
+
+                                                                                 Page  11
+
+
+
+   MaxLua Command List
+
+
+   GetEntityReflectance(e)
+   value = GetEntityReflectance(e)
+   This command gets the entity object material property
+   SetEntityRenderBias(e,value)
+   This command changes the entity object material property
+
+   GetEntityRenderBias(e)
+   value = GetEntityRenderBias(e)
+   This command gets the entity object material property
+   SetEntityTransparency(e,value)
+   SetEntityTransparency(e,value)
+   This command changes the entity object material property
+   GetEntityTransparency(e)
+   value = GetEntityTransparency(e)
+   This command gets the entity object material property
+   GetEntityDoubleSided(e)
+   value = GetEntityDoubleSided(e)
+   This command gets the entity object material property
+   SetEntityPlanarReflection(e,value)
+   This command changes the entity object material property
+   GetEntityPlanarReflection(e)
+   value = GetEntityPlanarReflection(e)
+   This command gets the entity object material property
+   SetEntityDoubleSided(e,value)
+   This command changes the entity object material property
+
+   SetEntityCastShadows(e,value)
+   This command changes the entity object material property
+
+   value = GetEntityCastShadows(e)
+   This command gets the entity object material property
+
+   A value of 0 switches off culling, 1 is normal CCW culling and 2 is ignore zdepth in scene
+
+   GetEntityZDepthMode(e)
+   value = GetEntityZDepthMode(e)
+   This command gets the entity object material property
+   SetEntityTextureScale(e,u,v)
+   Change the texture UV map of an entity to scale it (1.0=no change)
+
+   SetEntityTextureOffset(e,u,v)
+   Change the texture UV map of an entity to offset all coordinates (0.0=no change)
+   SetEntityTexture(e,imageID)
+   Change the texture of an entity to that specified by imageID
+
+
+   Environment
+   -------------------------------------------------------------------------------------
+   GetFogNearest ( )
+   value = GetFogNearest ( )
+   Gets the setting value currently used in the game
+   GetFogDistance ( )
+   value = GetFogDistance ( )
+   Gets the setting value currently used in the game
+   GetFogRed ( )
+   value = GetFogRed ( )
+   Gets the setting value currently used in the game
+   GetFogGreen ( )
+   value = GetFogGreen ( )
+   Gets the setting value currently used in the game
+   GetFogIntensity ( )
+   value = GetFogIntensity ( )
+   Gets the setting value currently used in the game
+                                                                                 Page  12
+
+
+
+   MaxLua Command List
+
+
+   GetFogBlue ( )
+   value = GetFogBlue ( )
+   Gets the setting value currently used in the game
+   GetAmbienceIntensity ( )
+   value = GetAmbienceIntensity ( )
+   Gets the setting value currently used in the game
+   GetAmbienceRed ( )
+   value = GetAmbienceRed ( )
+   Gets the setting value currently used in the game
+   GetAmbienceBlue ( )
+   value = GetAmbienceBlue ( )
+   Gets the setting value currently used in the game
+   GetAmbienceGreen ( )
+   value = GetAmbienceGreen ( )
+   Gets the setting value currently used in the game
+   GetSurfaceRed ( )
+   value = GetSurfaceRed ( )
+   Gets the setting value currently used in the game
+   GetSurfaceGreen ( )
+   value = GetSurfaceGreen ( )
+   Gets the setting value currently used in the game
+   GetPostVignetteRadius ( )
+   value = GetPostVignetteRadius ( )
+   Gets the setting value currently used in the game
+   GetPostVignetteIntensity ( )
+   value = GetPostVignetteIntensity ( )
+   Gets the setting value currently used in the game
+   GetSurfaceIntensity ( )
+   value = GetSurfaceIntensity ( )
+   Gets the setting value currently used in the game
+   GetPostMotionDistance ( )
+   value = GetPostMotionDistance ( )
+   Gets the setting value currently used in the game
+   GetPostMotionIntensity ( )
+   value = GetPostMotionIntensity ( )
+   Gets the setting value currently used in the game
+   GetPostDepthOfFieldDistance ( )
+   value = GetPostDepthOfFieldDistance ( )
+   Gets the setting value currently used in the game
+   GetPostDepthOfFieldIntensity ( )
+   value = GetPostDepthOfFieldIntensity ( )
+   Gets the setting value currently used in the game
+   GetSurfaceBlue ( )
+   value = GetSurfaceBlue ( )
+   Gets the setting value currently used in the game
+
+   Flashlight
+
+   SetFlashLight(#)---------------------------------------------------------------------
+   # = 1 switches the flash light on, 0 off
+
+   SetFlashLightKeyEnabled(#)
+   # = 1 for on, 0 for off. Disables the flash light key from being used
+
+
+   Game Logic
+   -------------------------------------------------------------------------------------
+   ActivateIfUsed(e)
+   ActivateIfUsed(e)
+   PerformLogicConnections(e)
+   PerformLogicConnections(e)
+
+
+                                                                                 Page  13
+
+
+
+   MaxLua Command List
+
+
+   SpawnIfUsed(e)
+   SpawnIfUsed(e)
+
+   TransportToIfUsed(e)
+   TransportToIfUsed(e)
+   Checkpoint(e)
+   Checkpoint(e)
+
+
+   Gravity
+   -------------------------------------------------------------------------------------
+   GravityOff(e)
+   GravityOff(e)
+
+   GravityOn(e)
+   GravityOn(e)
+
+   Huds
+
+   -------------------------------------------------------------------------------------
+   HideHuds()
+   HideHuds()
+   ShowHuds()
+   ShowHuds()
+
+   EnableBoundHudKeys()
+   Enable HUD keys
+   DisableBoundHudKeys()
+   Disable HUD keys
+
+
+   Image
+   -------------------------------------------------------------------------------------
+   SetImagePosition(x,y)
+
+
+   ShowImage(i)
+   Shows an image
+   HideImage(i)
+   Hides and image
+
+   SetImageAlignment(i)
+
+   GetImageWidth ( 1 )
+   myWidth = GetImageWidth ( 1 )
+   Get percentage width of image
+   LoadImage ( "myFolder\\myImage.png" )
+   myImage = LoadImage ( "myFolder\\myImage.png" )
+   Anywhere inside GGM Files folder (Best to put into imagebank folder for making standalones)
+   GetImageHeight ( 1 )
+   myHeight = GetImageHeight ( 1 )
+   Get percentage height of image
+   LoadImages(str,v)
+   LoadImages(str,v)
+
+
+   Jetpack
+   -------------------------------------------------------------------------------------
+   SetGamePlayerControlJetpackMode ( iValue )
+   Sets the player control data to specified value
+
+
+
+                                                                                 Page  14
+
+
+
+   MaxLua Command List
+
+
+   GetGamePlayerControlJetpackMode()
+   iValue = GetGamePlayerControlJetpackMode()
+   Gets the specified player control data value
+   SetGamePlayerControlJetpackFuel ( iValue )
+   Sets the player control data to specified value
+
+   GetGamePlayerControlJetpackFuel()
+   iValue = GetGamePlayerControlJetpackFuel()
+   Gets the specified player control data value
+   SetGamePlayerControlJetpackHidden ( iValue )
+   Sets the player control data to specified value
+   GetGamePlayerControlJetpackHidden()
+   iValue = GetGamePlayerControlJetpackHidden()
+   Gets the specified player control data value
+   SetGamePlayerControlJetpackCollected ( iValue )
+   Sets the player control data to specified value
+
+   GetGamePlayerControlJetpackCollected()
+   iValue = GetGamePlayerControlJetpackCollected()
+   Gets the specified player control data value
+   GetGamePlayerControlSoundStartIndex()
+   iValue = GetGamePlayerControlSoundStartIndex()
+   Gets the specified player control data value
+   SetGamePlayerControlJetpackParticleEmitterIndex ( iValue )
+   Sets the player control data to specified value
+
+   iValue = GetGamePlayerControlJetpackParticleEmitterIndex()
+   Gets the specified player control data value
+
+   Sets the player control data to specified value
+
+   GetGamePlayerControlJetpackThrust()
+   iValue = GetGamePlayerControlJetpackThrust()
+   Gets the specified player control data value
+
+   Keyboard
+   -------------------------------------------------------------------------------------
+   GetKeyState(y)
+   x=GetKeyState(y)
+   Returns 1 in x when keycode specified in y is pressed
+   GetInKey()
+   GetInKey()
+
+   GetScancode()
+   GetScancode()
+
+
+   Level
+   -------------------------------------------------------------------------------------
+   JumpToLevelIfUsedEx(e,resetstates)
+   Loads the Level named in IfUsed and resets game state to start
+   FinishLevel()
+
+
+   SetLevelFadeoutEnabled(0)
+   SetLevelFadeoutEnabled(1) - Re-enables level fadeout
+
+
+   Loads the Level named in IfUsed
+
+   JumpToLevel(levelname)
+   Load the named Level
+
+                                                                                 Page  15
+
+
+
+   MaxLua Command List
+
+
+
+   Lua Library - physlib
+
+   -------------------------------------------------------------------------------------
+   Function to get entity Id from object Id
+
+   P.GetObjectDimensions( obj )
+   Function to get object dimensions.
+   -- returns { w, h, l, m, cx, cy, cz )
+   -- h = height ('y' dimension of collision box)
+   -- l = length ('z' dimension of collision box)
+   -- m = physics mass of object
+   -- (unscaled for repositioning)in from centre
+   -- cxs, cys, czs = offsets from centre scaled
+   -- (use for calculating physics shape position
+   P.AddEntityCollisionCheck( e )
+   Function to Add an entity to the collision checking system.  Doing this allows the collisions between this entity and other objects/terrain to be queried and acted
+   upon by Lua scripts.
+   P.RemoveEntityCollisionCheck( e )
+   Function to Remove an entity from the collision checking system when no longer interested in it, e.g. because it no longer exists.
+
+   P.GetEntityTerrainNumCollisions( e )
+   Function to get the number of terrain collisions stored by the collision checking system for a specified entity.
+   P.GetTerrainCollisionDetails( obj )
+   Functions to get the details of terrain collisions from the collision checking system for a specified object/entity.
+   Returns nil if none detected.
+   Returns a table containing the world location of the collisions detected in order oldest first
+   P.GetEntityObjectNumCollisions( e )
+   Function to get the number of object-on-object collisions stored by the collision checking system for a specified entity.
+
+   P.GetObjectCollisionDetails( obj )
+   -- Returns nil if none detected  ORect-on-object collisions from the collision checking system for a specified  object/entity.
+   -- Returns a table containing the object id of the collided with object, the world location of the contact point and the 'force'* of the contact in order oldest first. (*not
+   really proper force but a useful indication of the severity of the impact good enough for applying damage to objects)
+   P.AddObjectSingleHinge( obj, hingeName, swingAng, offset, spacing )
+   Function to add a named hinge to an object
+   e.g. P.AddSingleHinge( Ent.obj, "LeftCentre" )
+   -- would probably be good for a standard door hinge.
+   -- offset is the % offset of the start point of the swing, default is to start in the centre (swing door style)
+   -- returns -1 if joint cannot be created  otherwise returns the index of the constraint (note C++ value so counts from 0)
+   P.AddEntitySingleHinge( e, hingeName, swingAng, offset )
+   Function to add a named hinge to an entity
+   -- e.g. P.AddObjectSingleHinge( e, "LeftCentre" )
+   -- would probably be good for a standard door hinge.
+   -- returns -1 if joint cannot be created otherwise returns the index of the constraint (note C++ value so counts from 0!)
+   P.AddObjectDoubleHinge( objA, objB, hingeNameA, hingeNameB, spacing, noCols )
+   Function to add a named hinge connecting two objects
+   -- returns -1 if joint cannot be createdA, hingeB )
+   -- otherwise returns the index of the constraint (note C++ value so counts from 0)
+   P.AddEntityDoubleHinge( e1, e2, hingeName1, hingeName2, spacing, noCols )
+   Function to add a named hinge connecting 2 entities
+   -- returns -1 if joint cannot be created otherwise returns the index of the constraint (note C++ value so counts from 0)
+   P.AddObjectSingleJoint( obj, jointName, spacing )
+   Function to add a named joint to an object
+   -- e.g. P.AddObjectSingleJoint( Ent.obj, "TopCentreW" )
+   -- returns -1 if joint cannot be created otherwise returns the index of the constraint (note C++ value so counts from 0)
+   P.AddEntitySingleJoint( e, jointName, spacing )
+   Function to add a named joint to an entity
+   -- e.g. P.AddObjectSingleJoint( e, "TopCentreW" )
+   -- returns -1 if joint cannot be created otherwise returns the index of the constraint (note C++ value so counts from 0)
+
+
+
+                                                                                 Page  16
+
+
+
+   MaxLua Command List
+
+
+   P.AddObjectDoubleJoint( objA, objB, jointNameA, jointNameB, spacing, noCols )
+   Function to add a named joint connecting two objects
+   -- e.g. P.AddObjectDoubleJoint( A, B, jointA, jointB )
+   -- returns nil if either object doesn't exist
+   -- otherwise returns the index of the constraint (note C++ value so counts from 0)
+
+   P.AddEntityDoubleJoint( e1, e2, jointNameA, jointNameB, spacing, noCols )
+   -- returns -1 if joint cannot be created 2 entities
+   -- otherwise returns the index of the constraint (note C++ value so counts from 0)
+   P.RemoveEntityConstraints( e )
+   Function to remove all constraints from an entity
+
+   P.RemoveEntityConstraintsIfDead( e )
+   Function to remove all constraints from an entity if dead ( health <= 0 )
+
+   Function to set entity damping factors)
+
+   P.ObjectPlayerLookingAt( dist, force )
+   Function to return Physics Object in players eye-line, differs from utillib version in that only dynamic objects are reported as 'hits'.
+   -- dist : (optional) length of ray in game units
+   -- returns object id or 0 if none found object hit
+   -- if found also returns coordinates of ray 'hit' point
+
+
+   Lua Library - quatlib
+   -------------------------------------------------------------------------------------
+   Q.FromEuler (pitch, yaw, roll)
+   -- roll  (bank)     : rotation around Z axiz  (radians!!)
+   -- pitch (attitude) : rotation around X axis  (radians!!)
+   -- yaw   (heading)  : rotation around Y axis  (radians!!)
+   Q.ToEuler (q)
+
+
+   Q.Conjugate (q)
+
+   Q.Normalise (q)
+
+
+   Q.Add (q1, q2)
+
+   Q.Mul (q1, q2)
+
+
+   Q.SLerp( qa, qb, t )
+
+
+   Q.NLerp( qa, qb, t)
+
+
+   Lua Library - utillib
+   -------------------------------------------------------------------------------------
+   U.Rotate3D( x, y, z, xrot, yrot, zrot )
+   Function to rotate a point by Euler angles
+   -- Useful for positioning one entity or decal with respect to another.
+   -- angles are in radians
+   function along with the rotation angles of the head model and the returned values can then be added to the head origin to give the placement position for thethe
+   decal.
+   U.ObjectPlayerLookingAt( dist, ignore )
+   Function to return Object in players eyeline
+   -- dist : (optional) length of ray in game units
+   -- ignore : (optional) object id to ignore
+   -- returns object id or 0 if none found
+
+                                                                                 Page  17
+
+
+
+   MaxLua Command List
+
+
+   U.PlayerLookingAtObj( obj, dist, ignore )
+   Function to detect if players eyeline intersects a given object.
+   -- obj : object id
+   - -dist : (optional) length of ray in game units
+   Returns true or false) object id to ignore
+
+   U.PlayerLookingAt( e, dist, ignore )
+   -- e: entity idect if players eyeline intersects a given entity
+   - -dist : (optional) length of ray in game units
+   -- ignore : (optional) object id to ignore
+   Returns true or false
+   U.CloserThan( x1, y1, z1, x2, y2, z2, dist )
+   Function to test whether two specified positions are within a given distance of each other
+   Returns true or false
+   U.PlayerLookingNear( e, dist, fov )
+   Function to detect if player is looking in the general direction with a certain angle of a specified entity.
+   --  e : entity id might not actually be visible
+   --  dist : (optional) distance to check, game units
+   --  fov : (optional) angle to check
+   Returns true or false
+   U.PlayerCloserThanPos( x, y, z, dist )
+   Function to test if player is within specified distance of a position.
+   Returns true or false
+   U.PlayerCloserThan( e, dist )
+   Function to test if player is within specified distance of a given entity.
+   Returns true or false
+   U.RandomPos( dist, x, z )
+   Function to return a random position within a specified distance of a given position.
+   -- returns x and z coordinatessition                       --
+
+   U.RandomOffsetPos( e, dist, offset, x, z )
+   -- offset is fraction of entity distance from the point specified. eg:2 is half way, 3 a third etc = defaults to 2
+   -- returns x and z coordinates
+
+   Function to return entity id of closest active entity to specified point within a certain  distance.
+   -- Further tests would be needed to used to test whether the entity is of a certain type eg: allegiance for example.
+   -- returns entity id or nil if none found
+   U.ClosestEntToPlayer( dist )
+   Function to return entity id of closest active entity to player within a specified distance.
+   Returns entity id or nil if none found
+   U.ClosestEntities( dist, num, x, z )
+   Function to return a list of the entities in distance order (i.e. closest first) from a specified point.
+   -- dist : (optional) max distance to use
+   -- num : (optional) max number of entities to return
+   Returns list of entity ids or empty list if noner
+   Note: only adds entity to list if health > 0
+
+   Lua Library - vectlib
+
+   -------------------------------------------------------------------------------------
+   V.Create( x, y, z )
+   Create a vector
+   V.Add( v1, v2 )
+   Add two vectors
+
+   V.Sub( v1, v2 )
+   Subtract vectors
+   V.Mul( v, val )
+   Multiply a vector by a scalar value
+
+   V.Scale( v1, v2 )
+   Multiply a vector by another vector
+
+                                                                                 Page  18
+
+
+
+   MaxLua Command List
+
+
+   V.Div( v, val )
+   Divide a vector by a scalar value
+
+   V.SqMag( v )
+   Returns the squared magnitude of a vector
+   V.Mag( v )
+   Returns the magnitude of a vector
+
+   V.Norm( v )
+   Normalise a vector
+
+   V.Dist( v1, v2 )
+   Distance between two vectors
+   V.SqDist( v1, v2 )
+   Squared distance between two vectors
+
+   V.Cross( v1, v2)
+   Return vector representing cross product of two vectors
+   V.Dot( v1, v2 )
+   Return dot product of two vectors
+
+   V.Closer( v1, v2, dist )
+   Check if vectors closer than some value
+   V.Rot( v, xA, yA, zA )
+   Rotate a vector by a specific Euler angle
+   Euler angles in radians
+   V.NRot( v, xA, yA, zA )
+   Rotate a vector by a specific Euler angle and normalise
+   Euler angles in radians
+   V.FromEuler( xA, yA, zA, up )
+   Return forward facing normalised vector for given orientation specified as Euler angles
+
+   V.FromQuat( quat, up )
+   Return forward facing normalised vector for given orientation specified as quaternion
+
+   V.QuatBetween( v1, v2)
+   Return a quaternion representing the rotation between two vectors
+   V.QuadrantIn( v )
+   Returns the quadrant that the vector is in, N,S,E,W
+
+   V.GetPYAngles( v )
+   Returns 'pitch' Angle and realworld 'yaw' angle represented by a vector plus the quadrant that the Y angle is in
+   V.CR_Point( t, p1, p2, p3, p4 )
+   Solve the Catmull-Rom parametric equation for a given time(t) and vector quadruple ( p1, p2, p3, p4 )
+
+
+   Mouse
+   -------------------------------------------------------------------------------------
+   CurveValue(dest,current,smooth)
+   x=CurveValue(dest,current,smooth)
+   Returns the smoothed value based on the smooth factor
+   CurveAngle(dest,current,smooth)
+   a=CurveAngle(dest,current,smooth)
+   As CurveValue but handles angles from 0-360 degrees
+   DeactivateMouse()
+   DeactivateMouse()
+
+   Convert2DTo3D(ScreenPercentX,ScreenPercentY)
+   px,py,pz = 3D Position. dx,dy,dz = 3D Direction for use with IntersectAll or similar calls.
+   ScreenPosX,Scr
+
+
+
+                                                                                 Page  19
+
+
+
+   MaxLua Command List
+
+
+   MouseMoveX()
+   x=MouseMoveX()
+   Returns the mouse delta since the last time it was called
+   ActivateMouse()
+   ActivateMouse()
+
+   MouseMoveY()
+   y=MouseMoveY()
+   Returns the mouse delta since the last time it was called
+   PositionMouse(x,y)
+   Repositions the hardware mouse pointer in real-time (screen size coords)
+
+
+   Multiplayer
+   -------------------------------------------------------------------------------------
+   MP_IsServer()
+   1 = is the server, 0 = is not the server
+   SetMultiplayerGameMode(mode)
+   SetMultiplayerGameMode(mode)
+
+   GetMultiplayerGameMode(mode)
+   GetMultiplayerGameMode(mode)
+   SendMessageI("setservertimer",t)
+   SendMessageI("setservertimer",t)
+
+   GetServerTimer(t)
+   GetServerTimer(t)
+   GetServerTimerPassed()
+   GetServerTimerPassed()
+
+   ServerRespawnAll()
+   ServerRespawnAll()
+
+   ServerEndPlay()
+   ServerEndPlay()
+   GetShowScores()
+   GetShowScores()
+
+   SetServerKillsToWin(v)
+   SetServerKillsToWin(v)
+   GetMultiplayerTeamBased()
+   GetMultiplayerTeamBased()
+
+   SetMultiplayerGameFriendlyFireOff()
+   SetMultiplayerGameFriendlyFireOff()
+   SetNameplatesOff()
+   SetNameplatesOff()
+
+   GetCoOpMode()
+   GetCoOpMode()
+
+   GetCoOpEnemiesAlive()
+   GetCoOpEnemiesAlive()
+
+   Music
+
+   PlayCombatMusic(playTime,fadeTime)---------------------------------------------------
+   PlayCombatMusic(playTime,fadeTime)
+
+   PlayFinalAssaultMusic(fadeTime)
+   PlayFinalAssaultMusic(fadeTime)
+
+
+                                                                                 Page  20
+
+
+
+   MaxLua Command List
+
+
+   DisableMusicReset(v)
+   DisableMusicReset(v)
+
+   StartAmbientMusicTrack ( )
+   Starts any specified ambient music track loop
+   StopAmbientMusicTrack ( )
+   Stops any specified ambient music track loop
+
+   SetAmbientMusicTrackVolume ( volume )
+   Where volume is a percentage betweem 0 and 100
+
+   StartCombatMusicTrack ( )
+   Starts any specified combat music track loop
+   StopCombatMusicTrack ( )
+   Stops any specified combat music track loop
+
+   SetCombatMusicTrackVolume ( volume )
+   where volume is a percentage betweem 0 and 100
+   GetCombatMusicTrackPlaying ( )
+   iID = GetCombatMusicTrackPlaying ( )
+   Returns 1 if the combat music is playing
+
+   Object
+
+   SetObjectFrame(obj,x)----------------------------------------------------------------
+   Sets the animation frame of the specified object
+
+   GetObjectFrame(obj)
+   x=GetObjectFrame(obj)
+   Returns the animation frame of the specified object
+   SetObjectSpeed(obj,x)
+   Sets the animation speed of the specified object
+
+   GetObjectSpeed(obj)
+   Returns the animation speed of the specified object
+
+   PositionObject(obj,x,y,z)
+   Sets the x,y,z position of the specified object
+   RotateObject(obj,x,y,z)
+   Sets the angle of the specified object
+
+   GetObjectAngleX(obj)
+   Returns the X position of the specified object
+
+   GetObjectAngleY(obj)
+   Returns the Y position of the specified object
+
+   GetObjectAngleZ(obj)
+   returns the Z position of the specified object
+
+   GetObjectExist(obj)
+   Returns if the specified object exists
+
+   ScaleObject( obj, x, y, z )
+   Scales object in all axis (Note: uses object id not entity!)
+   GetObjectPosAng( obj )
+   x, y, z, Ax, Ay, Az = GetObjectPosAng( obj )
+   Returns position and Euler angles of object
+   Replace ones you don't need with '_' for example : _, _, _, Ax, Ay, Az = GetEntityPosAng( e ) gives last 3 values
+   GetEntityPosAng( e )
+   x, y, z, Ax, Ay, Az = GetEntityPosAng( e )
+   Returns position and Euler angles of entity
+   Replace ones you don't need with '_' for example : _, _, _, Ax, Ay, Az = GetEntityPosAng( e ) gives last 3 values
+                                                                                 Page  21
+
+
+
+   MaxLua Command List
+
+
+   GetObjectScales( obj )
+   xs, ys, zs = GetObjectScales( obj )
+   Returns scale values of object in all axis (Note: uses object id not entity!)
+   GetEntityWeight( e )
+   weight = GetEntityWeight( e )
+   Returns the Physics weight value of the entity
+
+   Particle
+
+   StartParticleEmitter(e)--------------------------------------------------------------
+   StartParticleEmitter(e)
+
+   StopParticleEmitter(e)
+   StopParticleEmitter(e)
+
+   ParticlesSetGravity()
+   values are Y units per frameId, startG, endG )
+   This command mimics a basic gravity component
+   ParticlesSetNoWind( emitterId )
+   ParticlesSetNoWind( emitterId )
+   All particles created by the specified emitter will not be affected by wind
+   ParticlesSetRotation()
+   ParticlesSetRotation( emitterId, 0, 0, rotateSpeedMinZ, 0, 0, rotateSpeedMaxZ )
+   the '0' parameters are not yet fully implemented in the engine, basically they are placeholders for the future
+   ParticlesSetLife()
+   ParticlesSetLife( emitterId, lifeMin, lifeMax, maxParticles, 0, maxPerFrame )
+   maxParticles default is 100, maxPerFrame default is 50
+   ParticlesSpawnParticle()
+   ParticlesSpawnParticle( emitterId, xPos, yPos, zPos )
+   forces the emitter to spawn a particle at the specified position
+   ParticlesSetSpeed()
+   ParticlesSetSpeed( emitterId, movementSpeedMinX, movementSpeedMinY, movementSpeedMinZ, movementSpeedMaxX, movementSpeedMaxY,
+   movementSpeedMaxZ )
+   ParticlesSetOffset()
+   ParticlesSetOffset( emitterId,  offsetMinX, offsetMinY, offsetMinZ, offsetMaxX, offsetMaxY, offsetMaxZ )
+
+   ParticlesSetScale()
+   ParticlesSetScale( emitterId, scaleStartMin, scaleStartMax, scaleEndMin, scaleEndMax )
+
+   ParticlesSetAngle( emitterId, xAngle, yAngle, zAngle )  - Euler angles
+
+   ParticlesLoadEffect()
+   effectId = ParticlesLoadEffect( "effectbank\\reloaded\\decal_basic_additive.fx", emitterId )
+   Changes the shader effect used for a given particle emitter
+   ParticlesLoadImage()
+   imageFile = ParticlesLoadImage( "effectbank\\particles\\flowerpuff.dds" )
+   Allows dynamic loading of custom image files which can then be passed into ParticlesAddEmitterEx
+   size is 64x64 (4096 frames) be square, e.g. 2x2 or 6x6 (4 frames and 36 frames respectively), maximum
+
+   ParticlesAddEmitterEx()
+   Same as ParticlesAddEmitter with 4 extra parameters (i.e. following the frequency parameter)
+   entityid -- particles will be spawned at the location of the given entity ( or -1 )
+   limbindex -- particles spawned at limb if applicable ( or 0 )
+   imageframe  -- for custom images specifies number of frames ( 64, 16 or 4 )Image )
+
+   ParticlesGetFreeEmitter()
+   where emitterId is the index of the particle emitter
+
+
+
+
+
+
+                                                                                 Page  22
+
+
+
+   MaxLua Command List
+
+
+   ParticlesAddEmitter()
+   Create a particle emitter with the following parameters..
+   emitterId,                    -- create a particle emitter with the following parameters.
+   aimationSpeed,
+   offsetMinX,                -- All these look really daunting if you aren't aware of how particles systems work
+   offsetMinY,                -- but basically they are all ranges of values between which the created particles
+   offsetMinZ,                -- will spawn with or end with, so for example if you specify a minimum x offset of
+   offsetMaxY,               -- random starting position within that range of either the player position or an a
+   offsetMaxZ,               -- entity position (if using the ParticlesAddEmitterEx variant, see below)
+   scaleStartMin,           --
+   scaleStartMax,          --
+   scaleEndMax,           ---
+   movementSpeedMinX,       --
+   movementSpeedMinY,       --
+   movementSpeedMaxX,      ---
+   movementSpeedMaxY,      --
+   movementSpeedMaxZ,      --
+   rotateSpeedMaxZ,    ---
+   lifeMin,                      --
+   lifeMax,                     --
+   alphaStartMin,          -- Alpha range is 0 .. 100, i.e. 0 = invisible ... 100 = fully opaque
+   alphaEndMin,           --
+   alphaEndMax,          --
+   frequency                 -- frequency with which particles are spawned in milliseconds
+
+   ParticlesSetAlpha()
+   ParticlesSetAlpha( emitterId, alphaStartMin, alphaStartMax, alphaEndMin, alphaEndMax )
+
+   ParticlesDeleteEmitter(emitterId)
+   where emitterId is the index of the particle emitter
+
+   ParticlesSetWindVector( windX, windZ )
+   values are X & Z units per frame unless specifically omitted with this command
+
+   ParticlesSetFrames( emitterId, animationSpeed, startFrame, endFrame )
+
+
+   Particle Effects
+   -------------------------------------------------------------------------------------
+   EffectStart(e)
+   Starts the animation of a particle effect of the specified Entity
+
+   EffectStop(e)
+   Stops the animation of a particle effect of the specified Entity
+   EffectSetLocalRotation(e,x,y,z)
+   Sets the local rotation of the emitter of this particle effect
+
+   EffectSetBurstMode(e,mode)
+   Set mode to 0 to have the particle effect repeat.
+   Set mode to 1 for a single burst when fired.
+   EffectSetFloorReflection(e,active,height)
+   Set the collision reflection floor for this particle effect
+
+   Sets the overall color of the specified Entity particle effect, component range is 0 to 255
+
+   EffectSetSpeed(e,speed)
+   Sets the overall speed of the specified Entity particle effect, default is 100
+
+   EffectSetOpacity(e,opacity)
+   Sets the overall opacity of the specified Entity particle effect, default is 100
+   EffectSetParticleSize(e,size)
+   Sets the overall size of the particle associated with particle effect, default is 100
+
+                                                                                 Page  23
+
+
+
+   MaxLua Command List
+
+
+   EffectSetBounciness(e,bounciness)
+   Set the bounciness of the particle, the default is 100 and ranges from 0 to 500
+
+   EffectFireBurst(e)
+   Trigger a particle effect set to automode of zero to burst a particle effect one time
+   EffectSetLifespan(e,lifespan)
+   Sets the overall lifespan of a single particle in the particle effect, default is 100
+
+   EffectSetLocalPosition(e,x,y,z)
+   Sets the local position of the emitter of this particle effect
+
+
+   Physics
+   -------------------------------------------------------------------------------------
+   Scale(e,v)
+   Scales entity (e)  to size (v)
+   GravityOff(e)
+   Turns gravity off on 'e'
+
+   GravityOn(e)
+   Turnse gravity on for 'e'
+
+   Set the ragdoll force(e,limb,x,y,z,v)
+
+
+   Player
+   -------------------------------------------------------------------------------------
+   FreezePlayer()
+   Lock the player controls
+
+   UnFreezePlayer()
+   Unlock the player controls
+   FreezePlayerPosition()
+   Freezes the players position
+
+   UnFreezePlayerPosition()
+   Unfreezes tha players position
+
+   x=GetPlrObjectPositionX()
+   Returns the raw x position of the visible player object
+
+   y=GetPlrObjectPositionY()
+   Returns the raw y position of the visible player object
+
+   # =  0 to disable player weapons, 1 restores them
+
+   GetPlrObjectAngleX()
+   x=GetPlrObjectAngleX()
+   Returns the raw x angle of the visible player object
+   GetPlrObjectPositionZ()
+   z=GetPlrObjectPositionZ()
+   Returns the raw z position of the visible player object
+   GetPlrObjectAngleY()
+   y=GetPlrObjectAngleY()
+   Returns the raw y angle of the visible player object
+   GetPlrObjectAngleZ()
+   z=GetPlrObjectAngleZ()
+   Returns the raw z angle of the visible player object
+   ControlDynamicCharacterController
+   ControlDynamicCharacterController(iObj,fAngleY,fAngleX,fSpeed,fJump,fDucking,fPushAngle,fPushForce,fThrustUpwards )
+
+
+
+                                                                                 Page  24
+
+
+
+   MaxLua Command List
+
+
+   GetCharacterHitFloor()
+   x=GetCharacterHitFloor()
+   Returns a value if the player hits the floor
+   HurtPlayer(e,v)
+   Hurts the player (e) by amount (v)
+
+   DrownPlayer(e,v)
+   Drowns the player (e) by amount (v)
+   SetPlayerLives(v)
+   SetPlayerLives(v)
+
+   AddPlayerWeapon(e)
+   AddPlayerWeapon(e)
+
+   AddPlayerWeaponSuggestSlot(e,suggestedslot)
+   AddPlayerWeaponSuggestSlot(e,suggestedslot)
+   ChangePlayerWeapon(str)
+   ChangePlayerWeapon(str)
+
+   ChangePlayerWeaponID(id)
+   ChangePlayerWeaponID(id)
+   ReplacePlayerWeapon(e)
+   ReplacePlayerWeapon(e)
+
+   RemovePlayerWeapon(slot)
+   RemovePlayerWeapon(slot)
+   RemovePlayerWeapons(e)
+   RemovePlayerWeapons(e)
+
+   AddPlayerAmmo(e)
+   AddPlayerAmmo(e)
+
+   AddPlayerHealth(e)
+   AddPlayerHealth(e)
+   SetPlayerPower(e,v)
+   SetPlayerPower(e,v)
+
+   AddPlayerPower(e,v)
+   AddPlayerPower(e,v)
+   AddPlayerJetPack(e,fuel)
+   AddPlayerJetPack(e,fuel)
+
+   SetPlayerHealth(v)
+   SetPlayerHealth(v)
+   SetPlayerHealthCore(v)
+   SetPlayerHealthCore(v)
+
+   ForcePlayer ( angle, velocity )
+   Where angle is the angle and physics velocity to push the player
+
+   GetCharacterFallDistance()
+   Returns the distance the player fell when it hit the floor
+
+   Returns distance to e from position
+
+   GetPlrLookingAtExThreshold( e, uselineofsight, detectthreshold )
+
+
+   GetPlrLookingAtEx( e, uselineofsight )
+
+   GetPlayerDistance( e )
+   Returns player distance from e
+
+                                                                                 Page  25
+
+
+
+   MaxLua Command List
+
+
+   GetPlrLookingAt( e )
+
+
+
+   Player Control
+   -------------------------------------------------------------------------------------
+   JoystickFireXL()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateRiftMode()
+   command used by the default player control mechanism
+   GetGamePlayerStateRiftMode()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlCz()
+   command used by the default player control mechanism
+   SetGamePlayerStatePlayerX()
+   command used by the default player control mechanism
+
+   SetGamePlayerStatePlayerY()
+   command used by the default player control mechanism
+
+   command used by the default player control mechanism
+
+   SetGamePlayerStatePlayerZ()
+   command used by the default player control mechanism
+
+   GetFireModeSettingsZoomWalkSpeed()
+   command used by the default player control mechanism
+   SetGamePlayerStateTerrainPlayerX()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateTerrainPlayerX()
+   command used by the default player control mechanism
+   SetGamePlayerStateTerrainPlayerY()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateTerrainPlayerZ()
+   command used by the default player control mechanism
+   GetGamePlayerStateTerrainPlayerZ()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateTerrainPlayerAX()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateTerrainPlayerAY()
+   command used by the default player control mechanism
+   GetGamePlayerStateTerrainPlayerAY()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateTerrainPlayerAZ()
+   command used by the default player control mechanism
+   SetGamePlayerStateAdjustBasedOnWobbleY()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateAdjustBasedOnWobbleY()
+   command used by the default player control mechanism
+   SetGamePlayerStateFinalCamX()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateCameraFov()
+   command used by the default player control mechanism
+
+                                                                                 Page  26
+
+
+
+   MaxLua Command List
+
+
+   SetGamePlayerStateFinalCamY()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateFinalCamY()
+   command used by the default player control mechanism
+   SetGamePlayerStateFinalCamZ()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateCameraFov()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateShakeX()
+   command used by the default player control mechanism
+   SetGamePlayerStateShakeY()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateGameRunAsMultiplayer()
+   command used by the default player control mechanism
+   SetGamePlayerStateShakeZ()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateShakeZ()
+   command used by the default player control mechanism
+   SetGamePlayerStateImmunity()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateCharAnimIndex()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateCharAnimIndex()
+   command used by the default player control mechanism
+   SetGamePlayerStateIsMelee()
+   by default sets current weapon, can specify optional gunid and firemode
+
+   GetGamePlayerStateGameRunAsMultiplayer()
+   command used by the default player control mechanism
+   SetGamePlayerStateAlternate()
+   by default sets current weapon, can specify optional gunid and firemode
+
+   GetGamePlayerStateAlternate()
+   command used by the default player control mechanism
+   SetGamePlayerStateModeShareMags()
+   by default sets current weapon, can specify optional gunid and firemode
+
+   SetGamePlayerControlSoundStartIndex ( iValue )
+   Sets the player control data to specified value
+
+   SetGamePlayerStateAlternateIsFlak()
+   by default sets current weapon, can specify optional gunid and firemode
+   SetGamePlayerStateAlternateIsRay()
+   by default sets current weapon, can specify optional gunid and firemode
+
+   SetGamePlayerStateDisablePeeking()
+   command used by the default player control mechanism
+   GetGamePlayerStatePlrHasFocus()
+   command used by the default player control mechanism
+
+   SetFireModeSettingsReloadQty()
+   by default sets current weapon, can specify optional gunid and firemode
+   GetFireModeSettingsReloadQty()
+   command used by the default player control mechanism
+
+
+                                                                                 Page  27
+
+
+
+   MaxLua Command List
+
+
+   SetFireModeSettingsIsEmpty()
+   by default sets current weapon, can specify optional gunid and firemode
+
+   SetFireModeSettingsJammed()
+   by default sets current weapon, can specify optional gunid and firemode
+   GetFireModeSettingsJammed()
+   command used by the default player control mechanism
+
+   SetFireModeSettingsJamChance()
+   by default sets current weapon, can specify optional gunid and firemodem
+
+   GetGamePlayerStateDisablePeeking()
+   command used by the default player control mechanism
+   SetFireModeSettingsMinTimer()
+   by default sets current weapon, can specify optional gunid and firemode
+
+   GetFireModeSettingsMinTimer()
+   command used by the default player control mechanism
+   SetFireModeSettingsAddTimer()
+   by default sets current weapon, can specify optional gunid and firemode
+
+   SetFireModeSettingsShotsFired()
+   by default sets current weapon, can specify optional gunid and firemode
+   SetFireModeSettingsCoolTimer()
+   by default sets current weapon, can specify optional gunid and firemode
+
+   GetGamePlayerControlFlinchCurrentx()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateMouseInvert()
+   command used by the default player control mechanism
+   GetGamePlayerStateGunRecoilCorrectX()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateMouseInvert()
+   command used by the default player control mechanism
+   SetFireModeSettingsOverheatAfter()
+   by default sets current weapon, can specify optional gunid and firemode
+
+   SetFireModeSettingsJamChanceTime()
+   by default sets current weapon, can specify optional gunid and firemode
+   SetFireModeSettingsCoolDown()
+   by default sets current weapon, can specify optional gunid and firemode
+
+   SetFireModeSettingsNoSubmergedFire()
+   by default sets current weapon, can specify optional gunid and firemode
+
+   GetGamePlayerStateLuaActiveMouse()
+   command used by the default player control mechanism
+   SetFireModeSettingsSimpleZoom()
+   by default sets current weapon, can specify optional gunid and firemode
+
+   SetGamePlayerStatePlrZoomIn()
+   command used by the default player control mechanism
+   SetGamePlayerStateLuaActiveMouse()
+   command used by the default player control mechanism
+
+   GetGamePlayerStatePlrZoomIn()
+   command used by the default player control mechanism
+   GetGamePlayerControlLastGoodcz()
+   Command used by the default player control mechanism
+
+
+                                                                                 Page  28
+
+
+
+   MaxLua Command List
+
+
+   SetFireModeSettingsPoolIndex()
+   command used by the default player control mechanism
+
+   JoystickTwistX()
+   command used by the default player control mechanism
+   JoystickTwistZ()
+   command used by the default player control mechanism
+
+   SetFireModeSettingsZoomTurnSpeed()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateCameraFovZoomed()
+   command used by the default player control mechanism
+   SetFireModeSettingsPlrEmptySpeedMod()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlFlinchCurrentx()
+   command used by the default player control mechanism
+   SetFireModeSettingsZoomWalkSpeed()
+   command used by the default player control mechanism
+
+   SetFireModeSettingsPlrReloadSpeedMod()
+   command used by the default player control mechanism
+   GetGamePlayerControlFinalCameraAnglex()
+   command used by the default player control mechanism
+
+   SetFireModeSettingsHasEmpty()
+   command used by the default player control mechanism
+
+   GetFireModeSettingsHasEmpty()
+   command used by the default player control mechanism
+   GetFireModeSettingsActionBlockStart()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateGunSound()
+   command used by the default player control mechanism
+   GetGamePlayerStateGunSound()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateGunAltSound()
+   command used by the default player control mechanism
+   SetCharAnimStatePlayCsi()
+   command used by the default player control mechanism
+
+   GetCharAnimStatePlayCsi()
+   command used by the default player control mechanism
+
+   GetCharAnimStateOriginalE()
+   command used by the default player control mechanism
+   GetCharAnimStateObj()
+   command used by the default player control mechanism
+
+   SetCharAnimStateE()
+   command used by the default player control mechanism
+   GetCharAnimStateE()
+   command used by the default player control mechanism
+
+   GetCsiStoodVault()
+   command used by the default player control mechanism
+   GetCharAnimStateAnimationSpeed()
+   command used by the default player control mechanism
+
+
+                                                                                 Page  29
+
+
+
+   MaxLua Command List
+
+
+   GetCharSeqTrigger()
+   command used by the default player control mechanism
+
+   GetEntityElementObj()
+   command used by the default player control mechanism
+   GetEntityElementSpeedModulator()
+   command used by the default player control mechanism
+
+   GetEntityProfileJumpModifier()
+   command used by the default player control mechanism
+
+   GetEntityProfileStartOfAIAnim()
+   command used by the default player control mechanism
+   GetEntityProfileJumpResume()
+   command used by the default player control mechanism
+
+   SetCharAnimControlsLeaping()
+   command used by the default player control mechanism
+   GetCharAnimControlsLeaping()
+   command used by the default player control mechanism
+
+   GetCharAnimControlsMoving()
+   command used by the default player control mechanism
+   SetGamePlayerControlFlinchCurrenty()
+   command used by the default player control mechanism
+
+   GetFireModeSettingsPoolIndex()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlIsRunning()
+   command used by the default player control mechanism
+   SetGamePlayerControlFinalCameraAngley()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlJetpackParticleEmitterIndex()
+   command used by the default player control mechanism
+   SetGamePlayerControlSoundStartIndex()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlJetpackCollected()
+   command used by the default player control mechanism
+   SetCharAnimStateOriginalE()
+   command used by the default player control mechanism
+
+   SetCharAnimStateAnimationSpeed()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlThirdpersonEnabled()
+   command used by the default player control mechanism
+   SetFireModeSettingsPlrTurnSpeedMod()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlThirdpersonCharactere()
+   command used by the default player control mechanism
+   GetGamePlayerControlThirdpersonCameraLocked()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateGunAltSound()
+   command used by the default player control mechanism
+   SetCharAnimControlsMoving()
+   command used by the default player control mechanism
+
+
+                                                                                 Page  30
+
+
+
+   MaxLua Command List
+
+
+   GetEntityAnimStart()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlHurtFall()
+   command used by the default player control mechanism
+   SetGamePlayerControlJumpMode()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateSlowMotion()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateCamMouseMoveY()
+   command used by the default player control mechanism
+   GetFireModeSettingsMeleeWithRightClick()
+   get the meleewithrightclick value
+
+   GetFireModeSettingsShotsFired()
+   command used by the default player control mechanism
+   GetFireModeSettingsSimpleZoomAnim()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlJumpModeCanAffectVelocityCountdown()
+   command used by the default player control mechanism
+   GetGamePlayerStateCamAngleY()
+   command used by the default player control mechanism
+
+   SetFireModeSettingsZoomMode()
+   by default sets current weapon, can specify optional gunid and firemode
+
+   SetGamePlayerControlSpeed()
+   command used by the default player control mechanism
+   GetFireModeSettingsCoolTimer()
+   command used by the default player control mechanism
+
+   GetFireModeSettingsOverheatAfter()
+   command used by the default player control mechanism
+   SetGamePlayerControlGravityActive()
+   command used by the default player control mechanism
+
+   GetFireModeSettingsAddTimer()
+   command used by the default player control mechanism
+   GetGamePlayerStateGunRecoilX()
+   command used by the default player control mechanism
+
+   GetEntityAnimFinish()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateGunRecoilY()
+   command used by the default player control mechanism
+   GetFireModeSettingsJamChance()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateGunRecoilCorrectAngleX()
+   command used by the default player control mechanism
+   GetGamePlayerControlJumpMode()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlMovement()
+   command used by the default player control mechanism
+   GetGamePlayerStateEditModeActive()
+   command used by the default player control mechanism
+
+
+                                                                                 Page  31
+
+
+
+   MaxLua Command List
+
+
+   GetGamePlayerStatePlrKeyShift2()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateImmunity()
+   command used by the default player control mechanism
+   GetGamePlayerStateGunRecoilAngleY()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateAlternateIsRay()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateMoving()
+   command used by the default player control mechanism
+   GetGamePlayerStateGunRecoilY()
+   command used by the default player control mechanism
+
+   SetFireModeSettingsSimpleZoomAnim()
+   command used by the default player control mechanism
+   GetFireModeSettingsZoomMode()
+   command used by the default player control mechanism
+
+   GetFireModeSettingsIsEmpty()
+   command used by the default player control mechanism
+   GetGamePlayerControlSpeedRatio()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlDeadTime()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateAlternateIsFlak()
+   command used by the default player control mechanism
+   GetGamePlayerStateGunRecoilAngleX()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateFlashlightColorR()
+   command used by the default player control mechanism
+   GetGamePlayerStateSmoothCameraKeys()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlLockAtHeight()
+   command used by the default player control mechanism
+   GetGamePlayerStateFlashlightRange()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlJumpmax()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlControlHeight()
+   command used by the default player control mechanism
+   GetGamePlayerStateFlashlightKeyEnabled()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateModeShareMags()
+   command used by the default player control mechanism
+   SetGamePlayerControlLastGoodcy()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateTabMode()
+   command used by the default player control mechanism
+   GetGamePlayerStateLowFpsWarning()
+   command used by the default player control mechanism
+
+
+                                                                                 Page  32
+
+
+
+   MaxLua Command List
+
+
+   SetGamePlayerControlWobble()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlFlinchx()
+   command used by the default player control mechanism
+   SetGamePlayerStateSmoothCameraKeys()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlCamDoFullRayCheck()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlCamCurrentDistance()
+   command used by the default player control mechanism
+   GetFireModeSettingsPlrReloadSpeedMod()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlHurtFall()
+   command used by the default player control mechanism
+   SetGamePlayerControlFinalCameraAnglex()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlFinalCameraAnglez()
+   command used by the default player control mechanism
+   SetGamePlayerControlLeanoverAngle()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlCameraShake()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlAccel()
+   command used by the default player control mechanism
+   SetGamePlayerControlSpeedRatio()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlIsRunning()
+   command used by the default player control mechanism
+   GetGamePlayerControlFinalCameraAngley()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlCx()
+   command used by the default player control mechanism
+   GetGamePlayerControlCy()
+   command used by the default player control mechanism
+
+   SetCharAnimStateObj()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlBasespeed()
+   command used by the default player control mechanism
+   GetGamePlayerControlCanRun()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlMaxspeed()
+   command used by the default player control mechanism
+   GetGamePlayerControlTopspeed()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlMovement()
+   command used by the default player control mechanism
+   GetGamePlayerControlMovey()
+   command used by the default player control mechanism
+
+
+                                                                                 Page  33
+
+
+
+   MaxLua Command List
+
+
+   GetGamePlayerControlLastMovement()
+   command used by the default player control mechanism
+
+   GetGamePlayerStatePlrZoomInChange()
+   command used by the default player control mechanism
+   GetGamePlayerControlGravityActive()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlPlrHitFloorMaterial()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlUnderwater()
+   command used by the default player control mechanism
+   GetGamePlayerControlJumpModeCanAffectVelocityCountdown()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlSpeed()
+   command used by the default player control mechanism
+   GetGamePlayerControlAccel()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateIsMelee()
+   command used by the default player control mechanism
+   GetGamePlayerControlWobble()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlWobbleSpeed()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlWobbleHeight()
+   command used by the default player control mechanism
+   GetGamePlayerControlPushangle()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlPushforce()
+   command used by the default player control mechanism
+   GetGamePlayerControlFootfallPace()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlControlHeight()
+   command used by the default player control mechanism
+   GetGamePlayerControlControlHeightCooldown()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlStoreMovey()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlLeanoverAngle()
+   command used by the default player control mechanism
+   GetGamePlayerControlLeanover()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlCameraShake()
+   command used by the default player control mechanism
+   GetGamePlayerControlRippleCount()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlBasespeed()
+   command used by the default player control mechanism
+   GetFireModeSettingsZoomTurnSpeed()
+   command used by the default player control mechanism
+
+
+                                                                                 Page  34
+
+
+
+   MaxLua Command List
+
+
+   GetGamePlayerControlFinalCameraAnglez()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlCamRightMouseMode()
+   command used by the default player control mechanism
+   GetGamePlayerControlCamCollisionSmooth()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlCamCurrentDistance()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlCamDoFullRayCheck()
+   command used by the default player control mechanism
+   GetGamePlayerControlLastGoodcx()
+   Command used by the default player control mechanism
+
+   GetGamePlayerControlLastGoodcy()
+   Command used by the default player control mechanism
+   GetGamePlayerControlFlinchx()
+   Command used by the default player control mechanism
+
+   GetGamePlayerControlFlinchy()
+   command used by the default player control mechanism
+   GetGamePlayerControlFlinchz()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlFlinchCurrenty()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlFlinchCurrentz()
+   command used by the default player control mechanism
+   GetGamePlayerControlFootfallType()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateEnablePlrSpeedMods()
+   command used by the default player control mechanism
+   GetGamePlayerStateTerrainID()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateJetpackVerticalMove()
+   command used by the default player control mechanism
+   GetGamePlayerStateTerrainHeight()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateMoving()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateFlashlightCastShadow()
+   command used by the default player control mechanism
+   GetGamePlayerStateFlashlightColorB()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlLastFootfallSound()
+   command used by the default player control mechanism
+   SetGamePlayerStateFlashlightColorR()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateFlashlightRadius()
+   command used by the default player control mechanism
+   SetGamePlayerStateFlashlightRange()
+   command used by the default player control mechanism
+
+
+                                                                                 Page  35
+
+
+
+   MaxLua Command List
+
+
+   GetGamePlayerControlInWaterState()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateFlashlightKeyEnabled()
+   command used by the default player control mechanism
+   GetGamePlayerStateWaterlineY()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlDrownTimestamp()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlSwimTimestamp()
+   command used by the default player control mechanism
+   SetGamePlayerStatePlrKeyShift2()
+   command used by the default player control mechanism
+
+   GetGamePlayerStatePlrKeyShift()
+   command used by the default player control mechanism
+   SetGamePlayerStateEditModeActive()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlRedDeathFog()
+   command used by the default player control mechanism
+   SetGamePlayerStateCamAngleY()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateCamAngleX()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateGunRecoilCorrectAngleX()
+   command used by the default player control mechanism
+   GetGamePlayerStateGunRecoilCorrectAngleY()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateGunRecoilCorrectX()
+   command used by the default player control mechanism
+   GetGamePlayerStateGunRecoilCorrectY()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlHeartbeatTimeStamp()
+   command used by the default player control mechanism
+   GetGamePlayerControlThirdpersonCharacterIndex()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateJetpackVerticalMove()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlThirdpersonCameraFollow()
+   command used by the default player control mechanism
+   GetGamePlayerControlThirdpersonCameraFocus()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlThirdpersonShotFired()
+   command used by the default player control mechanism
+   GetGamePlayerStateGunShootNoAmmo()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlThirdpersonCameraDistance()
+   command used by the default player control mechanism
+   GetFireModeSettingsSimpleZoom()
+   command used by the default player control mechanism
+
+
+                                                                                 Page  36
+
+
+
+   MaxLua Command List
+
+
+   GetGamePlayerControlThirdpersonCameraSpeed()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlThirdpersonCameraHeight(
+   command used by the default player control mechanism
+   SetGamePlayerStateLowFpsWarning()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateTabMode()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlThirdpersonCameraShoulder()
+   command used by the default player control mechanism
+   GetGamePlayerStateEnablePlrSpeedMods()
+   command used by the default player control mechanism
+
+   SetGamePlayerStatePlrHasFocus()
+   command used by the default player control mechanism
+   GetGamePlayerStateTerrainPlayerY()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlJetpackMode()
+   command used by the default player control mechanism
+   SetFireModeSettingsForceZoomOut()
+   by default sets current weapon, can specify optional gunid and firemode
+
+   SetGamePlayerControlJetpackFuel()
+   command used by the default player control mechanism
+
+   GetFireModeSettingsJamChanceTime()
+   command used by the default player control mechanism
+   SetGamePlayerControlJetpackHidden()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlThirdpersonCharacterIndex()
+   command used by the default player control mechanism
+   GetEntityElementRagdollified()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlFootfallType()
+   command used by the default player control mechanism
+   SetGamePlayerControlJetpackThrust()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlThirdpersonShotFired()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateCommandNewWeapon()
+   command used by the default player control mechanism
+   SetGamePlayerStateWeaponIndex()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlStartStrength()
+   command used by the default player control mechanism
+   SetGamePlayerControlThirdpersonCameraHeight()
+   command used by the default player control mechanism
+
+   GetFireModeSettingsForceZoomOut()
+   command used by the default player control mechanism
+   SetGamePlayerStatePlrReloading()
+   command used by the default player control mechanism
+
+
+                                                                                 Page  37
+
+
+
+   MaxLua Command List
+
+
+   GetEntityProfileJumpHold()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateGunZoomMag()
+   command used by the default player control mechanism
+   SetGamePlayerControlCx()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlCy()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlCz()
+   command used by the default player control mechanism
+   GetGamePlayerStateRightMouseHold()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateUnderwater()
+   command used by the default player control mechanism
+   GetGamePlayerStateTerrainPlayerAZ()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateGunShootNoAmmo()
+   command used by the default player control mechanism
+   GetGamePlayerStateAmmoOffset()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateFiringMode()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateFiringMode()
+   command used by the default player control mechanism
+   GetFireModeSettingsPlrJumpSpeedMod()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateGunAltSwapKey1()
+   command used by the default player control mechanism
+   SetGamePlayerControlThirdpersonCameraDistance()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateFinalCamX()
+   command used by the default player control mechanism
+   SetGamePlayerControlThirdpersonCameraFocus()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlThirdpersonEnabled()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlRedDeathFog()
+   command used by the default player control mechanism
+   SetGamePlayerControlDeadTime()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlCanRun()
+   command used by the default player control mechanism
+   SetGamePlayerControlRippleCount()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlFlinchCurrentz()
+   command used by the default player control mechanism
+   GetGamePlayerStateFinalCamZ()
+   command used by the default player control mechanism
+
+
+                                                                                 Page  38
+
+
+
+   MaxLua Command List
+
+
+   SetGamePlayerControlFlinchz()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlLastGoodcz()
+   command used by the default player control mechanism
+   SetGamePlayerControlLastGoodcx()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateShakeX()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlMaxspeed()
+   command used by the default player control mechanism
+   SetGamePlayerStatePlrKeyForceKeystate()
+   SetGamePlayerStatePlrKeyForceKeystate(keystate)
+   Inject a keystate value into system as though user pressed physical key
+   SetGamePlayerControlLeanover()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateShakeY()
+   command used by the default player control mechanism
+   SetGamePlayerControlStoreMovey()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlLockAtHeight()
+   command used by the default player control mechanism
+   SetGamePlayerControlFootfallPace()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlTopspeed()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlMovey()
+   command used by the default player control mechanism
+   SetFireModeSettingsPlrMoveSpeedMod()
+   command used by the default player control mechanism
+
+   GetFireModeSettingsPlrEmptySpeedMod()
+   command used by the default player control mechanism
+   SetGamePlayerControlLastMovement()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlFootfallCount()
+   command used by the default player control mechanism
+   GetFireModeSettingsPlrTurnSpeedMod()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlPlrHitFloorMaterial()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlUnderwater()
+   command used by the default player control mechanism
+   GetFireModeSettingsPlrMoveSpeedMod()
+   command used by the default player control mechanism
+
+   SetFireModeSettingsPlrJumpSpeedMod()
+   command used by the default player control mechanism
+   GetGamePlayerStateGunSelectionAfterHide()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlWobbleSpeed()
+   command used by the default player control mechanism
+
+                                                                                 Page  39
+
+
+
+   MaxLua Command List
+
+
+   SetGamePlayerControlWobbleHeight()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlJumpmax()
+   command used by the default player control mechanism
+   SetGamePlayerControlPushangle()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlPushforce()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateTerrainPlayerAX()
+   command used by the default player control mechanism
+   SetGamePlayerControlControlHeightCooldown()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateGunBurst()
+   command used by the default player control mechanism
+   SetGamePlayerStateGunID()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlCamRightMouseMode()
+   command used by the default player control mechanism
+   SetGamePlayerControlCamCollisionSmooth()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateGunID()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateCommandNewWeapon()
+   command used by the default player control mechanism
+   SetGamePlayerControlFlinchy()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateWeaponIndex()
+   command used by the default player control mechanism
+   GetGamePlayerStateGunReloadNoAmmo()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateGunAltSwapKey2()
+   command used by the default player control mechanism
+   SetGamePlayerControlInWaterState()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlDrownTimestamp()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateGunAltSwapKey2()
+   command used by the default player control mechanism
+   GetGamePlayerStateGunAltSwapKey1()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlThirdpersonCameraFollow()
+   command used by the default player control mechanism
+   GetGamePlayerStatePlrReloading()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlThirdpersonCameraShoulder()
+   command used by the default player control mechanism
+   SetGamePlayerStateGunMode()
+   command used by the default player control mechanism
+
+
+                                                                                 Page  40
+
+
+
+   MaxLua Command List
+
+
+   GetGamePlayerStateGunMode()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateGunZoomMag()
+   command used by the default player control mechanism
+   GetGamePlayerStateGunZoomMode()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateBlockingAction()
+   command used by the default player control mechanism
+
+   JoystickZ()
+   returns a value between -1000 and +1000 representing Trigger of controller
+   SetGamePlayerControlLastFootfallSound()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateXBOX()
+   command used by the default player control mechanism
+   JoystickX()
+   returns a value between -1000 and +1000 representing X axis of controller
+
+   JoystickY()
+   returns a value between -1000 and +1000 representing Y axis of controller
+   GetGamePlayerStateWeaponAmmoIndex()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateGunZoomMode()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlThirdpersonCameraSpeed()
+   command used by the default player control mechanism
+   SetGamePlayerStateGunReloadNoAmmo()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlThirdpersonCameraLocked()
+   command used by the default player control mechanism
+   SetGamePlayerControlSwimTimestamp()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateWeaponKeySelection()
+   command used by the default player control mechanism
+   GetGamePlayerStateWeaponKeySelection()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlThirdpersonCharactere()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateGunSelectionAfterHide()
+   command used by the default player control mechanism
+   SetGamePlayerStateGunBurst()
+   command used by the default player control mechanism
+
+   SetGamePlayerControlHeartbeatTimeStamp()
+   command used by the default player control mechanism
+   SetGamePlayerStateXBOX()
+   command used by the default player control mechanism
+
+   JoystickTwistY()
+   command used by the default player control mechanism
+   SetGamePlayerStatePlrZoomInChange()
+   command used by the default player control mechanism
+
+
+                                                                                 Page  41
+
+
+
+   MaxLua Command List
+
+
+   GetFireModeSettingsNoSubmergedFire()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateRealFov()
+   command used by the default player control mechanism
+   GetGamePlayerStateRealFov()
+   command used by the default player control mechanism
+
+   JoystickHatAngle()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateGunMeleeKey()
+   command used by the default player control mechanism
+   SetGamePlayerStateSteamWorksRespawnLeft()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateSteamWorksRespawnLeft()
+   command used by the default player control mechanism
+   SetGamePlayerStateRightMouseHold()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateUnderwater()
+   command used by the default player control mechanism
+   SetGamePlayerStateCameraFovZoomed()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateSlowMotion()
+   command used by the default player control mechanism
+
+   GetGamePlayerControlFootfallCount()
+   command used by the default player control mechanism
+   SetGamePlayerStateCamMouseMoveX()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateCamMouseMoveX()
+   command used by the default player control mechanism
+   SetGamePlayerStateCamMouseMoveY()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateGunRecoilX()
+   command used by the default player control mechanism
+   SetGamePlayerStateGunRecoilAngleX()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateGunRecoilAngleY()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateGunRecoilCorrectY()
+   command used by the default player control mechanism
+   GetGamePlayerStatePlayerZ()
+   command used by the default player control mechanism
+
+   GetFireModeSettingsCoolDown()
+   command used by the default player control mechanism
+   SetGamePlayerStateGunRecoilCorrectAngleY()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateCamAngleX(
+   command used by the default player control mechanism
+   SetGamePlayerStatePlayerDucking()
+   command used by the default player control mechanism
+
+
+                                                                                 Page  42
+
+
+
+   MaxLua Command List
+
+
+   GetGamePlayerStatePlayerDucking()
+   command used by the default player control mechanism
+
+   SetGamePlayerStatePlrKeyShift()
+   command used by the default player control mechanism
+   SetGamePlayerStatePlrKeyControl()
+   command used by the default player control mechanism
+
+   GetGamePlayerStatePlrKeyControl()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateNoWater()
+   command used by the default player control mechanism
+   GetGamePlayerStateNoWater()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateWaterlineY()
+   command used by the default player control mechanism
+   SetGamePlayerStateFlashlightControl()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateFlashlightControl()
+   command used by the default player control mechanism
+   SetGamePlayerStateFlashlightRadius()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateFlashlightColorG()
+   command used by the default player control mechanism
+
+   GetGamePlayerStateFlashlightColorG()
+   command used by the default player control mechanism
+   SetGamePlayerStateFlashlightColorB()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateFlashlightCastShadow()
+   command used by the default player control mechanism
+   GetGamePlayerStatePlayerX()
+   command used by the default player control mechanism
+
+   SetGamePlayerStateTerrainHeight()
+   command used by the default player control mechanism
+   SetGamePlayerStateTerrainID()
+   command used by the default player control mechanism
+
+
+   Positional
+   -------------------------------------------------------------------------------------
+   ResetPosition(e,x,y,z)
+   ResetPosition(e,x,y,z)
+
+   NewXValue(current,angle,distance)
+   Projects a new x position from the specified angle and distance
+
+   NewZValue(current,angle,distance)
+   Projects a new z position from the specified angle and distance
+
+   RotateX(e,v)
+   RotateX(e,v)
+   RotateLimbX(e,v)
+   RotateLimbX(e,v)
+
+
+
+                                                                                 Page  43
+
+
+
+   MaxLua Command List
+
+
+   SetFreezePosition(x,y,z)
+   SetFreezePosition(x,y,z)
+
+   MoveUp(e,v)
+   MoveUp(e,v)
+   MoveForward(e,v)
+   MoveForward(e,v)
+
+   MoveBackward(e,v)
+   MoveBackward(e,v)
+
+   SetHoverFactor(e,v)
+   SetHoverFactor(e,v)
+   SetRotation(e,x,y,z)
+   SetRotation(e,x,y,z)
+
+   ResetRotation(e,x,y,z)
+   ResetRotation(e,x,y,z)
+   ModulateSpeed(e,v)
+   ModulateSpeed(e,v)
+
+   RotateY(e,v)
+   RotateY(e,v)
+   RotateZ(e,v)
+   RotateZ(e,v)
+
+   SetLimbIndex(e,v)
+   SetLimbIndex(e,v)
+
+   RotateLimbY(e,v)
+   RotateLimbY(e,v)
+   RotateLimbZ(e,v)
+   RotateLimbZ(e,v)
+
+   TransportToFreezePositionOnly()
+
+   SetFreezeAngle(ax,ay,az)
+   SetFreezeAngle(ax,ay,az)
+
+   TransportToFreezePosition()
+
+   SetPosition(e,x,y,z)
+   SetPosition(e,x,y,z)
+
+
+   Preexit
+   -------------------------------------------------------------------------------------
+   SetPreExitValue(e,value)
+   Where e is the entity and a value of 2 will exit preexit function
+   Example:
+   fSetPreExitValue(e,0) -- set this to zero to clear out this value for the entity
+   end
+
+   function ai_melee_animmove_preexit(e)
+    if module_combatmelee.preexit(e,ai_movetype_useanim) == 1 thenp calling preexit over and over
+     SetPreExitValue(e,2) -- when we set this to two, we instruct the engine to stop calling preexit and go to _exit
+    end
+   end
+   function ai_melee_animmove_exit(e)
+    module_combatmelee.exit(e)
+   end
+
+
+                                                                                 Page  44
+
+
+
+   MaxLua Command List
+
+
+
+   Relationship
+
+   -------------------------------------------------------------------------------------
+   Get the data specified in the UI for the connection for an entID
+
+   SetEntityTurnSpeed(e)
+   Set the turn speed of the object
+
+   GetNearestEntityDestroyed(mode)
+   e = GetNearestEntityDestroyed(mode) -- returns the closest entity that was destroyed. Mode reserved.
+   GetEntityHasWeapon(e)
+   Returns the WeaponID of any weapon assigned to this object
+
+   GetEntityTurnSpeed(e)
+   Get the turn speed of the object
+   GetEntityViewAngle(e)
+   Get the cone angle of the object
+
+   GetEntityMoveSpeed(e)
+   Get the move speed of the object
+
+   Get one of ten other connected entID
+
+   GetEntityCanFire(e)
+   Can the character fire a weapon right now
+
+   GetEntityMarkerMode(e)
+   Get the marker mode value
+   SetEntityMoveSpeed(e)
+   Set the move speed of the object
+
+   GetEntityViewRange(e)
+   Get the cone range of the object
+   GetEntityRelationshipType(e,i)
+   Get the type of connection for an entID
+
+   SetEntityAllegiance(e)
+   Set the allegiance value for this object ("0=Enemy", "1=Ally", "2=Neutral")
+   GetEntityPatrolMode(e)
+   Get the patrol mode for this object
+
+   GetEntityAllegiance(e)
+   Get the allegiance value for this object ("-1=None", "0=Enemy", "1=Ally", "2=Neutral")
+
+
+   Screen
+   -------------------------------------------------------------------------------------
+   GetDeviceHeight()
+   Returns the current display height in pixels
+   GetDeviceWidth()
+   Returns the display width in pixels
+
+   GetDesktopHeight()
+   Returns the current desktop height
+
+   Returns the current desktop width
+
+
+   Screen Effects
+   -------------------------------------------------------------------------------------
+
+
+                                                                                 Page  45
+
+
+
+   MaxLua Command List
+
+
+   SetContrast(v)
+   Change the overall contrast of the screen
+
+   SetTerrainLODNear(v)
+
+   SetPostLightRayLength(v)
+
+
+   SetPostMotionDistance(v)
+
+
+   SetOptionVegetation(v)
+
+   SetOptionShadows(v)
+
+
+   SetVegetationHeight(v)
+   Set the height of the vegetation
+   SetVegetationWidth(v)
+   Set the width of the vegetation
+
+   SetGlobalSpecular(v)
+
+   SetTerrainLODMid(v)
+
+
+   SetOptionLightRays(v)
+
+
+   GetPostVignetteRadius ( )
+   Gets the setting value currently used in the game
+   SetOptionReflection(v)
+
+
+   GetPostDepthOfFieldDistance ( )
+   Gets the setting value currently used in the game
+   GetPostVignetteIntensity ( )
+   Gets the setting value currently used in the game
+
+   GetPostDepthOfFieldIntensity ( )
+   Gets the setting value currently used in the game
+   GetPostMotionIntensity ( )
+   Gets the setting value currently used in the game
+
+   GetPostMotionDistance ( )
+   Gets the setting value currently used in the game
+
+   SetTerrainLODFar(v)
+
+   SetTerrainSize(v)
+   Change the size of the visible terrain
+
+   SetPostVignetteRadius(v)
+
+   SetBrightness(v)
+   Change the overall brightness of the screen
+
+   SetPostLensFlareIntensity(v)
+
+   SetPostDepthOfFieldIntensity(v)
+
+
+
+                                                                                 Page  46
+
+
+
+   MaxLua Command List
+
+
+   SetPostLightRayDecay(v)
+
+
+   SetPostMotionIntensity(v)
+
+   SetOptionOcclusion(v)
+
+
+   SetPostVignetteIntensity(v)
+
+
+   SetPostBloom(v)
+
+   SetSkyTo ( str )
+   Where str is the folder name of the sky you want to change to
+
+   SetPostSAORadius(v)
+
+   SetPostLightRayQuality(v)
+
+
+   SetPostDepthOfFieldDistance(v)
+
+   SetPostSAOIntensity(v)
+
+
+   SetVegetationQuantity(v)
+
+
+
+   Sight
+   -------------------------------------------------------------------------------------
+   AdjustLookSettingHorizOffset ( e, hoffset )
+   Where e is the entity number and param sets the horizontal offset
+   AdjustAimSettingVertOffset ( e, voffset )
+   Where e is the entity number and param sets the vertical offset
+
+   AdjustLookSettingHorizLimit ( e, hlimit )
+   Where e is the entity number and param sets the horizontal limit
+   AdjustLookSettingVertOffset ( e, voffset )
+   Where e is the entity number and param sets the vertical offset
+
+   AdjustAimSettingHorizLimit ( e, hlimit )
+   Where e is the entity number and param sets the horizontal limit
+
+   AdjustAimSettingHorizOffset ( e, hoffset )
+   Where e is the entity number and param sets the horizontal offset
+   AdjustAimSettingVertLimit ( e, vlimit )
+   Where e is the entity number and param sets the vertical limit
+
+   AdjustLookSettingVertLimit ( e, vlimit )
+   Where e is the entity number and param sets the vertical limit
+
+   Sky
+
+   -------------------------------------------------------------------------------------
+   Where str is the folder name of the sky you want to change to
+
+
+   Sound
+   -------------------------------------------------------------------------------------
+
+
+                                                                                 Page  47
+
+
+
+   MaxLua Command List
+
+
+   StartAmbientMusicTrack ( )
+   Starts any specified ambient music track loop
+
+   PlayCharacterSound(e,str)
+   PlayCharacterSound(e,str)
+   SetCharacterSound(e,str)
+   SetCharacterSound(e,str)
+
+   SetSound(e,v)
+
+
+   StopRawSound ( iID )
+   Where iID is the raw engine sound index
+   GetNearestSoundDistance(x,y,z,category)
+   distance, whoe = GetNearestSoundDistance(x,y,z,category)
+   Returns the closest distance greater than zero if a sound heard made by category of game architype
+   PlayFootfallSound(type,x,y,z,lastsnd,leftorright,walkorrun)
+   snd=PlayFootfallSound(type,x,y,z,lastsnd,leftorright,walkorrun)
+   Triggers footfall sound and returns raw sound index used and additional parameters for greater footfall variety
+   SetAmbientMusicTrackVolume ( volume )
+   Where volume is a percentage betweem 0 and 100
+
+   PlaySpeech(e,v)
+
+   RawSoundExist ( iID )
+   iFlag = RawSoundExist ( iID )
+   Where iID is the raw engine sound index
+   StartCombatMusicTrack ( )
+   Starts any specified combat music track loop
+
+   SetSoundSpeed(freq)
+
+   StopSpeech(e,v)
+
+
+   StopSound(e,v)
+
+
+   SetSoundVolume(vol)
+
+   PlaySound(e,v)
+
+
+   LoopNon3DSound(e,v)
+
+   PlayNon3DSound(e,v)
+
+
+   PlaySoundIfSilent(e,v)
+
+   PlayRawSound ( iID )
+   Where iID is the raw engine sound index
+
+   MakeAISound(x,y,z,radius,category,e)
+   Make a sound with a specified category of game architype (0-neutral, 1-enemy, 2-player)
+
+   SetCharacterSoundSet(e)
+
+   GetCombatMusicTrackPlaying ( )
+   iID = GetCombatMusicTrackPlaying ( )
+   Returns 1 if the combat music is playing
+
+
+                                                                                 Page  48
+
+
+
+   MaxLua Command List
+
+
+   GetEntityRawSound ( e )
+   iID = GetEntityRawSound ( e )
+   Where e is the entity index
+   LoopRawSound ( iID )
+   Where iID is the raw engine sound index
+
+   SetCombatMusicTrackVolume ( volume )
+   Where volume is a percentage betweem 0 and 100
+   SetRawSoundSpeed ( iID, speed )
+   Where iID is the raw engine sound index and speed is speciried
+
+   RawSoundPlaying ( iID )
+   iFlag = RawSoundPlaying ( iID )
+   Where iID is the raw engine sound index
+   StopCombatMusicTrack ( )
+   Stops any specified combat music track loop
+
+   StopAmbientMusicTrack ( )
+   Stops any specified ambient music track loop
+   PlayFootfallSound(type,x,y,z,lastsnd)
+   snd=PlayFootfallSound(type,x,y,z,lastsnd)
+   Triggers footfall sound and returns raw sound index used
+   LoopSound(e,v)
+
+
+   SetRawSoundVolume ( iID, iVolume )
+   Where iID is the raw engine sound index and iVolume from 0 to 100
+
+   Sprite
+
+   SetSpritePriority ( mySprite , value )-----------------------------------------------
+   Where value can be -1 to force pasted sprites on top of everything else, even HUDs
+
+   SetSpriteOffset ( mySprite , 5 , -1 )
+   Would be the centre for a 10% width image assigned to a sprite, passing -1 as one of the params ensure the sprite retains its aspect ratio
+
+   SetSpriteImage ( mySprite , myImage )
+
+   SetSpriteDepth ( mySprite , # )
+   # = 0 is front, 100 is back
+
+   SetSpriteScissor ( x , y, width, height )
+   Sets an area to clip future sprite pastes into. Use 0,0,0,0 to remove scissor
+   SetSpritePosition ( mySprite , x , y )
+   Sets the x, y position of a named sprite.
+
+   CreateSprite ( myImage )
+   mySprite = CreateSprite ( myImage )
+   PasteSprite ( mySprite )
+   PasteSprite ( mySprite )
+   Pastes the sprite at its current location (good for pasting sprite BEHIND text)
+   DeleteSprite ( mySprite )
+   Deletes the named sprite.
+
+   SetSpriteSize ( mySprite , sizeX , sizeZ )
+   Passing -1 as one of the params ensure the sprite retains its aspect ratio
+
+   SetSpriteColor ( mySprite , red , green, blue, alpha )
+   Sets the sprite color rgb and alpha values
+   SetSpriteAngle ( mySprite ,  # )
+   Sets the named sprite angle. # = 0 - 180
+
+
+                                                                                 Page  49
+
+
+
+   MaxLua Command List
+
+
+   LoadImage(str)
+   myImage = LoadImage ( "myFolder\\myImage.png" )
+   Anywhere inside GGM Files folder (Best to put into imagebank folder for making standalones)
+   PasteSpritePosition ( mySprite , x , y )
+   PasteSpritePosition ( mySprite , x , y )
+   Pastes the sprite at a specified XY coordinate
+
+   Storyboard
+
+   GetCollectionAttributeQuantity-------------------------------------------------------
+
+
+   SetScreenWidgetValue
+
+
+   SetScreenElementVisibility
+
+   GetScreenElementName
+
+
+   GetCurrentScreen
+
+   GetInventoryTotal
+
+
+   GetScreenElementID
+
+   GetScreenElementsType
+
+
+   CheckScreenToggles
+
+
+   GetCollectionQuestQuantity()
+   Returns total number of quests in the game
+
+   GetInventoryName
+
+   ScreenToggle ( HUD Screen Name )
+   Switch to the specified HUD screen
+
+   GetInventoryItem
+
+   GetStoryboardActive
+
+
+   SetScreenElementColor ( elementID, r, g, b, a )
+
+   DisplayCurrentScreen
+
+
+   GetInventoryExist
+
+
+   GetScreenElements
+
+   GetScreenWidgetValue
+
+
+   MakeInventoryContainer
+
+
+
+                                                                                 Page  50
+
+
+
+   MaxLua Command List
+
+
+   GetScreenElementArea
+
+
+   SetScreenElementPosition
+
+   GetScreenElementTypeID
+
+
+   SetScreenElementText
+
+
+   GetCollectionItemQuantity
+
+   GetInventoryItemID
+
+
+   GetScreenElementDetails
+
+   GetInventoryItemSlot
+
+
+   GetCollectionQuestAttribute(questindex,"attrib")
+   value = GetCollectionQuestAttribute(questindex,"attrib")
+   Returns the value stored in the attrib label of the specified quest
+   GetCollectionQuestAttributeLabel(attribindex)
+   value = GetCollectionQuestAttributeLabel(attribindex)
+   Returns the label string stored at this position in the attribute list
+   DeleteAllInventoryContainers()
+
+   DisplayScreen
+
+
+   MoveInventoryItem ( from, to, collectionID, slot )
+   MoveInventoryItem ( from, to, collectionID, slot )
+   Moves an inventory item from the inventory collection to another collection and slot
+   GetCollectionItemAttribute
+
+
+   GetCollectionAttributeLabel
+
+   SetInventoryItemSlot
+
+
+   AddInventoryItem ( to, collectionID, newe, slot )
+
+   InitScreen
+
+
+   GetInventoryQuantity
+
+   GetCollectionQuestAttributeQuantity()
+   totalattribs = GetCollectionQuestAttributeQuantity()
+   Returns the total number of quest attribute labels used
+   SetScreenHUDGlobalScale
+
+
+   SetScreenWidgetSelection
+
+
+
+   System
+   -------------------------------------------------------------------------------------
+
+                                                                                 Page  51
+
+
+
+   MaxLua Command List
+
+
+   SetGameMusicVolume(v)
+   SetGameMusicVolume(v)
+
+   SwitchScript(e,str)
+   SwitchScript(e,str)
+   SetLoadingResource(i,v)
+   SetLoadingResource(i,v)
+
+   SetGameQuality(v)
+   SetGameQuality(v)
+
+   SetPlayerFOV(v)
+   SetPlayerFOV(v)
+   SetGameSoundVolume(v)
+   SetGameSoundVolume(v)
+
+   SetOcclusion(#)
+   # = 0 (off) to 100 (max). 10 and under for minimal popping
+
+
+
+   Terrain
+   -------------------------------------------------------------------------------------
+   GetSurfaceHeight(x,y,z)
+   Where X, Y and Z are the coordinates above/on a surface, find the height of the surface below
+
+   GetTerrainEditableArea()
+   Returns the editable size of the terrain. Dimesion 0,1,2,3 correspond to minx,minz,maxx,maxz
+
+   HideTerrain()
+   HideTerrain()
+   GetTerrainHeight(x,z)
+   height = GetTerrainHeight(x,z)
+   Where X and Z are the coordinates on the terrain you want the height from
+   ShowTerrain()
+   ShowTerrain()
+
+
+   Text
+   -------------------------------------------------------------------------------------
+   TextCenterOnX(x,y,size,txt)
+   Set the center position and size of text to be displayed on the screen
+
+   Panel(x,y,x2,y2)
+   Create a panel box graphic on the screen with 4 given coordinates
+   PromptLocalForVR(e,str,vrmode)
+   PromptLocalForVR mode 1 used, always face player
+   PromptLocalForVR mode 2 used, also elevate text to above entity (for characters)
+   PromptLocalForVR mode 3, object may be on floor so need to angle upwards too
+   Text(x,y,size,txt
+   Set the position and size of text to be displayed on the screen.
+   PromptTextSize(v)
+   Change the size of the prompt text
+
+   TextColor(x,y,size,txt,r,g,b)
+   Set the position, size and color of text to be displayed on the screen
+
+   Prompt(str)
+   Shows text in (str) on the bottom of the screen
+   PositionPrompt3D(x,y,z,angle)
+   Repositions 3D text panel to any XYZ world coordinate
+
+
+                                                                                 Page  52
+
+
+
+   MaxLua Command List
+
+
+   Prompt3D(text,duration)
+   Renders a 3D text panel in front of camera showing 'text' for a given amount of time
+
+   TextCenterOnXColor(x,y,size,txt,r,g,b)
+   Set the center position, size and color of text to be displayed on the screen
+   PromptLocal(e,str)
+   Display text in 'str' at the Y base of e
+
+   PromptDuration(str,v)
+   Shows text in str for on the bottom of the screen for a given amount of time
+
+
+   Time
+   -------------------------------------------------------------------------------------
+   GetTimer(e)
+   GetTimer(e)
+   StartTimer(e)
+   StartTimer(e)
+
+   GetTimeElapsed()
+   delta = GetTimeElapsed()
+   Returns the float time slice of the current game cycle
+
+   Timer()
+   Returns the global time in milliseconds since the system started
+
+
+   Titles & Menus
+   -------------------------------------------------------------------------------------
+   TriggerFadeIn()
+
+   SwitchPageBack()
+
+
+   SwitchPage(strPageName)
+
+
+   SetGameMusicVolume(v)
+
+   QuitGame()
+
+
+   LoadGame()
+
+   SaveGame()
+
+
+   SetGameSoundVolume(v)
+
+   StartGame()
+
+
+   ResumeGame()
+
+
+   SetLoadingResource(i,v)
+
+   SetGameQuality(v)
+
+
+   LeaveGame()
+
+
+                                                                                 Page  53
+
+
+
+   MaxLua Command List
+
+
+   SetPlayerFOV(v)
+
+
+   LevelFilenameToLoad(strLevelName)
+
+
+
+   Tokens
+   -------------------------------------------------------------------------------------
+   GetTokenDropZ(index)
+   z = GetTokenDropZ(index) -- returns the Z coordinate of the specified target drop
+   GetTokenDropY(index)
+   y = GetTokenDropY(index) -- returns the Y coordinate of the specified target drop
+
+   GetTokenDropX(index)
+   x = GetTokenDropX(index) -- returns the X coordinate of the specified target drop
+   GetTokenDropType(index)
+   type = GetTokenDropType(index) -- returns the Type coordinate of the specified target drop
+
+   GetTokenDropTimeLeft(index)
+   timeleft = GetTokenDropTimeLeft(index) -- returns the TimeLeft in milliseconds of the specified target drop
+
+   Creates a drop token at X, Y, Z position, with custom type and milliseconds life duration
+
+   GetTokenDropCount()
+   count = GetTokenDropCount() -- returns the total number of target drops
+
+
+   VR
+   -------------------------------------------------------------------------------------
+   MotionControllerBestZ
+   Returns Z position of currently active motion controller
+   CombatControllerTrigger()
+   Detects when the trigger is pressed
+
+   MotionControllerBestAngleY
+   Returns Y angle of currently active motion controller
+
+   Returns Z angle of currently active motion controller
+
+   MotionControllerThumbnstickX()
+   Returns X axis of thumbstick on motion controller
+
+   GetGamePlayerStateMotionControllerType()
+   Returns 2 if WMR present
+   MotionControllerLaserGuidedEntityObj
+   Returns the object number of the entity the laser is correctly intersecting
+
+   MotionControllerThumbnstickY()
+   Returns Y axis of thumbstick on motion controller
+   CombatControllerButtonB
+   Detects when the B button is pressed
+
+   ResetHeadTracker()
+   Returns the yaw of the head tracker if attached
+
+   Returns X axis of thumbstick on motion controller
+
+   GetGamePlayerStateMotionController()
+   Returns 1 if VR HMD present
+
+
+
+                                                                                 Page  54
+
+
+
+   MaxLua Command List
+
+
+   GetHeadTracker()
+   Returns a value of one if the head tracker is connected
+
+   CombatControllerGrip
+   Detects when the grip button is pressed
+   MotionControllerBestY
+   Returns Y position of currently active motion controller
+
+   GetHeadTrackerRoll()
+   Returns the roll of the head tracker if attached
+
+   CombatControllerLaserGuidedHit
+   Returns 1 if the specified object was hit, and also returns X Y Z values of the coordinate of the hit
+   MotionControllerBestAngleX
+   Returns X angle of currently active motion controller
+
+   MotionControllerBestX
+   Returns X position of currently active motion controller
+   CombatControllerThumbstickY
+   Returns Y axis of thumbstick on motion controller
+
+   GetHeadTrackerPitch()
+   Returns the pitch of the head tracker if attached
+   CombatControllerButtonA
+   Detects when the A button is pressed
+
+
+   Video
+   -------------------------------------------------------------------------------------
+   PromptVideo(e,v)
+   Plays a selected video (v)
+
+   PlayVideoNoSkip(e,v)
+   Plays a selected video (v) with no skipping
+   PlayVideo(e,v)
+   Plays a selected video (v)
+
+   StopVideo(e,v)
+   Stop playing video
+   PromptVideoNoSkip(e,v)
+   Plays a selected video (v) with no skipping
+
+
+   Water
+   -------------------------------------------------------------------------------------
+   SetWaterHeight(value)
+   Sets water setting attributes
+
+   ResetUnderwaterState()
+   Resets the underwater sub-system when player emerges from water
+   HideWater()
+   HideWater()
+
+   TriggerWaterRipple(x,y,z)
+   Triggers a ripple decal animation at the xyz position
+
+   Use this when the player goes underwater for visual changes
+
+   GetEntityUnderwaterMode ( e )
+   Get the underwater mode, a value of 1 means character entity can survive underwater
+
+
+
+                                                                                 Page  55
+
+
+
+   MaxLua Command List
+
+
+   ShowWater()
+   ShowWater()
+
+   SetEntityUnderwaterMode ( e, mode )
+   Set mode to 1 to allow character entity to survive underwater
+   SetUnderwaterOff()
+   Use this when the player goes above water for visual changes
+
+
+   Weapon
+   -------------------------------------------------------------------------------------
+   SetWeaponAmmo ( index, ammo quantity )
+   Sets the weapon data directly, index is 1 through 10
+
+   UpdateWeaponStats ( )
+   Call this to instantly update all g_Weapon* data
+   GetWeaponDamage ( WeaponID, FireModeIndex )
+   Value = GetWeaponDamage ( WeaponID, FireModeIndex )
+   Get damage value of weapon
+   GetEntityWeaponID ( e )
+   Gets the WeaponID associated with the entity specified
+
+   GetWeaponAccuracy ( WeaponID, FireModeIndex )
+   Value = GetWeaponAccuracy ( WeaponID, FireModeIndex )
+   Get accuracy value of weapon
+   GetWeaponDropoff ( WeaponID, FireModeIndex )
+   Value = GetWeaponDropoff ( WeaponID, FireModeIndex )
+   Get dropoff value of weapon
+   SetWeaponPoolAmmo ( index, pool ammo quantity )
+   Sets the weapon data directly, index is 1 through 10
+   GetWeaponFireRate ( WeaponID, FireModeIndex )
+   Value = GetWeaponFireRate ( WeaponID, FireModeIndex )
+   Get the assigned firerate of the weapon (if any)
+   GetWeaponFireIterations ( WeaponID, FireModeIndex )
+   Value = GetWeaponFireIterations ( WeaponID, FireModeIndex )
+   Get shot iterations value of weapon
+   GetWeaponPoolAmmo ( index )
+   quantity = GetWeaponPoolAmmo ( index )
+   Sets the weapon data directly, index is 1 through 10
+   SetAttachmentVisible(e,#)
+   # = 1 sets the entities attachment to be visible (such as their weapon), 0 switches it off
+
+   GetWeaponSlotPref ( index )
+   Gets preferred WeaponID from slot, index is 1 through 10
+
+   SetWeaponRange ( WeaponID, FireModeIndex, Value )
+   Sets range value of weapon
+   SetWeaponReloadQuantity ( WeaponID, FireModeIndex, Value )
+   Sets reload quantity value of weapon
+
+   SetWeaponFireIterations ( WeaponID, FireModeIndex, Value )
+   Sets shot iterations value of weapon
+   GetWeaponSlot ( index )
+   Gets WeaponID from slot, index is 1 through 10
+
+   ResetWeaponSystems ( )
+   Resets any projectiles currently active in game
+   SetWeaponDropoff ( WeaponID, FireModeIndex, Value )
+   Sets dropoff value of weapon
+
+   GetWeaponClipAmmo ( index )
+   quantity = GetWeaponClipAmmo ( index )
+   Sets the weapon data directly, index is 1 through 10
+                                                                                 Page  56
+
+
+
+   MaxLua Command List
+
+
+   GetWeaponRange ( WeaponID, FireModeIndex )
+   Value = GetWeaponRange ( WeaponID, FireModeIndex )
+   Get range value of weapon
+   GetWeaponID ( GunNameString )
+   Gets WeaponID associated with current GunNameString
+
+   SetWeaponClipCapacity ( WeaponID, FireModeIndex, Value )
+   Set the assigned clip capacity of the weapon
+   GetWeaponAmmo ( index )
+   quantity = GetWeaponAmmo ( index )
+   Sets the weapon data directly, index is 1 through 10
+   GetPlayerWeaponID ( )
+   WeaponID = GetPlayerWeaponID ( )
+   Returns the WeaponID the player is currently carrying
+   GetWeaponClipCapacity ( WeaponID, FireModeIndex )
+   Value = GetWeaponClipCapacity ( WeaponID, FireModeIndex )
+   Get the assigned clip capacity of the weapon
+   SetWeaponSpotLighting ( WeaponID, FireModeIndex, Value )
+   Sets whether weapon uses spot light effect
+
+   GetWeaponSpotLighting ( WeaponID, FireModeIndex )
+   Value = GetWeaponSpotLighting ( WeaponID, FireModeIndex )
+   Get whether weapon uses spot light effect
+   SetWeaponSlot ( index, got flag, preference flag )
+   Sets the weapon data directly, index is 1 through 10. The got flag value is the weapon ID of the weapon you have in that slot. By setting it, you can effectively grant
+   preference flag value also takes a Weapon ID and is used when you want to make sure when a weapon is collected, it will go to that slot, so  SetWeaponSlot ( 9,  The
+   0, 12 ) will make sure that when you collect Weapon ID 12 it will automatically be assigned to slot 9.
+
+   Value = GetWeaponReloadQuantity ( WeaponID, FireModeIndex )
+   Get reload quantity value of weapon
+
+   FireWeapon(e)
+
+   SetWeaponDamage ( WeaponID, FireModeIndex, Value )
+   Sets damage value of weapon
+
+   SetWeaponAccuracy ( WeaponID, FireModeIndex, Value )
+   Sets accuracy value of weapon
+   FireWeaponInstant(e)
+
+
+   SetWeaponClipAmmo ( index, clip quantity )
+   Sets the weapon data directly, index is 1 through 10
+
+   Weather
+
+   -------------------------------------------------------------------------------------
+   Gets the setting value currently used in the game
+
+   GetFogBlue ( )
+   Gets the setting value currently used in the game
+
+   SetFogBlue(v)
+   Change the amount of blue in fog
+   SetFogDistance(v)
+   Set the furthest distance of the fog from the camera
+
+   GetFogGreen ( )
+   Gets the setting value currently used in the game
+   SetFogIntensity(v)
+   Set the intensity of the fog
+
+
+                                                                                 Page  57
+
+
+
+   MaxLua Command List
+
+
+   GetFogNearest ( )
+   Gets the setting value currently used in the game
+
+   SetFogGreen(v)
+   Change the amount of green in fog
+   GetFogRed ( )
+   Gets the setting value currently used in the game
+
+   GetFogIntensity ( )
+   Gets the setting value currently used in the game
+
+   SetFogRed(v)
+   Change the amount of red in fog
+   SetFogNearest(v)
+   Set the nearest distance of the fog from the camera
+
+
+   Wiked Particles
+   -------------------------------------------------------------------------------------
+   WParticleEffectPosition(EffectID,x,y,z)
+   Position the particle effect.
+
+   EffectID = WParticleEffectLoad("FileName") -- Load a particle effect and return EffectID
+
+   WParticleEffectAction(EffectID,Action)
+   Perform actions on the particle effect (1 = Burst all. 2 = Pause. 3 = Resume. 4 = Restart)
+
+   WParticleEffectVisible(EffectID,0)
+   Hide or show the particle effect (0 = Hide , 1 = Show)
+
+   Zone
+
+   GetPlayerInZone(e)-------------------------------------------------------------------
+   GetPlayerInZone(e)
+
+   Checkpoint(e)
+   Checkpoint(e)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                 Page  58
+

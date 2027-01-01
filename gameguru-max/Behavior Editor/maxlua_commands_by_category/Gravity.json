@@ -1,0 +1,8 @@
+{
+  "category": "Gravity",
+  "commands": [
+    "GravityOff(e)",
+    "GravityOn(e)"
+  ],
+  "raw": "   GravityOff(e)\n   GravityOff(e)\n\n   GravityOn(e)\n   GravityOn(e)"
+}

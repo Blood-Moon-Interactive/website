@@ -1,0 +1,339 @@
+{
+  "category": "AI & Logic",
+  "icon": "fas fa-brain",
+  "color": "#20c997",
+  "blocks": [
+    {
+      "command": "AISetEntityControl",
+      "name": "AI Control",
+      "icon": "fas fa-robot",
+      "description": "Set AI control mode for an entity",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Control Mode",
+          "type": "select",
+          "options": [
+            {"value": "0", "label": "Manual"},
+            {"value": "1", "label": "AI Controlled"},
+            {"value": "2", "label": "Patrol"},
+            {"value": "3", "label": "Chase Player"},
+            {"value": "4", "label": "Flee from Player"},
+            {"value": "5", "label": "Wander"}
+          ],
+          "default": "1",
+          "description": "AI control mode"
+        }
+      ],
+      "luaCode": "AISetEntityControl({entity}, {controlMode})"
+    },
+    {
+      "command": "AISetEntityPatrol",
+      "name": "AI Patrol",
+      "icon": "fas fa-route",
+      "description": "Set up patrol behavior for an AI entity",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Patrol Radius",
+          "type": "number",
+          "placeholder": "50",
+          "default": "50",
+          "description": "Radius of patrol area"
+        },
+        {
+          "name": "Patrol Speed",
+          "type": "number",
+          "placeholder": "10",
+          "default": "10",
+          "description": "Movement speed during patrol"
+        }
+      ],
+      "luaCode": "AISetEntityPatrol({entity}, {radius}, {speed})"
+    },
+    {
+      "command": "AISetEntityChase",
+      "name": "AI Chase",
+      "icon": "fas fa-running",
+      "description": "Set up chase behavior for an AI entity",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Target Entity",
+          "type": "number",
+          "placeholder": "1",
+          "default": "1",
+          "description": "ID of the entity to chase"
+        },
+        {
+          "name": "Chase Speed",
+          "type": "number",
+          "placeholder": "15",
+          "default": "15",
+          "description": "Movement speed when chasing"
+        },
+        {
+          "name": "Detection Range",
+          "type": "number",
+          "placeholder": "100",
+          "default": "100",
+          "description": "Range at which to detect target"
+        }
+      ],
+      "luaCode": "AISetEntityChase({entity}, {target}, {speed}, {range})"
+    },
+    {
+      "command": "AISetEntityFlee",
+      "name": "AI Flee",
+      "icon": "fas fa-running",
+      "description": "Set up flee behavior for an AI entity",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Threat Entity",
+          "type": "number",
+          "placeholder": "1",
+          "default": "1",
+          "description": "ID of the entity to flee from"
+        },
+        {
+          "name": "Flee Speed",
+          "type": "number",
+          "placeholder": "20",
+          "default": "20",
+          "description": "Movement speed when fleeing"
+        },
+        {
+          "name": "Flee Distance",
+          "type": "number",
+          "placeholder": "200",
+          "default": "200",
+          "description": "Distance to flee to"
+        }
+      ],
+      "luaCode": "AISetEntityFlee({entity}, {threat}, {speed}, {distance})"
+    },
+    {
+      "command": "AISetEntityWander",
+      "name": "AI Wander",
+      "icon": "fas fa-random",
+      "description": "Set up wander behavior for an AI entity",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Wander Radius",
+          "type": "number",
+          "placeholder": "30",
+          "default": "30",
+          "description": "Radius of wander area"
+        },
+        {
+          "name": "Wander Speed",
+          "type": "number",
+          "placeholder": "5",
+          "default": "5",
+          "description": "Movement speed when wandering"
+        }
+      ],
+      "luaCode": "AISetEntityWander({entity}, {radius}, {speed})"
+    },
+    {
+      "command": "AISetEntityAggression",
+      "name": "AI Aggression",
+      "icon": "fas fa-angry",
+      "description": "Set the aggression level of an AI entity",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Aggression Level",
+          "type": "select",
+          "options": [
+            {"value": "0", "label": "Passive"},
+            {"value": "1", "label": "Neutral"},
+            {"value": "2", "label": "Aggressive"},
+            {"value": "3", "label": "Very Aggressive"}
+          ],
+          "default": "1",
+          "description": "Aggression level"
+        }
+      ],
+      "luaCode": "AISetEntityAggression({entity}, {aggression})"
+    },
+    {
+      "command": "AISetEntityIntelligence",
+      "name": "AI Intelligence",
+      "icon": "fas fa-brain",
+      "description": "Set the intelligence level of an AI entity",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Intelligence Level",
+          "type": "select",
+          "options": [
+            {"value": "0", "label": "Basic"},
+            {"value": "1", "label": "Normal"},
+            {"value": "2", "label": "Smart"},
+            {"value": "3", "label": "Very Smart"}
+          ],
+          "default": "1",
+          "description": "Intelligence level"
+        }
+      ],
+      "luaCode": "AISetEntityIntelligence({entity}, {intelligence})"
+    },
+    {
+      "command": "AISetEntityMemory",
+      "name": "AI Memory",
+      "icon": "fas fa-memory",
+      "description": "Set the memory duration for an AI entity",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Memory Duration",
+          "type": "number",
+          "placeholder": "5000",
+          "default": "5000",
+          "description": "Memory duration in milliseconds"
+        }
+      ],
+      "luaCode": "AISetEntityMemory({entity}, {duration})"
+    },
+    {
+      "command": "AISetEntityTeam",
+      "name": "AI Team",
+      "icon": "fas fa-users",
+      "description": "Set the team for an AI entity",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Team ID",
+          "type": "number",
+          "placeholder": "1",
+          "default": "1",
+          "description": "Team ID number"
+        }
+      ],
+      "luaCode": "AISetEntityTeam({entity}, {teamId})"
+    },
+    {
+      "command": "AISetEntityTarget",
+      "name": "AI Set Target",
+      "icon": "fas fa-crosshairs",
+      "description": "Set a specific target for an AI entity",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the AI entity"
+        },
+        {
+          "name": "Target Entity",
+          "type": "number",
+          "placeholder": "1",
+          "default": "1",
+          "description": "ID of the target entity"
+        }
+      ],
+      "luaCode": "AISetEntityTarget({entity}, {target})"
+    },
+    {
+      "command": "AIGetEntityState",
+      "name": "AI Get State",
+      "icon": "fas fa-info-circle",
+      "description": "Get the current AI state of an entity",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        }
+      ],
+      "luaCode": "local aiState = AIGetEntityState({entity})",
+      "hasOutput": true
+    },
+    {
+      "command": "AISetEntityPathfinding",
+      "name": "AI Pathfinding",
+      "icon": "fas fa-route",
+      "description": "Enable or disable pathfinding for an AI entity",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Pathfinding State",
+          "type": "select",
+          "options": [
+            {"value": "1", "label": "Enabled"},
+            {"value": "0", "label": "Disabled"}
+          ],
+          "default": "1",
+          "description": "Whether pathfinding is enabled"
+        }
+      ],
+      "luaCode": "AISetEntityPathfinding({entity}, {pathfinding})"
+    }
+  ]
+}

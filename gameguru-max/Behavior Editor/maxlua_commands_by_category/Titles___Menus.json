@@ -1,0 +1,21 @@
+{
+  "category": "Titles & Menus",
+  "commands": [
+    "TriggerFadeIn()",
+    "SwitchPageBack()",
+    "SwitchPage(strPageName)",
+    "SetGameMusicVolume(v)",
+    "QuitGame()",
+    "LoadGame()",
+    "SaveGame()",
+    "SetGameSoundVolume(v)",
+    "StartGame()",
+    "ResumeGame()",
+    "SetLoadingResource(i,v)",
+    "SetGameQuality(v)",
+    "LeaveGame()",
+    "SetPlayerFOV(v)",
+    "LevelFilenameToLoad(strLevelName)"
+  ],
+  "raw": "   TriggerFadeIn()\n\n   SwitchPageBack()\n\n\n   SwitchPage(strPageName)\n\n\n   SetGameMusicVolume(v)\n\n   QuitGame()\n\n\n   LoadGame()\n\n   SaveGame()\n\n\n   SetGameSoundVolume(v)\n\n   StartGame()\n\n\n   ResumeGame()\n\n\n   SetLoadingResource(i,v)\n\n   SetGameQuality(v)\n\n\n   LeaveGame()\n\n\n                                                                                 Page  53\n\n\n\n   MaxLua Command List\n\n\n   SetPlayerFOV(v)\n\n\n   LevelFilenameToLoad(strLevelName)"
+}

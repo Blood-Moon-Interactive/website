@@ -1,0 +1,25 @@
+{
+  "category": "Object",
+  "commands": [
+    "GetObjectFrame(obj)",
+    "x=GetObjectFrame(obj)",
+    "GetObjectSpeed(obj)",
+    "PositionObject(obj,x,y,z)",
+    "Sets the x,y,z position of the specified object RotateObject(obj,x,y,z)",
+    "GetObjectAngleX(obj)",
+    "GetObjectAngleY(obj)",
+    "GetObjectAngleZ(obj)",
+    "GetObjectExist(obj)",
+    "ScaleObject( obj, x, y, z )",
+    "Scales object in all axis (Note: uses object id not entity!)",
+    "GetObjectPosAng( obj )",
+    "x, y, z, Ax, Ay, Az = GetObjectPosAng( obj )",
+    "GetEntityPosAng( e )",
+    "x, y, z, Ax, Ay, Az = GetEntityPosAng( e )",
+    "GetObjectScales( obj )",
+    "xs, ys, zs = GetObjectScales( obj )",
+    "GetEntityWeight( e )",
+    "weight = GetEntityWeight( e )"
+  ],
+  "raw": "   SetObjectFrame(obj,x)----------------------------------------------------------------\n   Sets the animation frame of the specified object\n\n   GetObjectFrame(obj)\n   x=GetObjectFrame(obj)\n   Returns the animation frame of the specified object\n   SetObjectSpeed(obj,x)\n   Sets the animation speed of the specified object\n\n   GetObjectSpeed(obj)\n   Returns the animation speed of the specified object\n\n   PositionObject(obj,x,y,z)\n   Sets the x,y,z position of the specified object\n   RotateObject(obj,x,y,z)\n   Sets the angle of the specified object\n\n   GetObjectAngleX(obj)\n   Returns the X position of the specified object\n\n   GetObjectAngleY(obj)\n   Returns the Y position of the specified object\n\n   GetObjectAngleZ(obj)\n   returns the Z position of the specified object\n\n   GetObjectExist(obj)\n   Returns if the specified object exists\n\n   ScaleObject( obj, x, y, z )\n   Scales object in all axis (Note: uses object id not entity!)\n   GetObjectPosAng( obj )\n   x, y, z, Ax, Ay, Az = GetObjectPosAng( obj )\n   Returns position and Euler angles of object\n   Replace ones you don't need with '_' for example : _, _, _, Ax, Ay, Az = GetEntityPosAng( e ) gives last 3 values\n   GetEntityPosAng( e )\n   x, y, z, Ax, Ay, Az = GetEntityPosAng( e )\n   Returns position and Euler angles of entity\n   Replace ones you don't need with '_' for example : _, _, _, Ax, Ay, Az = GetEntityPosAng( e ) gives last 3 values\n                                                                                 Page  21\n\n\n\n   MaxLua Command List\n\n\n   GetObjectScales( obj )\n   xs, ys, zs = GetObjectScales( obj )\n   Returns scale values of object in all axis (Note: uses object id not entity!)\n   GetEntityWeight( e )\n   weight = GetEntityWeight( e )\n   Returns the Physics weight value of the entity"
+}

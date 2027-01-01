@@ -1,0 +1,8 @@
+{
+  "category": "Ammunition",
+  "commands": [
+    "GetAmmoClip ( e )",
+    "ammoclip = GetAmmoClip ( e )"
+  ],
+  "raw": "   -------------------------------------------------------------------------------------\n   Sets the ammo clip quantity for the held weapon of the entity\n\n   GetAmmoClip ( e )\n   ammoclip = GetAmmoClip ( e )"
+}

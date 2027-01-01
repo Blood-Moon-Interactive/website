@@ -1,250 +1,445 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-LX742FRW91"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-LX742FRW91');
-</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
-    <title>Blood Moon Interactive</title>
-    <meta name="description" content="Blood Moon Interactive is a GameGuru MAX resource: 300+ documented behaviors, tutorial videos, game design articles and free tools for game developers.">
-    <link rel="icon" type="image/x-icon" href="bm_logo.png">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="styles.css">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7908718257772872"
-     crossorigin="anonymous"></script>
+    <title>Blood Moon Interactive — Games and Applications</title>
+    <meta name="description" content="Blood Moon Interactive is an independent development studio. Blood Moon Gaming makes games. Blood Moon Applications builds applications.">
+    <link rel="icon" type="image/png" href="Logos/bm_logo_trim.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #f5f0ea;
+            --muted: rgba(245, 240, 234, 0.62);
+            --gold: #f0a83c;
+            --gold-soft: #ffd9a0;
+            --line: rgba(255, 255, 255, 0.12);
+            --glass: rgba(12, 8, 15, 0.42);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body { height: 100%; }
+
+        body {
+            background: #030207;
+            color: var(--ink);
+            font-family: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        img { display: block; }
+
+        :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+        /* ============ SCENE ============ */
+        .scene {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            height: 100svh;
+            overflow: hidden;
+            isolation: isolate;
+            background:
+                radial-gradient(120% 90% at 50% 42%, #1a0a14 0%, #0d0711 38%, #060510 68%, #020208 100%);
+        }
+
+        /* Stars */
+        .stars {
+            position: absolute;
+            inset: -4%;
+            background-image: url('assets/stars.webp');
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .stars-a { opacity: 0.9; }
+
+        .stars-b {
+            background-position: 35% 60%;
+            transform: scaleX(-1);
+            opacity: 0.55;
+            animation: twinkle 9s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from { opacity: 0.3; }
+            to { opacity: 0.7; }
+        }
+
+        /* Moon */
+        .moon-glow {
+            position: absolute;
+            z-index: 1;
+            left: 50%;
+            top: 43%;
+            width: clamp(560px, 88vmin, 1180px);
+            aspect-ratio: 1;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(closest-side,
+                rgba(216, 35, 47, 0.42) 0%,
+                rgba(190, 28, 40, 0.26) 34%,
+                rgba(120, 14, 26, 0.12) 58%,
+                transparent 78%);
+            filter: blur(18px);
+            pointer-events: none;
+            animation: glow-breathe 11s ease-in-out infinite;
+        }
+
+        @keyframes glow-breathe {
+            0%, 100% { opacity: 0.85; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+        }
+
+        .moon {
+            position: absolute;
+            z-index: 2;
+            left: 50%;
+            top: 43%;
+            width: clamp(250px, 48vmin, 560px);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            animation: moon-rise 3.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .moon img {
+            width: 100%;
+            height: auto;
+            filter: saturate(1.06) contrast(1.03) drop-shadow(0 0 30px rgba(216, 35, 47, 0.35));
+        }
+
+        @keyframes moon-rise {
+            from { opacity: 0; transform: translate(-50%, -46%) scale(0.94); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* Stratocumulus clouds: right to left, slow, seamless loop */
+        .clouds {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
+            pointer-events: none;
+            z-index: 3;
+            will-change: transform;
+        }
+
+        .clouds-far {
+            background-image: url('assets/strato-b.webp');
+            opacity: 0.78;
+            animation: drift-left 300s linear infinite;
+            animation-delay: -80s;
+        }
+
+        .clouds-mid {
+            background-image: url('assets/strato-c.webp');
+            opacity: 0.86;
+            animation: drift-left 230s linear infinite;
+            animation-delay: -40s;
+        }
+
+        .clouds-near {
+            background-image: url('assets/strato-a.webp');
+            opacity: 0.94;
+            animation: drift-left 170s linear infinite;
+            animation-delay: -15s;
+        }
+
+        @keyframes drift-left {
+            from { transform: translate3d(0, 0, 0); }
+            to { transform: translate3d(-50%, 0, 0); }
+        }
+
+        /* Soft darkening: vignette + bottom shade for legibility */
+        .shade {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            pointer-events: none;
+            background:
+                radial-gradient(115% 95% at 50% 42%, transparent 48%, rgba(2, 1, 5, 0.55) 100%),
+                linear-gradient(180deg, rgba(2, 1, 5, 0.5) 0%, transparent 18%, transparent 62%, rgba(2, 1, 5, 0.78) 90%, rgba(2, 1, 5, 0.92) 100%);
+        }
+
+        /* ============ TOP BAR ============ */
+        .top {
+            position: absolute;
+            z-index: 10;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: clamp(16px, 3vh, 30px) clamp(18px, 4vw, 52px);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 20px;
+            animation: fade-in 2s ease 0.3s both;
+        }
+
+        .top-links {
+            display: flex;
+            align-items: center;
+            gap: clamp(22px, 3.4vw, 48px);
+        }
+
+        .top-link {
+            position: relative;
+            font-size: clamp(14px, 1.55vmin, 17px);
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(252, 246, 238, 0.96);
+            padding: 7px 0;
+            text-shadow: 0 1px 14px rgba(0, 0, 0, 0.9), 0 0 20px rgba(240, 168, 60, 0.28);
+            transition: color 0.25s ease, text-shadow 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .top-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0.2em;
+            bottom: 0;
+            height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--gold-soft), var(--gold));
+            box-shadow: 0 0 10px rgba(240, 168, 60, 0.55);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.32s ease;
+        }
+
+        .top-link:hover {
+            color: var(--gold-soft);
+            text-shadow: 0 1px 14px rgba(0, 0, 0, 0.9), 0 0 26px rgba(240, 168, 60, 0.65);
+        }
+        .top-link:hover::after { transform: scaleX(1); }
+
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ============ TOAST ============ */
+        .toast {
+            position: absolute;
+            z-index: 20;
+            top: clamp(74px, 11vh, 100px);
+            left: 50%;
+            transform: translate(-50%, -8px);
+            padding: 10px 20px;
+            border-radius: 999px;
+            border: 1px solid rgba(240, 168, 60, 0.4);
+            background: rgba(12, 8, 15, 0.82);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: var(--gold-soft);
+            font-size: 11.5px;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+        /* ============ DOCK (socials + copyright) ============ */
+        .dock {
+            position: absolute;
+            z-index: 10;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 0 16px clamp(12px, 2vh, 20px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: clamp(8px, 1.2vh, 12px);
+            animation: fade-in 2.2s ease 1.2s both;
+        }
+
+        .links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: clamp(6px, 0.9vw, 10px);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 13px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: rgba(245, 240, 234, 0.78);
+            transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .link svg { width: 14px; height: 14px; flex: none; }
+
+        a.link:hover {
+            color: #fff;
+            border-color: rgba(240, 168, 60, 0.55);
+            background: rgba(30, 16, 20, 0.62);
+            transform: translateY(-2px);
+        }
+
+        .link.is-soon {
+            color: rgba(245, 240, 234, 0.46);
+            border-style: dashed;
+            border-color: rgba(255, 255, 255, 0.16);
+            cursor: default;
+        }
+
+        .link .soon {
+            font-size: 7.5px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            color: var(--gold);
+            border: 1px solid rgba(240, 168, 60, 0.4);
+            border-radius: 999px;
+            padding: 1.5px 5px;
+            line-height: 1.3;
+        }
+
+        .copyright {
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(245, 240, 234, 0.3);
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 760px) {
+            .top {
+                flex-direction: column;
+                gap: 12px;
+                padding-top: clamp(16px, 4vh, 30px);
+            }
+            .top-links { gap: 15px; }
+            .top-link { font-size: 11.5px; letter-spacing: 0.11em; }
+            .moon-glow { top: 40%; width: 132vmin; }
+            .moon { top: 40%; width: clamp(210px, 56vmin, 300px); }
+            .links { gap: 5px; font-size: 9px; letter-spacing: 0.08em; }
+            .link { padding: 7px 9px; gap: 5px; }
+            .link svg { width: 12px; height: 12px; }
+            .link .soon { font-size: 7px; padding: 1px 4px; }
+            .dock { padding-bottom: 10px; gap: 8px; }
+            .toast { top: 132px; font-size: 10px; letter-spacing: 0.08em; padding: 8px 14px; }
+        }
+
+        @media (max-height: 560px) and (min-width: 761px) {
+            .moon-glow { top: 44%; }
+            .moon { top: 44%; width: clamp(180px, 42vmin, 320px); }
+            .top { padding-top: 12px; padding-bottom: 12px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .clouds-far { transform: translate3d(-8%, 0, 0); }
+            .clouds-mid { transform: translate3d(-30%, 0, 0); }
+            .clouds-near { transform: translate3d(-16%, 0, 0); }
+        }
+    </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">Blood Moon Interactive</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <div class="ms-auto">
-                    <div class="input-group">
-                        <input type="text" class="form-control" id="searchBehaviors" placeholder="Search behaviors...">
-                        <button class="btn btn-outline-light" type="button" id="searchButton">
-                            <i class="bi bi-search"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
+    <div class="scene">
+        <!-- Night sky layers -->
+        <div class="stars stars-a" aria-hidden="true"></div>
+        <div class="stars stars-b" aria-hidden="true"></div>
+        <div class="moon-glow" aria-hidden="true"></div>
+        <div class="moon" aria-hidden="true">
+            <img src="assets/blood-moon.webp" alt="">
         </div>
-    </nav>
+        <div class="clouds clouds-far" aria-hidden="true"></div>
+        <div class="clouds clouds-mid" aria-hidden="true"></div>
+        <div class="clouds clouds-near" aria-hidden="true"></div>
+        <div class="shade" aria-hidden="true"></div>
 
-    <div class="container-fluid">
-        <div class="row">
-            <!-- Sidebar -->
-            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar">
-                <div class="position-sticky pt-2 mt-1 sidebar-content">
-                    <div class="sidebar-brand text-center mb-3">
-                        <a href="index.html">
-                            <img src="bm_logo.png" alt="Blood Moon Interactive Logo" class="sidebar-logo">
-                        </a>
-                    </div>
-                    <ul class="nav flex-column accordion" id="categoryAccordion">
-                        <!-- Categories will be dynamically populated here -->
-                    </ul>
-                </div>
+        <!-- Top bar: parent brand + word links -->
+        <header class="top">
+            <nav class="top-links" aria-label="Main">
+                <a class="top-link" href="#" data-soon="Blood Moon Gaming site — coming soon" title="Blood Moon Gaming — site coming soon">Gaming</a>
+                <a class="top-link" href="#" data-soon="Blood Moon Applications site — coming soon" title="Blood Moon Applications — site coming soon">Applications</a>
+                <a class="top-link" href="gameguru-max/" title="GameGuru MAX Resource Library — behaviors and tutorials">GameGuru MAX</a>
             </nav>
+        </header>
 
-            <!-- Main content -->
-            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 mt-5 pt-4">
-                
-                <!-- Top Content Ad Space -->
-                <div class="ad-container text-center mb-4">
-                    <ins class="adsbygoogle"
-                         style="display:block"
-                         data-ad-client="ca-pub-7908718257772872"
-                         data-ad-slot="5812492004"
-                         data-ad-format="auto"
-                         data-full-width-responsive="true"></ins>
-                    <script>
-                         (adsbygoogle = window.adsbygoogle || []).push({});
-                    </script>
-                </div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-                <!-- Search Results Section -->
-                <div id="searchResults" style="display: none;">
-                    <!-- Search results will be displayed here -->
-                </div>
-
-                <!-- Default Content -->
-                <div id="defaultContent">
-                    <div class="landing-page">
-                        <div class="welcome-section mb-4">
-                            <h1>Welcome to Blood Moon Interactive</h1>
-                            <p class="lead">Your comprehensive resource for GameGuru MAX behaviors and tutorials.</p>
-                        </div>
-
-                        <div class="row mb-4">
-                            <div class="col-md-9">
-                                <div class="intro-text">
-                                    <h3>Getting Started</h3>
-                                    <p>Welcome to Blood Moon Interactive's comprehensive GameGuru MAX behavior library. Whether you're a beginner looking to understand the basics or an experienced developer seeking advanced techniques, you'll find detailed documentation, step-by-step tutorials, and practical examples for every behavior in our collection.</p>
-                                    
-                                    <div class="row mt-4">
-                                        <div class="col-md-6">
-                                            <div class="card h-100">
-                                                <div class="card-body">
-                                                    <h5><i class="bi bi-search me-2 text-primary"></i>Find Behaviors Fast</h5>
-                                                    <p class="card-text">Use the search bar above to quickly find behaviors by name, category, or functionality. Our powerful search covers descriptions, keywords, and property names.</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="card h-100">
-                                                <div class="card-body">
-                                                    <h5><i class="bi bi-play-circle me-2 text-success"></i>Video Tutorials</h5>
-                                                    <p class="card-text">Each behavior includes step-by-step video tutorials showing exactly how to implement and configure it in your GameGuru MAX projects.</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="alert alert-info mt-4">
-                                        <h6><i class="bi bi-lightbulb me-2"></i>Quick Tip</h6>
-                                        <p class="mb-0">New to GameGuru MAX? Start with our <a href="articles/what-is-gameguru-max.html" class="alert-link">"What is GameGuru MAX?"</a> guide to understand the platform, then explore behaviors by category using the sidebar navigation.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="quick-links card">
-                                    <div class="card-header">
-                                        <h4>Quick Links</h4>
-                                    </div>
-                                    <div class="card-body">
-                                        <ul class="list-unstyled">
-                                            <li><a href="articles/what-is-gameguru-max.html" class="quick-link">What is GameGuru MAX?</a></li>                                            
-                                            <li><a href="https://github.com/Dark-Basic-Software-Limited/GameGuruRepo/issues" class="quick-link">GameGuru Max Issues Board</a></li>                                            
-                                            <li><a href="https://buymeacoffee.com/bloodmoonix" class="quick-link">Buy me a coffee</a></li>
-                                            <li><a href="https://blood-moon-interactive.itch.io/" class="quick-link">My itch.io Page</a></li>
-                                            <li><a href="https://www.youtube.com/@bloodmooninteractive" class="quick-link">YouTube Channel</a></li>
-                                            <li><a href="#" class="quick-link" data-bs-toggle="modal" data-bs-target="#contactModal">Contact Me</a></li>
-                                            <li><a href="articles/game-design-principles.html" class="quick-link">Game Design Principles</a></li>
-                                            <li><a href="articles/past-articles.html" class="quick-link">Past Articles</a></li>
-                                            <li><a href="articles/asset-resources.html" class="quick-link">Asset Resources</a></li>
-                                            <li><a href="game-idea-generator/game-idea-generator.html" class="quick-link">Game Idea Generator</a></li>
-                                            <li><a href="Behavior Editor/behavior-editor.html" class="quick-link">Behavior Editor</a></li>
-
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="row">
-                            <div class="col-md-12">
-                                <!-- Home page content continues without a featured behavior section -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </main>
-        </div>
+        <!-- Bottom dock: social links + copyright -->
+        <footer class="dock">
+            <nav class="links" aria-label="Social links">
+                <a class="link" href="https://www.youtube.com/@bloodmooninteractive" target="_blank" rel="noopener" title="Blood Moon Interactive on YouTube — GameGuru MAX tutorials">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg>
+                    YouTube
+                </a>
+                <span class="link is-soon" title="Blood Moon Interactive on X — coming soon">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.22-6.82-5.96 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>
+                    X <span class="soon">Soon</span>
+                </span>
+                <span class="link is-soon" title="Blood Moon Interactive on Facebook — coming soon">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.76 0-5 2.24-5 5v3H6v4h3v8h4v-8h3l.8-4H13V9c0-.55.45-1 1-1z"/></svg>
+                    Facebook <span class="soon">Soon</span>
+                </span>
+                <span class="link is-soon" title="Blood Moon Interactive on Instagram — coming soon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>
+                    Instagram <span class="soon">Soon</span>
+                </span>
+                <span class="link is-soon" title="Discord server — coming soon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 8.5 8.5 0 01-3.9-.8L3 21l1.9-5A8.4 8.4 0 1121 11.5z"/><circle cx="9" cy="11.8" r=".9" fill="currentColor" stroke="none"/><circle cx="13.2" cy="11.8" r=".9" fill="currentColor" stroke="none"/><circle cx="17.4" cy="11.8" r=".9" fill="currentColor" stroke="none"/></svg>
+                    Discord <span class="soon">Soon</span>
+                </span>
+            </nav>
+            <div class="copyright">&copy; <span id="year">2027</span> Blood Moon Interactive</div>
+        </footer>
     </div>
 
-    <!-- Contact Modal -->
-    <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header contact-modal-header">
-                    <h5 class="modal-title" id="contactModalLabel">
-                        <i class="bi bi-envelope me-2"></i>Contact Me
-                    </h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-md-7">
-                            <form id="contactForm">
-                                <div class="row">
-                                    <div class="col-md-6 mb-3">
-                                        <label for="contactName" class="form-label">Name *</label>
-                                        <input type="text" class="form-control" id="contactName" name="user_name" required>
-                                    </div>
-                                    <div class="col-md-6 mb-3">
-                                        <label for="contactEmail" class="form-label">Email *</label>
-                                        <input type="email" class="form-control" id="contactEmail" name="user_email" required>
-                                    </div>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="contactSubject" class="form-label">Subject *</label>
-                                    <select class="form-select" id="contactSubject" name="subject" required>
-                                        <option value="">Choose a subject...</option>
-                                        <option value="General Inquiry">General Inquiry</option>
-                                        <option value="Technical Support">Technical Support</option>                                                                              
-                                        <option value="Tutorial Request">Tutorial Request</option>
-                                        <option value="Partnership">Partnership</option>
-                                        <option value="Other">Other</option>
-                                    </select>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="contactMessage" class="form-label">Message *</label>
-                                    <textarea class="form-control" id="contactMessage" name="message" rows="4" placeholder="Please describe your inquiry in detail..." required></textarea>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <button type="submit" class="btn btn-primary">
-                                        <i class="bi bi-send me-2"></i>Send Message
-                                    </button>
-                                    <small class="text-muted">* Required fields</small>
-                                </div>
-                            </form>
-                        </div>
-                        <div class="col-md-5">
-                            <div class="contact-info">
-                                <h6><i class="bi bi-info-circle me-2"></i>Contact Information</h6>
-                                <div class="contact-item mb-3">
-                                    <i class="bi bi-envelope-fill text-primary me-2"></i>
-                                    <a href="mailto:bloodmooninteractive@gmail.com" class="text-decoration-none">bloodmooninteractive@gmail.com</a>
-                                </div>
-                                <div class="contact-item mb-3">
-                                    <i class="bi bi-clock text-primary me-2"></i>
-                                    <span>Response within 24-72 hours</span>
-                                </div>
-                                <div class="contact-item">
-                                    <i class="bi bi-geo-alt text-primary me-2"></i>
-                                    <span>Available worldwide</span>
-                                </div>
-                                
-                                <hr class="my-3">
-                                
-                                <h6><i class="bi bi-lightbulb me-2"></i>What I can help with:</h6>
-                                <ul class="list-unstyled small">
-                                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>GameGuru MAX questions</li>                                    
-                                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Tutorial requests</li>
-                                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Website feature suggestions</li>
-                                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Website issues</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <script>
+        // Old library links used hashes at the site root (for example /#category-huds or /#glow).
+        // Send them to the library so they keep working.
+        if (window.location.hash && window.location.hash.length > 1) {
+            window.location.replace('/gameguru-max/' + window.location.hash);
+        }
 
-    <footer class="footer mt-auto py-3 bg-dark">
-        <div class="container text-center">
-            <p class="text-light mb-0">Created by Blood Moon Interactive</p>
-            <p class="text-light mb-0 small">&copy; <span id="currentYear">2025</span> Blood Moon Interactive. All rights reserved.</p>
-        </div>
-    </footer>
+        document.getElementById('year').textContent = new Date().getFullYear();
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    <script type="module" src="js/script.js"></script>
+        (function () {
+            var toast = document.getElementById('toast');
+            var timer = null;
+            document.querySelectorAll('[data-soon]').forEach(function (el) {
+                el.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    toast.textContent = el.getAttribute('data-soon');
+                    toast.classList.add('show');
+                    clearTimeout(timer);
+                    timer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+                });
+            });
+        })();
+    </script>
 </body>
-</html> 
+</html>

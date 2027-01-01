@@ -1,0 +1,325 @@
+{
+  "category": "Weapons",
+  "icon": "fas fa-crosshairs",
+  "color": "#e83e8c",
+  "blocks": [
+    {
+      "command": "FireWeapon",
+      "name": "Fire Weapon",
+      "icon": "fas fa-fire",
+      "description": "Fire a weapon from an entity",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        }
+      ],
+      "luaCode": "FireWeapon({entity})"
+    },
+    {
+      "command": "SetWeaponDamage",
+      "name": "Set Weapon Damage",
+      "icon": "fas fa-sword",
+      "description": "Set the damage of a weapon",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Damage Value",
+          "type": "number",
+          "placeholder": "10",
+          "default": "10",
+          "description": "Damage value"
+        }
+      ],
+      "luaCode": "SetWeaponDamage({entity}, {damage})"
+    },
+    {
+      "command": "SetWeaponRange",
+      "name": "Set Weapon Range",
+      "icon": "fas fa-ruler",
+      "description": "Set the range of a weapon",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Range Value",
+          "type": "number",
+          "placeholder": "100",
+          "default": "100",
+          "description": "Range value"
+        }
+      ],
+      "luaCode": "SetWeaponRange({entity}, {range})"
+    },
+    {
+      "command": "SetWeaponFireRate",
+      "name": "Set Weapon Fire Rate",
+      "icon": "fas fa-tachometer-alt",
+      "description": "Set the fire rate of a weapon",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Fire Rate",
+          "type": "number",
+          "placeholder": "1.0",
+          "default": "1.0",
+          "description": "Fire rate (shots per second)"
+        }
+      ],
+      "luaCode": "SetWeaponFireRate({entity}, {fireRate})"
+    },
+    {
+      "command": "SetWeaponAmmo",
+      "name": "Set Weapon Ammo",
+      "icon": "fas fa-bullseye",
+      "description": "Set the ammo count for a weapon",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Ammo Count",
+          "type": "number",
+          "placeholder": "30",
+          "default": "30",
+          "description": "Number of ammo"
+        }
+      ],
+      "luaCode": "SetWeaponAmmo({entity}, {ammo})"
+    },
+    {
+      "command": "GetWeaponAmmo",
+      "name": "Get Weapon Ammo",
+      "icon": "fas fa-bullseye",
+      "description": "Get the current ammo count for a weapon",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        }
+      ],
+      "luaCode": "local ammo = GetWeaponAmmo({entity})",
+      "hasOutput": true
+    },
+    {
+      "command": "SetWeaponReload",
+      "name": "Set Weapon Reload",
+      "icon": "fas fa-sync",
+      "description": "Reload a weapon",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        }
+      ],
+      "luaCode": "SetWeaponReload({entity})"
+    },
+    {
+      "command": "SetWeaponAutoFire",
+      "name": "Set Weapon Auto Fire",
+      "icon": "fas fa-fire",
+      "description": "Set automatic fire mode for a weapon",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Auto Fire State",
+          "type": "select",
+          "options": [
+            {"value": "1", "label": "Enabled"},
+            {"value": "0", "label": "Disabled"}
+          ],
+          "default": "0",
+          "description": "Whether auto fire is enabled"
+        }
+      ],
+      "luaCode": "SetWeaponAutoFire({entity}, {autoFire})"
+    },
+    {
+      "command": "SetWeaponSpread",
+      "name": "Set Weapon Spread",
+      "icon": "fas fa-expand",
+      "description": "Set the spread of a weapon",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Spread Value",
+          "type": "number",
+          "placeholder": "5",
+          "default": "5",
+          "description": "Spread value in degrees"
+        }
+      ],
+      "luaCode": "SetWeaponSpread({entity}, {spread})"
+    },
+    {
+      "command": "SetWeaponRecoil",
+      "name": "Set Weapon Recoil",
+      "icon": "fas fa-arrow-up",
+      "description": "Set the recoil of a weapon",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Recoil Value",
+          "type": "number",
+          "placeholder": "2",
+          "default": "2",
+          "description": "Recoil value"
+        }
+      ],
+      "luaCode": "SetWeaponRecoil({entity}, {recoil})"
+    },
+    {
+      "command": "SetWeaponProjectile",
+      "name": "Set Weapon Projectile",
+      "icon": "fas fa-rocket",
+      "description": "Set the projectile type for a weapon",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Projectile Type",
+          "type": "select",
+          "options": [
+            {"value": "0", "label": "Bullet"},
+            {"value": "1", "label": "Rocket"},
+            {"value": "2", "label": "Laser"},
+            {"value": "3", "label": "Plasma"},
+            {"value": "4", "label": "Arrow"}
+          ],
+          "default": "0",
+          "description": "Type of projectile"
+        }
+      ],
+      "luaCode": "SetWeaponProjectile({entity}, {projectileType})"
+    },
+    {
+      "command": "SetWeaponExplosive",
+      "name": "Set Weapon Explosive",
+      "icon": "fas fa-bomb",
+      "description": "Set explosive properties for a weapon",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Explosion Radius",
+          "type": "number",
+          "placeholder": "10",
+          "default": "10",
+          "description": "Explosion radius"
+        },
+        {
+          "name": "Explosion Damage",
+          "type": "number",
+          "placeholder": "50",
+          "default": "50",
+          "description": "Explosion damage"
+        }
+      ],
+      "luaCode": "SetWeaponExplosive({entity}, {radius}, {damage})"
+    },
+    {
+      "command": "SetWeaponPiercing",
+      "name": "Set Weapon Piercing",
+      "icon": "fas fa-arrow-through-heart",
+      "description": "Set piercing properties for a weapon",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Piercing Count",
+          "type": "number",
+          "placeholder": "1",
+          "default": "1",
+          "description": "Number of targets it can pierce through"
+        }
+      ],
+      "luaCode": "SetWeaponPiercing({entity}, {piercing})"
+    },
+    {
+      "command": "SetWeaponHoming",
+      "name": "Set Weapon Homing",
+      "icon": "fas fa-crosshairs",
+      "description": "Set homing properties for a weapon",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Homing Strength",
+          "type": "number",
+          "placeholder": "0.5",
+          "default": "0.5",
+          "description": "Homing strength (0.0 to 1.0)"
+        }
+      ],
+      "luaCode": "SetWeaponHoming({entity}, {homing})"
+    }
+  ]
+}

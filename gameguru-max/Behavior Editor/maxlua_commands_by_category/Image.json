@@ -1,0 +1,19 @@
+{
+  "category": "Image",
+  "commands": [
+    "SetImagePosition(x,y)",
+    "ShowImage(i)",
+    "Shows an image HideImage(i)",
+    "SetImageAlignment(i)",
+    "GetImageWidth ( 1 )",
+    "myWidth = GetImageWidth ( 1 )",
+    "Get percentage width of image LoadImage ( \"myFolder\\\\myImage.png\" )",
+    "myImage = LoadImage ( \"myFolder\\\\myImage.png\" )",
+    "Anywhere inside GGM Files folder (Best to put into imagebank folder for making standalones)",
+    "GetImageHeight ( 1 )",
+    "myHeight = GetImageHeight ( 1 )",
+    "Get percentage height of image LoadImages(str,v)",
+    "LoadImages(str,v)"
+  ],
+  "raw": "   SetImagePosition(x,y)\n\n\n   ShowImage(i)\n   Shows an image\n   HideImage(i)\n   Hides and image\n\n   SetImageAlignment(i)\n\n   GetImageWidth ( 1 )\n   myWidth = GetImageWidth ( 1 )\n   Get percentage width of image\n   LoadImage ( \"myFolder\\\\myImage.png\" )\n   myImage = LoadImage ( \"myFolder\\\\myImage.png\" )\n   Anywhere inside GGM Files folder (Best to put into imagebank folder for making standalones)\n   GetImageHeight ( 1 )\n   myHeight = GetImageHeight ( 1 )\n   Get percentage height of image\n   LoadImages(str,v)\n   LoadImages(str,v)"
+}

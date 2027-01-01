@@ -1,0 +1,23 @@
+{
+  "category": "Camera",
+  "commands": [
+    "PointCamera(cam,x,y,z)",
+    "Angles the specified camera towards the xyz position SetCameraPanelDistance(v)",
+    "SetCameraPanelDistance(v)",
+    "SetCameraPanelFOV(v)",
+    "SetCameraPanelZoomPercentage(v)",
+    "SetCameraPanelWeaponFOV(v)",
+    "PositionCamera(cam,x,y,z)",
+    "MoveCamera(cam,step)",
+    "SetCameraOverride ( i )",
+    "SetCameraAngle ( c, x, y, z )",
+    "V = GetCameraPositionX ( c )",
+    "V = GetCameraPositionY ( c )",
+    "GetCameraPositionZ ( c )",
+    "V = GetCameraPositionZ ( c )",
+    "V = GetCameraAngleX ( c )",
+    "V = GetCameraAngleY ( c )",
+    "V = GetCameraAngleZ ( c )"
+  ],
+  "raw": "   PointCamera(cam,x,y,z)\n   Angles the specified camera towards the xyz position\n   SetCameraPanelDistance(v)\n   SetCameraPanelDistance(v)\n\n   SetCameraPanelFOV(v)\n   SetCameraPanelFOV(v)\n   SetCameraPanelZoomPercentage(v)\n   SetCameraPanelZoomPercentage(v)\n\n   SetCameraPanelWeaponFOV(v)\n   SetCameraPanelWeaponFOV(v)\n   PositionCamera(cam,x,y,z)\n   Positions the specified camera at the xyz position\n\n   MoveCamera(cam,step)\n   Moves the specified camera at its current angle by the step amount\n\n   SetCameraOverride ( i )\n   Where i is 0-off, 1-position only, 2-angle only, 3-position and angle\n   SetCameraPosition ( c, x, y, z )\n   Where c should be zero and XYZ are 3D coordinates\n\n   SetCameraAngle ( c, x, y, z )\n   Where c should be zero and XYZ are euler angles\n   GetCameraPositionX ( c )\n   V = GetCameraPositionX ( c )\n   Where V is the X coordinate of the specified camera\n   GetCameraPositionY ( c )\n   V = GetCameraPositionY ( c )\n   Where V is the Y coordinate of the specified camera\n\n\n                                                                                 Page   4\n\n\n\n   MaxLua Command List\n\n\n   GetCameraPositionZ ( c )\n   V = GetCameraPositionZ ( c )\n   Where V is the Z coordinate of the specified camera\n   GetCameraAngleX ( c )\n   V = GetCameraAngleX ( c )\n   Where V is the X angle of the specified camera\n   GetCameraAngleY ( c )\n   V = GetCameraAngleY ( c )\n   Where V is the Y angle of the specified camera\n   GetCameraAngleZ ( c )\n   V = GetCameraAngleZ ( c )\n   Where V is the Z angle of the specified camera"
+}

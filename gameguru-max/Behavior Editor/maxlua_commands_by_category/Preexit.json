@@ -1,0 +1,13 @@
+{
+  "category": "Preexit",
+  "commands": [
+    "SetPreExitValue(e,value)",
+    "Example: fSetPreExitValue(e,0) -- set this to zero to clear out this value for the entity",
+    "function ai_melee_animmove_preexit(e)",
+    "if module_combatmelee.preexit(e,ai_movetype_useanim) == 1 thenp calling preexit over and over",
+    "SetPreExitValue(e,2) -- when we set this to two, we instruct the engine to stop calling preexit and go to _exit",
+    "end function ai_melee_animmove_exit(e)",
+    "module_combatmelee.exit(e)"
+  ],
+  "raw": "   SetPreExitValue(e,value)\n   Where e is the entity and a value of 2 will exit preexit function\n   Example:\n   fSetPreExitValue(e,0) -- set this to zero to clear out this value for the entity\n   end\n\n   function ai_melee_animmove_preexit(e)\n    if module_combatmelee.preexit(e,ai_movetype_useanim) == 1 thenp calling preexit over and over\n     SetPreExitValue(e,2) -- when we set this to two, we instruct the engine to stop calling preexit and go to _exit\n    end\n   end\n   function ai_melee_animmove_exit(e)\n    module_combatmelee.exit(e)\n   end\n\n\n                                                                                 Page  44\n\n\n\n   MaxLua Command List"
+}

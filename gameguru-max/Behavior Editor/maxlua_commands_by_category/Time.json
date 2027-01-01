@@ -1,0 +1,11 @@
+{
+  "category": "Time",
+  "commands": [
+    "GetTimer(e)",
+    "StartTimer(e)",
+    "GetTimeElapsed()",
+    "delta = GetTimeElapsed()",
+    "Timer()"
+  ],
+  "raw": "   GetTimer(e)\n   GetTimer(e)\n   StartTimer(e)\n   StartTimer(e)\n\n   GetTimeElapsed()\n   delta = GetTimeElapsed()\n   Returns the float time slice of the current game cycle\n\n   Timer()\n   Returns the global time in milliseconds since the system started"
+}

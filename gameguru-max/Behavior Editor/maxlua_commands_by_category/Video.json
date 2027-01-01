@@ -1,0 +1,13 @@
+{
+  "category": "Video",
+  "commands": [
+    "PromptVideo(e,v)",
+    "Plays a selected video (v)",
+    "PlayVideoNoSkip(e,v)",
+    "Plays a selected video (v) with no skipping",
+    "PlayVideo(e,v)",
+    "StopVideo(e,v)",
+    "Stop playing video PromptVideoNoSkip(e,v)"
+  ],
+  "raw": "   PromptVideo(e,v)\n   Plays a selected video (v)\n\n   PlayVideoNoSkip(e,v)\n   Plays a selected video (v) with no skipping\n   PlayVideo(e,v)\n   Plays a selected video (v)\n\n   StopVideo(e,v)\n   Stop playing video\n   PromptVideoNoSkip(e,v)\n   Plays a selected video (v) with no skipping"
+}

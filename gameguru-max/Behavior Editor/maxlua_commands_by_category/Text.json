@@ -1,0 +1,19 @@
+{
+  "category": "Text",
+  "commands": [
+    "TextCenterOnX(x,y,size,txt)",
+    "Panel(x,y,x2,y2)",
+    "PromptLocalForVR mode 1 used, always face player PromptLocalForVR mode 2 used, also elevate text to above entity (for characters)",
+    "PromptLocalForVR mode 3, object may be on floor so need to angle upwards too Text(x,y,size,txt",
+    "Set the position and size of text to be displayed on the screen. PromptTextSize(v)",
+    "TextColor(x,y,size,txt,r,g,b)",
+    "Prompt(str)",
+    "Shows text in (str) on the bottom of the screen",
+    "PositionPrompt3D(x,y,z,angle)",
+    "Prompt3D(text,duration)",
+    "TextCenterOnXColor(x,y,size,txt,r,g,b)",
+    "Set the center position, size and color of text to be displayed on the screen PromptLocal(e,str)",
+    "PromptDuration(str,v)"
+  ],
+  "raw": "   TextCenterOnX(x,y,size,txt)\n   Set the center position and size of text to be displayed on the screen\n\n   Panel(x,y,x2,y2)\n   Create a panel box graphic on the screen with 4 given coordinates\n   PromptLocalForVR(e,str,vrmode)\n   PromptLocalForVR mode 1 used, always face player\n   PromptLocalForVR mode 2 used, also elevate text to above entity (for characters)\n   PromptLocalForVR mode 3, object may be on floor so need to angle upwards too\n   Text(x,y,size,txt\n   Set the position and size of text to be displayed on the screen.\n   PromptTextSize(v)\n   Change the size of the prompt text\n\n   TextColor(x,y,size,txt,r,g,b)\n   Set the position, size and color of text to be displayed on the screen\n\n   Prompt(str)\n   Shows text in (str) on the bottom of the screen\n   PositionPrompt3D(x,y,z,angle)\n   Repositions 3D text panel to any XYZ world coordinate\n\n\n                                                                                 Page  52\n\n\n\n   MaxLua Command List\n\n\n   Prompt3D(text,duration)\n   Renders a 3D text panel in front of camera showing 'text' for a given amount of time\n\n   TextCenterOnXColor(x,y,size,txt,r,g,b)\n   Set the center position, size and color of text to be displayed on the screen\n   PromptLocal(e,str)\n   Display text in 'str' at the Y base of e\n\n   PromptDuration(str,v)\n   Shows text in str for on the bottom of the screen for a given amount of time"
+}

@@ -1,0 +1,10 @@
+{
+  "category": "Huds",
+  "commands": [
+    "HideHuds()",
+    "ShowHuds()",
+    "EnableBoundHudKeys()",
+    "Enable HUD keys DisableBoundHudKeys()"
+  ],
+  "raw": "   -------------------------------------------------------------------------------------\n   HideHuds()\n   HideHuds()\n   ShowHuds()\n   ShowHuds()\n\n   EnableBoundHudKeys()\n   Enable HUD keys\n   DisableBoundHudKeys()\n   Disable HUD keys"
+}

@@ -1,0 +1,333 @@
+{
+  "category": "Camera",
+  "icon": "fas fa-camera",
+  "color": "#6f42c1",
+  "blocks": [
+    {
+      "command": "PointCamera",
+      "name": "Point Camera",
+      "icon": "fas fa-crosshairs",
+      "description": "Point camera at a specific position",
+      "inputs": [
+        {
+          "name": "Camera ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the camera"
+        },
+        {
+          "name": "Target X",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Target X coordinate"
+        },
+        {
+          "name": "Target Y",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Target Y coordinate"
+        },
+        {
+          "name": "Target Z",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Target Z coordinate"
+        }
+      ],
+      "luaCode": "PointCamera({camera}, {targetX}, {targetY}, {targetZ})"
+    },
+    {
+      "command": "SetCameraPosition",
+      "name": "Set Camera Position",
+      "icon": "fas fa-arrows-alt",
+      "description": "Set the position of a camera",
+      "inputs": [
+        {
+          "name": "Camera ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the camera"
+        },
+        {
+          "name": "X Position",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "X coordinate position"
+        },
+        {
+          "name": "Y Position",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Y coordinate position"
+        },
+        {
+          "name": "Z Position",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Z coordinate position"
+        }
+      ],
+      "luaCode": "SetCameraPosition({camera}, {x}, {y}, {z})"
+    },
+    {
+      "command": "SetCameraRotation",
+      "name": "Set Camera Rotation",
+      "icon": "fas fa-redo",
+      "description": "Set the rotation of a camera",
+      "inputs": [
+        {
+          "name": "Camera ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the camera"
+        },
+        {
+          "name": "X Rotation",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "X-axis rotation in degrees"
+        },
+        {
+          "name": "Y Rotation",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Y-axis rotation in degrees"
+        },
+        {
+          "name": "Z Rotation",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Z-axis rotation in degrees"
+        }
+      ],
+      "luaCode": "SetCameraRotation({camera}, {x}, {y}, {z})"
+    },
+    {
+      "command": "SetCameraFOV",
+      "name": "Set Camera FOV",
+      "icon": "fas fa-eye",
+      "description": "Set the field of view of a camera",
+      "inputs": [
+        {
+          "name": "Camera ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the camera"
+        },
+        {
+          "name": "FOV",
+          "type": "number",
+          "placeholder": "60",
+          "default": "60",
+          "description": "Field of view in degrees"
+        }
+      ],
+      "luaCode": "SetCameraFOV({camera}, {fov})"
+    },
+    {
+      "command": "SetCameraFollow",
+      "name": "Set Camera Follow",
+      "icon": "fas fa-link",
+      "description": "Make camera follow an entity",
+      "inputs": [
+        {
+          "name": "Camera ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the camera"
+        },
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "1",
+          "default": "1",
+          "description": "The ID of the entity to follow"
+        },
+        {
+          "name": "Follow Distance",
+          "type": "number",
+          "placeholder": "10",
+          "default": "10",
+          "description": "Distance to maintain from entity"
+        }
+      ],
+      "luaCode": "SetCameraFollow({camera}, {entity}, {distance})"
+    },
+    {
+      "command": "SetCameraShake",
+      "name": "Set Camera Shake",
+      "icon": "fas fa-vibration",
+      "description": "Add shake effect to camera",
+      "inputs": [
+        {
+          "name": "Camera ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the camera"
+        },
+        {
+          "name": "Shake Intensity",
+          "type": "number",
+          "placeholder": "5",
+          "default": "5",
+          "description": "Intensity of the shake"
+        },
+        {
+          "name": "Shake Duration",
+          "type": "number",
+          "placeholder": "1000",
+          "default": "1000",
+          "description": "Duration in milliseconds"
+        }
+      ],
+      "luaCode": "SetCameraShake({camera}, {intensity}, {duration})"
+    },
+    {
+      "command": "SetCameraZoom",
+      "name": "Set Camera Zoom",
+      "icon": "fas fa-search-plus",
+      "description": "Set the zoom level of a camera",
+      "inputs": [
+        {
+          "name": "Camera ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the camera"
+        },
+        {
+          "name": "Zoom Level",
+          "type": "number",
+          "placeholder": "1.0",
+          "default": "1.0",
+          "description": "Zoom level (1.0 = normal)"
+        }
+      ],
+      "luaCode": "SetCameraZoom({camera}, {zoom})"
+    },
+    {
+      "command": "SetCameraActive",
+      "name": "Set Camera Active",
+      "icon": "fas fa-toggle-on",
+      "description": "Activate or deactivate a camera",
+      "inputs": [
+        {
+          "name": "Camera ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the camera"
+        },
+        {
+          "name": "Active State",
+          "type": "select",
+          "options": [
+            {"value": "1", "label": "Active"},
+            {"value": "0", "label": "Inactive"}
+          ],
+          "default": "1",
+          "description": "Whether the camera should be active"
+        }
+      ],
+      "luaCode": "SetCameraActive({camera}, {active})"
+    },
+    {
+      "command": "SetCameraSmooth",
+      "name": "Set Camera Smooth",
+      "icon": "fas fa-smooth",
+      "description": "Set camera movement smoothing",
+      "inputs": [
+        {
+          "name": "Camera ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the camera"
+        },
+        {
+          "name": "Smooth Level",
+          "type": "number",
+          "placeholder": "0.1",
+          "default": "0.1",
+          "description": "Smoothing level (0.0 to 1.0)"
+        }
+      ],
+      "luaCode": "SetCameraSmooth({camera}, {smooth})"
+    },
+    {
+      "command": "SetCameraLookAt",
+      "name": "Set Camera Look At",
+      "icon": "fas fa-eye",
+      "description": "Make camera look at an entity",
+      "inputs": [
+        {
+          "name": "Camera ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the camera"
+        },
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "1",
+          "default": "1",
+          "description": "The ID of the entity to look at"
+        }
+      ],
+      "luaCode": "SetCameraLookAt({camera}, {entity})"
+    },
+    {
+      "command": "SetCameraOrbit",
+      "name": "Set Camera Orbit",
+      "icon": "fas fa-circle",
+      "description": "Make camera orbit around an entity",
+      "inputs": [
+        {
+          "name": "Camera ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the camera"
+        },
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "1",
+          "default": "1",
+          "description": "The ID of the entity to orbit around"
+        },
+        {
+          "name": "Orbit Distance",
+          "type": "number",
+          "placeholder": "20",
+          "default": "20",
+          "description": "Distance from the entity"
+        },
+        {
+          "name": "Orbit Speed",
+          "type": "number",
+          "placeholder": "1",
+          "default": "1",
+          "description": "Speed of orbit rotation"
+        }
+      ],
+      "luaCode": "SetCameraOrbit({camera}, {entity}, {distance}, {speed})"
+    }
+  ]
+}

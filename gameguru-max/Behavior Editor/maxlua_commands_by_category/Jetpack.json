@@ -1,0 +1,24 @@
+{
+  "category": "Jetpack",
+  "commands": [
+    "SetGamePlayerControlJetpackMode ( iValue )",
+    "GetGamePlayerControlJetpackMode()",
+    "iValue = GetGamePlayerControlJetpackMode()",
+    "Gets the specified player control data value SetGamePlayerControlJetpackFuel ( iValue )",
+    "GetGamePlayerControlJetpackFuel()",
+    "iValue = GetGamePlayerControlJetpackFuel()",
+    "Gets the specified player control data value SetGamePlayerControlJetpackHidden ( iValue )",
+    "Sets the player control data to specified value GetGamePlayerControlJetpackHidden()",
+    "iValue = GetGamePlayerControlJetpackHidden()",
+    "Gets the specified player control data value SetGamePlayerControlJetpackCollected ( iValue )",
+    "GetGamePlayerControlJetpackCollected()",
+    "iValue = GetGamePlayerControlJetpackCollected()",
+    "Gets the specified player control data value GetGamePlayerControlSoundStartIndex()",
+    "iValue = GetGamePlayerControlSoundStartIndex()",
+    "Gets the specified player control data value SetGamePlayerControlJetpackParticleEmitterIndex ( iValue )",
+    "iValue = GetGamePlayerControlJetpackParticleEmitterIndex()",
+    "GetGamePlayerControlJetpackThrust()",
+    "iValue = GetGamePlayerControlJetpackThrust()"
+  ],
+  "raw": "   SetGamePlayerControlJetpackMode ( iValue )\n   Sets the player control data to specified value\n\n\n\n                                                                                 Page  14\n\n\n\n   MaxLua Command List\n\n\n   GetGamePlayerControlJetpackMode()\n   iValue = GetGamePlayerControlJetpackMode()\n   Gets the specified player control data value\n   SetGamePlayerControlJetpackFuel ( iValue )\n   Sets the player control data to specified value\n\n   GetGamePlayerControlJetpackFuel()\n   iValue = GetGamePlayerControlJetpackFuel()\n   Gets the specified player control data value\n   SetGamePlayerControlJetpackHidden ( iValue )\n   Sets the player control data to specified value\n   GetGamePlayerControlJetpackHidden()\n   iValue = GetGamePlayerControlJetpackHidden()\n   Gets the specified player control data value\n   SetGamePlayerControlJetpackCollected ( iValue )\n   Sets the player control data to specified value\n\n   GetGamePlayerControlJetpackCollected()\n   iValue = GetGamePlayerControlJetpackCollected()\n   Gets the specified player control data value\n   GetGamePlayerControlSoundStartIndex()\n   iValue = GetGamePlayerControlSoundStartIndex()\n   Gets the specified player control data value\n   SetGamePlayerControlJetpackParticleEmitterIndex ( iValue )\n   Sets the player control data to specified value\n\n   iValue = GetGamePlayerControlJetpackParticleEmitterIndex()\n   Gets the specified player control data value\n\n   Sets the player control data to specified value\n\n   GetGamePlayerControlJetpackThrust()\n   iValue = GetGamePlayerControlJetpackThrust()"
+}

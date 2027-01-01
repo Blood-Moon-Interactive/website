@@ -1,0 +1,11 @@
+{
+  "category": "Sight",
+  "commands": [
+    "AdjustLookSettingHorizOffset ( e, hoffset )",
+    "AdjustLookSettingHorizLimit ( e, hlimit )",
+    "AdjustAimSettingHorizLimit ( e, hlimit )",
+    "AdjustAimSettingHorizOffset ( e, hoffset )",
+    "AdjustLookSettingVertLimit ( e, vlimit )"
+  ],
+  "raw": "   AdjustLookSettingHorizOffset ( e, hoffset )\n   Where e is the entity number and param sets the horizontal offset\n   AdjustAimSettingVertOffset ( e, voffset )\n   Where e is the entity number and param sets the vertical offset\n\n   AdjustLookSettingHorizLimit ( e, hlimit )\n   Where e is the entity number and param sets the horizontal limit\n   AdjustLookSettingVertOffset ( e, voffset )\n   Where e is the entity number and param sets the vertical offset\n\n   AdjustAimSettingHorizLimit ( e, hlimit )\n   Where e is the entity number and param sets the horizontal limit\n\n   AdjustAimSettingHorizOffset ( e, hoffset )\n   Where e is the entity number and param sets the horizontal offset\n   AdjustAimSettingVertLimit ( e, vlimit )\n   Where e is the entity number and param sets the vertical limit\n\n   AdjustLookSettingVertLimit ( e, vlimit )\n   Where e is the entity number and param sets the vertical limit"
+}

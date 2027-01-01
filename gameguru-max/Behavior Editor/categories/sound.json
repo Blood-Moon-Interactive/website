@@ -1,0 +1,269 @@
+{
+  "category": "Sound",
+  "icon": "fas fa-volume-up",
+  "color": "#dc3545",
+  "blocks": [
+    {
+      "command": "PlaySound",
+      "name": "Play Sound",
+      "icon": "fas fa-music",
+      "description": "Play a sound on an entity",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Sound Slot",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Sound slot number"
+        }
+      ],
+      "luaCode": "PlaySound({entity}, {soundSlot})"
+    },
+    {
+      "command": "StopSound",
+      "name": "Stop Sound",
+      "icon": "fas fa-stop",
+      "description": "Stop a sound on an entity",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Sound Slot",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Sound slot number"
+        }
+      ],
+      "luaCode": "StopSound({entity}, {soundSlot})"
+    },
+    {
+      "command": "SetSoundVolume",
+      "name": "Set Sound Volume",
+      "icon": "fas fa-volume-up",
+      "description": "Set the volume of a sound",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Sound Slot",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Sound slot number"
+        },
+        {
+          "name": "Volume",
+          "type": "number",
+          "placeholder": "100",
+          "default": "100",
+          "description": "Volume level (0-100)"
+        }
+      ],
+      "luaCode": "SetSoundVolume({entity}, {soundSlot}, {volume})"
+    },
+    {
+      "command": "SetSoundSpeed",
+      "name": "Set Sound Speed",
+      "icon": "fas fa-tachometer-alt",
+      "description": "Set the playback speed of a sound",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Sound Slot",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Sound slot number"
+        },
+        {
+          "name": "Speed",
+          "type": "number",
+          "placeholder": "1.0",
+          "default": "1.0",
+          "description": "Playback speed multiplier"
+        }
+      ],
+      "luaCode": "SetSoundSpeed({entity}, {soundSlot}, {speed})"
+    },
+    {
+      "command": "SetSoundLoop",
+      "name": "Set Sound Loop",
+      "icon": "fas fa-redo",
+      "description": "Set whether a sound should loop",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Sound Slot",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Sound slot number"
+        },
+        {
+          "name": "Loop State",
+          "type": "select",
+          "options": [
+            {"value": "1", "label": "Loop"},
+            {"value": "0", "label": "No Loop"}
+          ],
+          "default": "0",
+          "description": "Whether the sound should loop"
+        }
+      ],
+      "luaCode": "SetSoundLoop({entity}, {soundSlot}, {loop})"
+    },
+    {
+      "command": "IsSoundPlaying",
+      "name": "Is Sound Playing",
+      "icon": "fas fa-play-circle",
+      "description": "Check if a sound is currently playing",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Sound Slot",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Sound slot number"
+        }
+      ],
+      "luaCode": "local isPlaying = IsSoundPlaying({entity}, {soundSlot})",
+      "hasOutput": true
+    },
+    {
+      "command": "PlayMusic",
+      "name": "Play Music",
+      "icon": "fas fa-music",
+      "description": "Play background music",
+      "inputs": [
+        {
+          "name": "Music Slot",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Music slot number"
+        }
+      ],
+      "luaCode": "PlayMusic({musicSlot})"
+    },
+    {
+      "command": "StopMusic",
+      "name": "Stop Music",
+      "icon": "fas fa-stop",
+      "description": "Stop background music",
+      "inputs": [
+        {
+          "name": "Music Slot",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Music slot number"
+        }
+      ],
+      "luaCode": "StopMusic({musicSlot})"
+    },
+    {
+      "command": "SetMusicVolume",
+      "name": "Set Music Volume",
+      "icon": "fas fa-volume-up",
+      "description": "Set the volume of background music",
+      "inputs": [
+        {
+          "name": "Music Slot",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Music slot number"
+        },
+        {
+          "name": "Volume",
+          "type": "number",
+          "placeholder": "100",
+          "default": "100",
+          "description": "Volume level (0-100)"
+        }
+      ],
+      "luaCode": "SetMusicVolume({musicSlot}, {volume})"
+    },
+    {
+      "command": "PlaySound3D",
+      "name": "Play 3D Sound",
+      "icon": "fas fa-volume-up",
+      "description": "Play a 3D positioned sound",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Sound Slot",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Sound slot number"
+        },
+        {
+          "name": "X Position",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "X coordinate for 3D positioning"
+        },
+        {
+          "name": "Y Position",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Y coordinate for 3D positioning"
+        },
+        {
+          "name": "Z Position",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Z coordinate for 3D positioning"
+        }
+      ],
+      "luaCode": "PlaySound3D({entity}, {soundSlot}, {x}, {y}, {z})"
+    }
+  ]
+}

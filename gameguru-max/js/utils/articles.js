@@ -162,7 +162,7 @@ export function renderArticleContent(article) {
         <header class="article-header mb-4">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+                    <li class="breadcrumb-item"><a href="../../index.html">Home</a></li>
                     <li class="breadcrumb-item active">Articles</li>
                 </ol>
             </nav>
@@ -186,7 +186,7 @@ export function renderArticleContent(article) {
                     ${relatedArticlesHtml}
                 </div>
                 <div class="col-md-6 text-md-end">
-                    <a href="../index.html" class="btn btn-outline-primary">
+                    <a href="../../index.html" class="btn btn-outline-primary">
                         <i class="bi bi-arrow-left me-2"></i>Back to Home
                     </a>
                 </div>
@@ -210,7 +210,7 @@ export function generateArticleHTML(article) {
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
         <div class="container">
-            <a class="navbar-brand" href="../index.html">Blood Moon Interactive</a>
+            <a class="navbar-brand" href="../../index.html">Blood Moon Interactive</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>

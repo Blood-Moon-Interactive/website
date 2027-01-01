@@ -1,0 +1,259 @@
+{
+  "category": "Animation",
+  "icon": "fas fa-play",
+  "color": "#ffc107",
+  "blocks": [
+    {
+      "command": "PlayAnimation",
+      "name": "Play Animation",
+      "icon": "fas fa-film",
+      "description": "Play an animation on an entity",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Animation Name",
+          "type": "text",
+          "placeholder": "idle",
+          "default": "idle",
+          "description": "Name of the animation to play"
+        }
+      ],
+      "luaCode": "PlayAnimation({entity})\nSetAnimationName({entity}, \"{animationName}\")"
+    },
+    {
+      "command": "StopAnimation",
+      "name": "Stop Animation",
+      "icon": "fas fa-stop",
+      "description": "Stop the current animation on an entity",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        }
+      ],
+      "luaCode": "StopAnimation({entity})"
+    },
+    {
+      "command": "SetAnimationSpeed",
+      "name": "Set Animation Speed",
+      "icon": "fas fa-tachometer-alt",
+      "description": "Set the playback speed of an animation",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Speed",
+          "type": "number",
+          "placeholder": "1.0",
+          "default": "1.0",
+          "description": "Animation speed multiplier"
+        }
+      ],
+      "luaCode": "SetAnimationSpeed({entity}, {speed})"
+    },
+    {
+      "command": "SetAnimationFrame",
+      "name": "Set Animation Frame",
+      "icon": "fas fa-image",
+      "description": "Set the animation to a specific frame",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Frame Number",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Frame number to set"
+        }
+      ],
+      "luaCode": "SetAnimationFrame({entity}, {frame})"
+    },
+    {
+      "command": "GetAnimationFrame",
+      "name": "Get Animation Frame",
+      "icon": "fas fa-image",
+      "description": "Get the current animation frame",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        }
+      ],
+      "luaCode": "local frame = GetAnimationFrame({entity})",
+      "hasOutput": true
+    },
+    {
+      "command": "SetAnimationLoop",
+      "name": "Set Animation Loop",
+      "icon": "fas fa-redo",
+      "description": "Set whether an animation should loop",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Loop State",
+          "type": "select",
+          "options": [
+            {"value": "1", "label": "Loop"},
+            {"value": "0", "label": "No Loop"}
+          ],
+          "default": "1",
+          "description": "Whether the animation should loop"
+        }
+      ],
+      "luaCode": "SetAnimationLoop({entity}, {loop})"
+    },
+    {
+      "command": "SetAnimationInterpolation",
+      "name": "Set Animation Interpolation",
+      "icon": "fas fa-smooth",
+      "description": "Set the interpolation mode for animations",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Interpolation Mode",
+          "type": "select",
+          "options": [
+            {"value": "0", "label": "Linear"},
+            {"value": "1", "label": "Smooth"},
+            {"value": "2", "label": "Step"}
+          ],
+          "default": "1",
+          "description": "Interpolation mode"
+        }
+      ],
+      "luaCode": "SetAnimationInterpolation({entity}, {interpolation})"
+    },
+    {
+      "command": "SetAnimationBlend",
+      "name": "Set Animation Blend",
+      "icon": "fas fa-layer-group",
+      "description": "Set the blend mode for animations",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Blend Mode",
+          "type": "select",
+          "options": [
+            {"value": "0", "label": "Replace"},
+            {"value": "1", "label": "Add"},
+            {"value": "2", "label": "Multiply"}
+          ],
+          "default": "0",
+          "description": "Blend mode for animation"
+        }
+      ],
+      "luaCode": "SetAnimationBlend({entity}, {blend})"
+    },
+    {
+      "command": "SetAnimationWeight",
+      "name": "Set Animation Weight",
+      "icon": "fas fa-weight",
+      "description": "Set the weight of an animation for blending",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Weight",
+          "type": "number",
+          "placeholder": "1.0",
+          "default": "1.0",
+          "description": "Animation weight (0.0 to 1.0)"
+        }
+      ],
+      "luaCode": "SetAnimationWeight({entity}, {weight})"
+    },
+    {
+      "command": "IsAnimationPlaying",
+      "name": "Is Animation Playing",
+      "icon": "fas fa-play-circle",
+      "description": "Check if an animation is currently playing",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        }
+      ],
+      "luaCode": "local isPlaying = IsAnimationPlaying({entity})",
+      "hasOutput": true
+    },
+    {
+      "command": "SetAnimationEvent",
+      "name": "Set Animation Event",
+      "icon": "fas fa-calendar-alt",
+      "description": "Set an event to trigger at a specific animation frame",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Frame Number",
+          "type": "number",
+          "placeholder": "10",
+          "default": "10",
+          "description": "Frame number for the event"
+        },
+        {
+          "name": "Event Name",
+          "type": "text",
+          "placeholder": "footstep",
+          "default": "footstep",
+          "description": "Name of the event to trigger"
+        }
+      ],
+      "luaCode": "SetAnimationEvent({entity}, {frame}, \"{eventName}\")"
+    }
+  ]
+}

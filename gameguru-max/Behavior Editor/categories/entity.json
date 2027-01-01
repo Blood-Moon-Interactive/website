@@ -1,0 +1,275 @@
+{
+  "category": "Entity Management",
+  "icon": "fas fa-cube",
+  "color": "#007bff",
+  "blocks": [
+    {
+      "command": "SetEntityPosition",
+      "name": "Set Position",
+      "icon": "fas fa-arrows-alt",
+      "description": "Set the position of an entity in 3D space",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity to position"
+        },
+        {
+          "name": "X Position",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "X coordinate position"
+        },
+        {
+          "name": "Y Position",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Y coordinate position"
+        },
+        {
+          "name": "Z Position",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Z coordinate position"
+        }
+      ],
+      "luaCode": "SetEntityPosition({entity}, {x}, {y}, {z})"
+    },
+    {
+      "command": "SetEntityRotation",
+      "name": "Set Rotation",
+      "icon": "fas fa-redo",
+      "description": "Set the rotation of an entity",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity to rotate"
+        },
+        {
+          "name": "X Rotation",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "X-axis rotation in degrees"
+        },
+        {
+          "name": "Y Rotation",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Y-axis rotation in degrees"
+        },
+        {
+          "name": "Z Rotation",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "Z-axis rotation in degrees"
+        }
+      ],
+      "luaCode": "SetEntityRotation({entity}, {x}, {y}, {z})"
+    },
+    {
+      "command": "SetEntityHealth",
+      "name": "Set Health",
+      "icon": "fas fa-heart",
+      "description": "Set the health value of an entity",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Health Value",
+          "type": "number",
+          "placeholder": "100",
+          "default": "100",
+          "description": "Health value to set"
+        }
+      ],
+      "luaCode": "SetEntityHealth({entity}, {health})"
+    },
+    {
+      "command": "GetEntityHealth",
+      "name": "Get Health",
+      "icon": "fas fa-heartbeat",
+      "description": "Get the current health of an entity",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        }
+      ],
+      "luaCode": "local health = GetEntityHealth({entity})",
+      "hasOutput": true
+    },
+    {
+      "command": "SetEntityActive",
+      "name": "Set Active",
+      "icon": "fas fa-toggle-on",
+      "description": "Activate or deactivate an entity",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Active State",
+          "type": "select",
+          "options": [
+            {"value": "1", "label": "Active"},
+            {"value": "0", "label": "Inactive"}
+          ],
+          "default": "1",
+          "description": "Whether the entity should be active"
+        }
+      ],
+      "luaCode": "SetEntityActive({entity}, {active})"
+    },
+    {
+      "command": "SetEntityVisible",
+      "name": "Set Visible",
+      "icon": "fas fa-eye",
+      "description": "Make an entity visible or invisible",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Visible State",
+          "type": "select",
+          "options": [
+            {"value": "1", "label": "Visible"},
+            {"value": "0", "label": "Invisible"}
+          ],
+          "default": "1",
+          "description": "Whether the entity should be visible"
+        }
+      ],
+      "luaCode": "SetEntityVisible({entity}, {visible})"
+    },
+    {
+      "command": "SetEntityCollision",
+      "name": "Set Collision",
+      "icon": "fas fa-shield-alt",
+      "description": "Enable or disable collision for an entity",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Collision State",
+          "type": "select",
+          "options": [
+            {"value": "1", "label": "Enabled"},
+            {"value": "0", "label": "Disabled"}
+          ],
+          "default": "1",
+          "description": "Whether collision should be enabled"
+        }
+      ],
+      "luaCode": "SetEntityCollision({entity}, {collision})"
+    },
+    {
+      "command": "SetEntitySpeed",
+      "name": "Set Speed",
+      "icon": "fas fa-tachometer-alt",
+      "description": "Set the movement speed of an entity",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Speed Value",
+          "type": "number",
+          "placeholder": "10",
+          "default": "10",
+          "description": "Movement speed value"
+        }
+      ],
+      "luaCode": "SetEntitySpeed({entity}, {speed})"
+    },
+    {
+      "command": "SetEntityScale",
+      "name": "Set Scale",
+      "icon": "fas fa-expand-arrows-alt",
+      "description": "Set the scale of an entity",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity"
+        },
+        {
+          "name": "Scale X",
+          "type": "number",
+          "placeholder": "1.0",
+          "default": "1.0",
+          "description": "X-axis scale"
+        },
+        {
+          "name": "Scale Y",
+          "type": "number",
+          "placeholder": "1.0",
+          "default": "1.0",
+          "description": "Y-axis scale"
+        },
+        {
+          "name": "Scale Z",
+          "type": "number",
+          "placeholder": "1.0",
+          "default": "1.0",
+          "description": "Z-axis scale"
+        }
+      ],
+      "luaCode": "SetEntityScale({entity}, {scaleX}, {scaleY}, {scaleZ})"
+    },
+    {
+      "command": "DeleteEntity",
+      "name": "Delete Entity",
+      "icon": "fas fa-trash",
+      "description": "Delete an entity from the scene",
+      "inputs": [
+        {
+          "name": "Entity ID",
+          "type": "number",
+          "placeholder": "0",
+          "default": "0",
+          "description": "The ID of the entity to delete"
+        }
+      ],
+      "luaCode": "DeleteEntity({entity})"
+    }
+  ]
+}
