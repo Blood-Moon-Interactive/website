@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service — Blood Moon Interactive</title>
+    <meta name="description" content="Terms of Service for using www.bloodmooninteractive.com, the Blood Moon Interactive website and GameGuru MAX library.">
+    <link rel="icon" type="image/png" href="Logos/bm_logo_trim.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #f5f0ea;
+            --muted: rgba(245, 240, 234, 0.72);
+            --gold: #f0a83c;
+            --gold-soft: #ffd9a0;
+            --line: rgba(255, 255, 255, 0.12);
+            --panel: rgba(12, 8, 15, 0.62);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(120% 80% at 50% 0%, #1a0a14 0%, #0d0711 40%, #050411 75%, #020208 100%) fixed;
+            color: var(--ink);
+            font-family: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            font-size: 15px;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+            padding: 0 18px 40px;
+        }
+        a { color: var(--gold-soft); text-decoration: none; }
+        a:hover { color: #fff; }
+        :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+        .stars {
+            position: fixed;
+            inset: 0;
+            background: url('assets/stars.webp') center / cover no-repeat;
+            opacity: 0.35;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; }
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 22px 0 18px;
+        }
+        .brand {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--ink);
+        }
+        .brand:hover { color: var(--gold-soft); }
+        .back {
+            font-size: 11.5px;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 7px 14px;
+            background: var(--panel);
+            backdrop-filter: blur(8px);
+            transition: color 0.25s ease, border-color 0.25s ease;
+        }
+        .back:hover { color: var(--gold-soft); border-color: rgba(240, 168, 60, 0.55); }
+        main {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: clamp(22px, 4vw, 44px);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+        }
+        .eyebrow {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        h1 {
+            font-size: clamp(26px, 4vw, 36px);
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            margin-bottom: 10px;
+        }
+        .updated {
+            font-size: 12px;
+            color: rgba(245, 240, 234, 0.5);
+            letter-spacing: 0.04em;
+            margin-bottom: 26px;
+        }
+        h2 {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--gold-soft);
+            margin: 28px 0 8px;
+            letter-spacing: 0.01em;
+        }
+        p { color: var(--muted); margin-bottom: 12px; }
+        ul { color: var(--muted); margin: 8px 0 14px 20px; }
+        li { margin-bottom: 6px; }
+        strong { color: var(--ink); font-weight: 500; }
+        .contact {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--line);
+        }
+        .contact a { border-bottom: 1px solid rgba(240, 168, 60, 0.45); }
+        footer {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            padding: 22px 0 0;
+            font-size: 10.5px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(245, 240, 234, 0.4);
+        }
+        footer a { color: inherit; }
+        footer a:hover { color: var(--gold-soft); }
+        footer .sep { opacity: 0.5; }
+        @media (max-width: 600px) {
+            body { font-size: 14px; padding: 0 12px 30px; }
+            header { padding: 16px 0 14px; }
+            main { border-radius: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" aria-hidden="true"></div>
+    <div class="wrap">
+        <header>
+            <a class="brand" href="index.html">Blood Moon Interactive</a>
+            <a class="back" href="index.html">&larr; Home</a>
+        </header>
+
+        <main>
+            <div class="eyebrow">Legal</div>
+            <h1>Terms of Service</h1>
+            <div class="updated">Effective date: January 1, 2027 &nbsp;·&nbsp; Last updated: January 1, 2027</div>
+
+            <p>These Terms of Service ("Terms") are an agreement between you and <strong>Blood Moon Interactive</strong> ("we", "us", "our"). They cover your use of <strong>www.bloodmooninteractive.com</strong> (the "Site"), including the GameGuru MAX library, articles, tutorials, and tools.</p>
+            <p>By using the Site, you agree to these Terms. If you do not agree, please do not use the Site.</p>
+
+            <h2>About the Site</h2>
+            <p>The Site provides information and resources about GameGuru MAX, including a behavior library, written guides, video tutorials, and tools. The content is for general information and learning. GameGuru MAX is a separate product. We do not control it and are not responsible for it.</p>
+
+            <h2>Use of the Site</h2>
+            <p>You may use the Site for lawful, personal, and educational purposes. When you use the Site, you agree not to:</p>
+            <ul>
+                <li>Interfere with the Site, try to access parts you are not allowed to use, or bypass security features.</li>
+                <li>Upload or send viruses, malware, or harmful code.</li>
+                <li>Send automated requests that overload the Site or damage it.</li>
+                <li>Copy or scrape large parts of the Site without our written permission.</li>
+                <li>Use the Site or its content for unlawful purposes, or in a way that harms others.</li>
+                <li>Claim that you are connected with Blood Moon Interactive when you are not.</li>
+            </ul>
+            <p>We may block or restrict access to protect the Site or other users.</p>
+
+            <h2>Content and intellectual property</h2>
+            <p>The Site design, text, logos, images, videos, and documents are owned by Blood Moon Interactive or used with permission. GameGuru MAX and its logos belong to their owners.</p>
+            <p>You may view the Site, share links to it, and print pages for your own personal, non-commercial use. You may use the behavior information and code examples to help build your own GameGuru MAX projects. You may not republish, sell, or present our content as your own without our written permission.</p>
+            <p>Videos hosted on YouTube are subject to YouTube's own terms and policies.</p>
+
+            <h2>External links</h2>
+            <p>The Site links to other services, such as YouTube, itch.io, Buy me a coffee, GitHub, and the GameGuru MAX issue board. We do not control these sites and are not responsible for their content, availability, or practices. Any purchase or payment on an external site is between you and that site.</p>
+
+            <h2>No warranty</h2>
+            <p>The Site and its content are provided "as is" and "as available". To the extent the law allows, we make no warranties of any kind, express or implied. We do not promise that the Site will be uninterrupted, secure, or free of errors, or that the content is complete, accurate, or up to date. GameGuru MAX and its features change over time, so some guides or tutorials may become out of date.</p>
+
+            <h2>Limitation of liability</h2>
+            <p>To the extent the law allows, Blood Moon Interactive and its owner are not liable for any indirect, incidental, special, or consequential loss or damage, or for loss of data, profits, or opportunities, that comes from using, or not being able to use, the Site or its content.</p>
+
+            <h2>Changes to the Site and these Terms</h2>
+            <p>We may change, move, or remove content and features at any time. We may also update these Terms. When we do, we will change the "Last updated" date at the top of this page. If you keep using the Site after a change, you accept the updated Terms.</p>
+
+            <h2>General</h2>
+            <p>If any part of these Terms is found to be unenforceable, the other parts still apply. If we do not enforce a part of these Terms, that does not mean we give up the right to enforce it later. These Terms cover your use of the Site only. Other services you use may have their own terms.</p>
+
+            <div class="contact">
+                <h2>Contact</h2>
+                <p>Questions about these Terms or content on the Site? Email <a href="mailto:bloodmooninteractive@gmail.com">bloodmooninteractive@gmail.com</a>.</p>
+            </div>
+        </main>
+
+        <footer>
+            <span>&copy; <span id="year">2027</span> Blood Moon Interactive</span>
+            <span class="sep">·</span>
+            <a href="index.html">Home</a>
+            <span class="sep">·</span>
+            <a href="privacy.html">Privacy Policy</a>
+            <span class="sep">·</span>
+            <a href="terms.html">Terms of Service</a>
+        </footer>
+    </div>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -330,6 +330,23 @@
             letter-spacing: 0.14em;
             text-transform: uppercase;
             color: rgba(245, 240, 234, 0.3);
+            text-align: center;
+        }
+
+        .copyright a {
+            color: inherit;
+            border-bottom: 1px solid transparent;
+            transition: color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .copyright a:hover {
+            color: var(--gold-soft);
+            border-color: rgba(240, 168, 60, 0.6);
+        }
+
+        .copyright .sep {
+            opacity: 0.55;
+            margin: 0 3px;
         }
 
         /* ============ RESPONSIVE ============ */
@@ -414,7 +431,7 @@
                     Discord <span class="soon">Soon</span>
                 </span>
             </nav>
-            <div class="copyright">&copy; <span id="year">2027</span> Blood Moon Interactive</div>
+            <div class="copyright">&copy; <span id="year">2027</span> Blood Moon Interactive <span class="sep">&middot;</span> <a href="privacy.html">Privacy Policy</a> <span class="sep">&middot;</span> <a href="terms.html">Terms of Service</a></div>
         </footer>
     </div>
 

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — Blood Moon Interactive</title>
+    <meta name="description" content="How Blood Moon Interactive handles information on www.bloodmooninteractive.com.">
+    <link rel="icon" type="image/png" href="Logos/bm_logo_trim.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #f5f0ea;
+            --muted: rgba(245, 240, 234, 0.72);
+            --gold: #f0a83c;
+            --gold-soft: #ffd9a0;
+            --line: rgba(255, 255, 255, 0.12);
+            --panel: rgba(12, 8, 15, 0.62);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(120% 80% at 50% 0%, #1a0a14 0%, #0d0711 40%, #050411 75%, #020208 100%) fixed;
+            color: var(--ink);
+            font-family: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            font-size: 15px;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+            padding: 0 18px 40px;
+        }
+        a { color: var(--gold-soft); text-decoration: none; }
+        a:hover { color: #fff; }
+        :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+        .stars {
+            position: fixed;
+            inset: 0;
+            background: url('assets/stars.webp') center / cover no-repeat;
+            opacity: 0.35;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; }
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 22px 0 18px;
+        }
+        .brand {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--ink);
+        }
+        .brand:hover { color: var(--gold-soft); }
+        .back {
+            font-size: 11.5px;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 7px 14px;
+            background: var(--panel);
+            backdrop-filter: blur(8px);
+            transition: color 0.25s ease, border-color 0.25s ease;
+        }
+        .back:hover { color: var(--gold-soft); border-color: rgba(240, 168, 60, 0.55); }
+        main {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: clamp(22px, 4vw, 44px);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+        }
+        .eyebrow {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        h1 {
+            font-size: clamp(26px, 4vw, 36px);
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            margin-bottom: 10px;
+        }
+        .updated {
+            font-size: 12px;
+            color: rgba(245, 240, 234, 0.5);
+            letter-spacing: 0.04em;
+            margin-bottom: 26px;
+        }
+        h2 {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--gold-soft);
+            margin: 28px 0 8px;
+            letter-spacing: 0.01em;
+        }
+        p { color: var(--muted); margin-bottom: 12px; }
+        ul { color: var(--muted); margin: 8px 0 14px 20px; }
+        li { margin-bottom: 6px; }
+        strong { color: var(--ink); font-weight: 500; }
+        .contact {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--line);
+        }
+        .contact a { border-bottom: 1px solid rgba(240, 168, 60, 0.45); }
+        footer {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            padding: 22px 0 0;
+            font-size: 10.5px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(245, 240, 234, 0.4);
+        }
+        footer a { color: inherit; }
+        footer a:hover { color: var(--gold-soft); }
+        footer .sep { opacity: 0.5; }
+        @media (max-width: 600px) {
+            body { font-size: 14px; padding: 0 12px 30px; }
+            header { padding: 16px 0 14px; }
+            main { border-radius: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" aria-hidden="true"></div>
+    <div class="wrap">
+        <header>
+            <a class="brand" href="index.html">Blood Moon Interactive</a>
+            <a class="back" href="index.html">&larr; Home</a>
+        </header>
+
+        <main>
+            <div class="eyebrow">Legal</div>
+            <h1>Privacy Policy</h1>
+            <div class="updated">Effective date: January 1, 2027 &nbsp;·&nbsp; Last updated: January 1, 2027</div>
+
+            <p>This Privacy Policy explains how <strong>Blood Moon Interactive</strong> ("we", "us", "our") handles information on <strong>www.bloodmooninteractive.com</strong> (the "Site").</p>
+            <p>The Site has no user accounts, comments, or uploads. Most of the Site is a public library of GameGuru MAX behaviors, articles, and tools.</p>
+
+            <h2>Information you give us</h2>
+            <p>The GameGuru MAX library has a contact form. If you use it, the form sends us the information you type: your name, email address, subject, and message. The form uses EmailJS to deliver the message to our email inbox. We use this information only to reply to you and handle your request. We keep contact messages only as long as needed to answer them and handle any follow-up.</p>
+            <p>Please do not send passwords, payment details, or other sensitive personal information through the contact form.</p>
+
+            <h2>Information collected automatically</h2>
+            <p><strong>Hosting.</strong> The Site is hosted on GitHub Pages. GitHub may record standard server logs when you visit, such as your IP address, browser type, the pages you request, and the date and time. These logs help keep the Site secure and working.</p>
+            <p><strong>Google Analytics.</strong> The GameGuru MAX library pages use Google Analytics to help us understand how the library is used. Google Analytics collects information such as pages viewed, time on page, approximate location, device and browser type, and may use cookies or similar identifiers. The new landing page does not use Google Analytics.</p>
+            <p><strong>Google Ads.</strong> The GameGuru MAX library pages show ads from Google AdSense and may use cookies or similar identifiers to show and measure ads. Google may use data under its own privacy policy. The landing page does not show ads.</p>
+
+            <h2>Cookies</h2>
+            <p>The landing page does not use cookies, analytics, or ads. On the library pages, Google Analytics and Google Ads may set cookies or read identifiers in your browser.</p>
+            <p>You can block or delete cookies in your browser settings. You can also control personalised ads through your Google account settings. Blocking cookies may change how parts of the Site or the ads work.</p>
+
+            <h2>How we use information</h2>
+            <ul>
+                <li>To run, maintain, and protect the Site.</li>
+                <li>To reply to messages you send us.</li>
+                <li>To understand how the library pages are used and to improve them.</li>
+                <li>To show and measure ads on the library pages.</li>
+                <li>To meet legal requirements.</li>
+            </ul>
+            <p><strong>We do not sell your personal information.</strong> We share information only with the service providers that run the Site (such as Google, EmailJS, and GitHub), or when the law requires it.</p>
+
+            <h2>Links to other sites</h2>
+            <p>The Site links to other services, including YouTube, itch.io, and Buy me a coffee. These sites are run by other companies and have their own privacy policies. We are not responsible for what they do with your information.</p>
+
+            <h2>Children's privacy</h2>
+            <p>The Site is meant for a general audience and is not directed to children under 13. We do not knowingly collect personal information from children under 13. If you believe a child under 13 has sent us personal information, email us and we will delete it.</p>
+
+            <h2>Your choices and rights</h2>
+            <p>You can email us to ask for a copy of the contact information you sent us, to correct it, or to ask us to delete it. Depending on where you live, you may have other rights over your personal information. You can also use your browser settings to block cookies.</p>
+
+            <h2>Security</h2>
+            <p>We take reasonable steps to protect the information we hold. No method of sending or storing data online is fully secure, so we cannot promise complete security.</p>
+
+            <h2>Changes to this policy</h2>
+            <p>We may update this Privacy Policy as the Site changes. When we do, we will change the "Last updated" date at the top of this page.</p>
+
+            <div class="contact">
+                <h2>Contact</h2>
+                <p>Questions about this Privacy Policy or your information? Email <a href="mailto:bloodmooninteractive@gmail.com">bloodmooninteractive@gmail.com</a>.</p>
+            </div>
+        </main>
+
+        <footer>
+            <span>&copy; <span id="year">2027</span> Blood Moon Interactive</span>
+            <span class="sep">·</span>
+            <a href="index.html">Home</a>
+            <span class="sep">·</span>
+            <a href="privacy.html">Privacy Policy</a>
+            <span class="sep">·</span>
+            <a href="terms.html">Terms of Service</a>
+        </footer>
+    </div>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
